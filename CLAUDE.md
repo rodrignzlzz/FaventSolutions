@@ -32,7 +32,8 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - **Piezas dibujadas en grande** (`#piezas`): tarjetas de visita NFC (anverso oscuro y reverso claro con QR), placa de reseñas con pegatina, y carta de mesa con etiqueta de producto. Cada vitrina es un `.shelf` (contenedor) y cada pieza un `.pz` medido en `cqw`; llevan «Ilustración de ejemplo» porque no son fotos. Debajo, cuatro filas `.plain.p-4` con lo que tienen en común.
 - En `#servicios`, cuatro tarjetas con ejemplo: web con reservas y base de datos (citas), software a medida (panel), landing (apertura) y web corporativa o tienda.
 - El dueño quiere una página **más visual y menos conceptual**, con **ejemplos concretos**: software a medida, QR que lleva a la carta, reserva de mesas, webs con base de datos y reservas integradas, landings. Los ejemplos son de negocios ficticios y van marcados como «Vista de ejemplo».
-- No nombrar materiales ni acabados concretos de las piezas (metal, madera, metacrilato…) hasta que el dueño los confirme.
+- **Titular y materiales** (confirmados por el dueño el 5 dic 2026): el titular del inicio es «Digitalizamos tu empresa» y las piezas se hacen en **madera, metal, aluminio y PVC**. No nombrar otros materiales ni acabados (metacrilato, grabado láser…) sin que el dueño los confirme.
+- **Fotos de referencia** (`.shots`, al principio de `#piezas`): cuatro fotos de banco de imágenes de licencia libre en `img/ref-*.webp` (800×1000, 4:5), con la etiqueta «Fotos de referencia, de Pexels y Unsplash». No son piezas propias ni de otras empresas del sector: los pies describen solo lo que se ve. El dueño las irá cambiando por las suyas (mismo tamaño y nombre, o actualizar `src` y `alt`). Orígenes: `ref-qr-madera` Pexels 34006880; `ref-tarjeta` Pexels 4066291 (cottonbro studio); `ref-soporte` Pexels 7319170 (Angela Roma); `ref-qr-metal` Unsplash `ziUgQq8yAgw` (CHUTTERSNAP), con el texto del local difuminado. No usar fotos de producto de otras empresas ni imágenes sin licencia.
 - El dueño pidió publicar los cambios directamente, sin pedir confirmación antes de cada push.
 
 ## Honestidad del contenido
@@ -43,4 +44,4 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 1. Email de contacto: `info@favent.es` (confirmado el 4 dic 2026). Valorar uno del dominio propio (p. ej. `info@faventsolutions.com`, ya hay Private Email).
 2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
 3. Imagen social (`og:image`) e iconos PNG para Apple/Android a partir de `favicon.svg`.
-4. Fotos reales de productos NFC/QR cuando existan.
+4. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC.
