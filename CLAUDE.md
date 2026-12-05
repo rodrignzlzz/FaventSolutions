@@ -10,17 +10,20 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
 - Vista local: `python -m http.server 5180` en esta carpeta (configurado en `.claude/launch.json`).
 - El formulario de contacto abre un email ya escrito a `info@favent.es` (constante `CONTACT` en el script). Para enviarlo sin abrir el correo, conectar un servicio externo (Web3Forms, Formspree…).
 
-## Diseño: identidad «Señal» (4 dic 2026)
-Parte de la base nocturna de favent.app (`favent-web-main/DESIGN.md`, identidad E), pero con identidad propia para diferenciarse de Favent:
-- **Azul señal `#2F81FF`** (`--sig`; en texto pequeño `#7CB8FF`, `--sig-soft`) en lugar del rosa: punto de los titulares, etiquetas, marcas de las listas, línea de los pasos, círculo de los botones `.bk` y botón principal del inicio (`.btn-sig`). **Cian `#22D3EE`** (`--cyan`) solo como segunda luz del resplandor.
-- **El módulo cuadrado** (como el de un QR) es el motivo propio: los puntos son cuadraditos con brillo azul (`.dot`, `.eb::before`, listas, logotipo) y los pasos son cuadrados redondeados. Favent usa el punto redondo; aquí no.
-- **Símbolo**: «el módulo que emite», un cuadradito azul con dos ondas (NFC) dentro de una baldosa oscura (`favicon.svg`, `<symbol id="mk">` y SVG en línea en `.sl-mark`). **Logotipo**: símbolo + «favent▪solutions» en Michroma, «solutions» en `#A7B1C2` (`.sl`).
-- **Campo de módulos** en el inicio (`#mods`, canvas): rejilla de cuadraditos que se encienden en azul. Se para con el botón de pausa y con `prefers-reduced-motion`.
-- El **rosa `#FF4F9A`** (`--fv-pink`) solo aparece dentro de la tarjeta del producto Favent (`.feat-prod`), porque es su marca. `.logo-w` es la palabra «favent.» de Favent, no la de Solutions.
-- Todo en carbón `#0B0F17`; texto `#E9EEF6` / `#A7B1C2` / `#8592A6`. Menú flotante en píldora, cabeceras centradas con etiqueta en píldora, tarjetas `#0F141E` en rejilla.
-- Funnel Display (titulares y texto), Geist Mono (etiquetas, datos), Michroma (logotipos).
+## Diseño: identidad «Señal» (rediseño del 5 dic 2026)
+Parte de la base nocturna de favent.app, pero con identidad propia. Sistema definido en los tokens de `:root` de `index.html`; no añadir valores sueltos.
+- **Color**: carbón `#0B0F17` y un solo acento, **azul señal `#2F81FF`** (`--sig`; en texto pequeño `#7CB8FF`, `--sig-soft`). Texto `#E9EEF6` / `#C5CCD6` / `#A7B1C2` / `#8592A6`. Sobre el azul, el texto va oscuro (`--canvas-deep`): blanco sobre `#2F81FF` no llega a 4,5:1. El **rosa `#FF4F9A`** (`--fv-pink`) solo aparece en la tarjeta del producto Favent (`.feat-prod`); `.logo-w` es la palabra «favent.» de Favent, no la de Solutions.
+- **Sin resplandores ni degradados decorativos**: nada de halos, auras, texto con degradado ni vidrio de adorno. Profundidad con bordes finos (`--line`, `--line-2`, `--line-3`); sombra (`--shadow`) solo en lo que flota (menú, barra del móvil, pantallas dibujadas). El desenfoque de fondo solo en el menú y la barra del móvil, porque el contenido pasa por debajo.
+- **Forma: el cuadrado redondeado** (el módulo de un QR), no la píldora: radios `--r-1` 6, `--r-2` 10, `--r-3` 14, `--r-4` 20. Los puntos de los titulares, las marcas de las listas y los pasos son cuadraditos. Favent usa el punto redondo; aquí no.
+- **Símbolo**: «el módulo que emite» (`favicon.svg`, `<symbol id="mk">` y SVG en línea en `.sl-mark`). **Logotipo**: símbolo + «favent▪solutions» en Michroma, «solutions» en `#A7B1C2` (`.sl`).
+- **Campo de módulos** del inicio (`#mods`, canvas): es el único elemento llamativo de la página. Solo se dibuja mientras se ve; se para con el botón de pausa y con `prefers-reduced-motion`.
+- **Composición**: todo alineado a la izquierda. Cabeceras de sección en dos columnas (titular a la izquierda, texto a la derecha, `.head`); preguntas y contacto en dos columnas con el titular fijo (`.split`). Sin etiquetas encima de los titulares, sin cadenas con «·», sin MAYÚSCULAS de adorno. Tarjetas (`.card`) solo cuando contienen una pantalla o una ilustración; el resto, filas con línea superior (`.plain`).
+- **Tipografía**: Funnel Display (titulares y texto), Michroma (logotipos), Geist Mono solo para datos (cifras, URL y números de paso). Escala: `--t-cap` 12,5 · `--t-sm` 14 · `--t-ui` 15 · `--t-body` 17 (16 en móvil) · `--t-h3` 20 · `--t-h2` · `--t-h1`.
+- **Botones**: `.btn` (48 px, radio 14) con `.btn-sig` (principal), `.btn-light` y `.btn-ghost`; `.btn-sm` 44 px. Todos responden al pulsar con `scale(.97)`.
+- **Movimiento** (`--d-1` 120 ms pulsación, `--d-2` 180 ms estados, `--d-3` 280 ms desplazamientos; `--ease-out`): solo `transform` y `opacity`, nunca `transition: all`, hover solo con ratón (`@media (hover:hover) and (pointer:fine)`). Un único momento de entrada: el titular del inicio palabra a palabra y el escenario. El resto no entra con animación. Se mantienen: el bucle del toque NFC (explica el producto), la frase que se enciende con el scroll, la línea de los pasos y las barras de las pantallas de ejemplo. Sin pantalla de carga. Todo quieto con `prefers-reduced-motion`.
+- **Accesibilidad**: zonas de toque de 44 px, foco visible (`:focus-visible`), errores del formulario junto a cada campo con `aria-invalid`, `scroll-margin-top` en las secciones, `color-scheme: dark`.
 - Las pantallas dibujadas son claras («pantallas encendidas») y llevan «Vista de ejemplo».
-- Movimiento: pantalla de carga con el símbolo, titulares palabra a palabra, texto de botones que rueda, botón que se rellena en azul (`.bk`), entradas al bajar (`.rv`). Todo quieto con `prefers-reduced-motion`.
+- Referencias de diseño usadas (skills instaladas en `~/.claude/skills` y `~/.claude/commands`): `frontend-design`, `ui-ux-pro-max`, `impeccable`, `web-interface-guidelines` y `emil-design-eng`.
 
 ## Honestidad del contenido
 - No inventar clientes, logos, cifras, reseñas ni testimonios. Los datos de las pantallas son de ejemplo y van marcados.
