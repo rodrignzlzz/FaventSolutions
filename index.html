@@ -484,6 +484,11 @@ footer{position:relative;padding:72px 0 40px;border-top:1px solid var(--line)}
   .ft-bot{padding-bottom:70px}
   .scores{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Móviles muy estrechos: el logotipo ocupa la cabecera; para contactar quedan el botón del inicio y el formulario */
+@media (max-width:400px){
+  .topnav{padding:10px 16px}
+  .nav-end{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .pl-logo .sl-mark *,.pl-logo .sl-w,.bk-c::before,.mq-track,.ph-scan .ring::before,.ph-scan .ring::after,.nq .tag::after{animation:none}
