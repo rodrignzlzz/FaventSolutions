@@ -116,65 +116,134 @@ section[id]{scroll-margin-top:96px}
 .hero .lead{max-width:44ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 
-/* Escenario: portátil con una web, móvil leyendo una tarjeta NFC y un QR */
-.stage-sec{padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,64px)}
-.stage{position:relative;z-index:1;max-width:1000px;margin:0 auto;aspect-ratio:1000/600;container-type:inline-size;perspective:1800px}
-.stage-foot{max-width:1000px;margin:20px auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+/* Escenario del inicio */
+.stage-sec{padding:clamp(48px,6vw,80px) 0 clamp(40px,5vw,64px)}
+.stage-foot{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
 .ex{font-size:var(--t-cap);line-height:1.3;color:var(--ink-subtle);display:block}
-.mac{position:absolute;left:12%;top:0;width:76%;margin:0;transform-origin:50% 100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
-.mac-scr{position:relative;background:#05070B;border:1px solid #2B3242;border-radius:14px 14px 3px 3px;padding:2.4% 2.2% 2%}
-.mac-scr::before{content:"";position:absolute;top:.9%;left:50%;width:5px;height:5px;border-radius:50%;background:#1E2533;transform:translateX(-50%)}
-.mac-base{position:relative;height:0;padding-bottom:3.2%;margin:0 -6.5%;background:#232833;border-top:1px solid #4A5262;border-radius:0 0 50% 50% / 0 0 100% 100%}
-.mac-base::before{content:"";position:absolute;left:50%;top:0;width:14%;height:40%;transform:translateX(-50%);background:#14171E;border-radius:0 0 8px 8px}
-/* La web de ejemplo dentro del portátil */
-.site{aspect-ratio:16/10;background:var(--s-canvas);border-radius:3px;overflow:hidden;color:var(--s-ink);display:grid;grid-template-rows:auto 1fr;font-size:1.25cqw;container-type:inline-size}
-.site-bar{display:flex;align-items:center;gap:1.6%;height:5.4cqw;padding:0 3%;background:#fff;border-bottom:1px solid var(--s-line)}
-.site-bar b{font-weight:600;font-size:1.9cqw;letter-spacing:-.02em;margin-right:auto}
-.site-bar span{width:7%;height:.9cqw;border-radius:9px;background:#E3E5E1}
-.site-bar em{width:12%;height:3cqw;border-radius:.8cqw;background:var(--s-deep)}
-.site-body{display:grid;grid-template-columns:1.05fr 1fr;gap:4%;padding:5% 5% 0}
-.site-copy{display:grid;align-content:start;gap:2.2cqw}
-.site-k{font:500 1.5cqw/1 var(--m);color:var(--s-accent)}
-.site-h{font-size:4.6cqw;line-height:1;letter-spacing:-.04em;font-weight:500}
-.site-p{display:grid;gap:1cqw}
-.site-p i{height:1.1cqw;border-radius:9px;background:#DCDFDA}
-.site-p i:nth-child(2){width:86%}.site-p i:nth-child(3){width:64%}
-.site-btns{display:flex;gap:1.4cqw}
-.site-btns i{height:3.6cqw;width:15cqw;border-radius:.9cqw;background:var(--s-deep)}
-.site-btns i+i{background:transparent;box-shadow:inset 0 0 0 1px #C9CCC6;width:12cqw}
-.site-img{position:relative;border-radius:1.6cqw;overflow:hidden;background:#A9C9E0;aspect-ratio:1/1.02}
-.site-img::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-38%;height:70%;border-radius:50%;background:#0B2A4A}
-.site-img::after{content:"";position:absolute;right:16%;top:16%;width:16%;aspect-ratio:1;border-radius:50%;background:#F6F6F3}
-.site-card{position:absolute;left:7%;bottom:8%;right:7%;background:#fff;border-radius:1.2cqw;padding:2.2cqw;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.6cqw;box-shadow:0 1cqw 3cqw rgba(11,42,74,.25)}
-.site-card s{width:4cqw;height:4cqw;border-radius:1cqw;background:var(--s-tint)}
-.site-card u{display:grid;gap:.8cqw;text-decoration:none}
-.site-card u i{height:1cqw;border-radius:9px;background:#DCDFDA}
-.site-card u i+i{width:60%}
-.site-card b{font:500 1.5cqw/1 var(--m);color:#1D5B3A;background:#E5F1EA;padding:.8cqw 1.2cqw;border-radius:99px}
-/* Móvil */
-.ip{position:absolute;right:2%;top:13%;width:20%;z-index:3;background:#121722;padding:.7cqw;border-radius:16% / 7.6%;box-shadow:0 0 0 1px #2F3747,inset 0 0 0 2px #05070B,0 30px 60px rgba(0,0,0,.5)}
-.ip-scr{position:relative;overflow:hidden;border-radius:13% / 6.1%;aspect-ratio:9/19.5;background:var(--s-canvas);container-type:inline-size;color:var(--s-ink)}
-.ip-isl{position:absolute;z-index:5;left:50%;top:2.2%;width:32%;height:3.6%;transform:translateX(-50%);background:#05070B;border-radius:99px}
-.ph{position:absolute;inset:0;padding:22% 8% 8%;display:grid;align-content:start;gap:5cqw}
-.ph-scan{justify-items:center;text-align:center;align-content:center;padding-top:0}
-.ph-scan .ring{position:relative;width:46cqw;aspect-ratio:1;display:grid;place-items:center}
-.ph-scan .ring::before,.ph-scan .ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--s-accent);opacity:0}
-.stage.play .ph-scan .ring::before,.stage.play .ph-scan .ring::after{animation:ping 2.4s ease-out infinite}
-.stage.play .ph-scan .ring::after{animation-delay:1.2s}
-.ph-scan svg{width:20cqw;height:20cqw;color:var(--s-accent)}
-.ph-scan b{font-weight:600;font-size:7cqw;letter-spacing:-.02em}
-.ph-scan small{font:400 5cqw/1.3 var(--m);color:var(--s-muted)}
-@keyframes ping{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.25);opacity:0}}
-.ph-card{opacity:0}
-.pc-av{width:24cqw;height:24cqw;border-radius:26%;background:var(--s-deep);color:#fff;display:grid;place-items:center;font-weight:600;font-size:8.5cqw;letter-spacing:-.03em;justify-self:center}
-.pc-n{text-align:center;display:grid;gap:1.6cqw}
-.pc-n b{font-weight:600;font-size:8cqw;letter-spacing:-.025em;line-height:1.05}
-.pc-n span{font-size:5.4cqw;color:var(--s-muted)}
-.pc-b{display:grid;gap:2.6cqw}
-.pc-b i{font-style:normal;height:12.5cqw;border-radius:3.4cqw;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:5.4cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
-.pc-b i:first-child{background:var(--s-deep);color:#fff;box-shadow:none}
-.pc-ok{justify-self:center;font:500 4.6cqw/1 var(--m);color:#1D5B3A;background:#E5F1EA;padding:2.4cqw 3.6cqw;border-radius:99px}
-/* Tarjeta NFC */
+/* ===== Escenario: el recorrido de un restaurante de ejemplo =====
+   Cuatro escenas sobre una misma línea: la placa de la mesa, la carta en el móvil, la reserva en la web y el panel del dueño.
+   Cada dispositivo es su propio contenedor: dentro todo se mide en cqw y escala con él. */
+.stage-t{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin-bottom:32px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,19fr) minmax(0,19fr) minmax(0,34fr) minmax(0,34fr);grid-template-rows:auto auto auto;column-gap:clamp(14px,1.8vw,24px)}
+.sc{display:grid;grid-template-rows:subgrid;grid-row:1 / span 3;min-width:0}
+.s1{--k:0;grid-column:1}.s2{--k:1;grid-column:2}.s3{--k:2;grid-column:3}.s4{--k:3;grid-column:4}
+.dev{container-type:inline-size;align-self:end;min-width:0}
+.rail{grid-column:1 / -1;grid-row:2;align-self:center;position:relative;height:1px;background:var(--line-2)}
+.rail i{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--sig);transform-origin:0 50%}
+.sc-dot{grid-row:2;align-self:center;justify-self:start;position:relative;z-index:1;width:9px;height:9px;margin:24px 0;border-radius:2px;background:var(--ctl);box-shadow:0 0 0 6px var(--canvas)}
+.sc-dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sig);--dim:0}
+.sc-cap{display:grid;gap:6px;align-content:start;padding-right:8px;--dim:.42}
+.sc-cap b{display:flex;align-items:baseline;gap:10px;font-size:var(--t-ui);font-weight:500;color:var(--ink)}
+.sc-n{font:400 var(--t-cap)/1 var(--m);color:var(--sig-soft)}
+.sc-cap > span{font-size:var(--t-sm);line-height:1.45;color:var(--ink-muted)}
+
+/* 01. La placa de la mesa */
+.plq{position:relative;aspect-ratio:3/4;border-radius:7cqw;padding:11cqw 9cqw 10cqw;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:4cqw;background:var(--surface-1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),var(--shadow);color:var(--ink);text-align:center}
+.plq::before{content:"";position:absolute;inset:3.2cqw;border-radius:4.6cqw;border:1px solid rgba(255,255,255,.1);pointer-events:none}
+.plq b{font-size:10cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
+.plq-qr{position:relative;align-self:center;width:64%;padding:4cqw;border-radius:5cqw;background:#fff}
+.plq-qr svg{display:block;width:100%;height:auto}
+.plq > span{font-size:7.6cqw;font-weight:500;line-height:1.1}
+.plq small{display:flex;align-items:center;gap:2.4cqw;font-size:6cqw;color:var(--ink-muted)}
+.plq small svg{width:8cqw;height:8cqw;color:var(--sig-soft)}
+.plq-wv{position:absolute;inset:-22%;pointer-events:none}
+.plq-wv i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--sig-soft);opacity:0}
+.plq-base{height:3.4cqw;margin:0 16%;border-radius:0 0 2cqw 2cqw;background:#232833;border-top:1px solid #4A5262}
+
+/* 02. La carta en el móvil */
+.pho{background:#121722;padding:3.4cqw;border-radius:15cqw;box-shadow:0 0 0 1px #2F3747,inset 0 0 0 2px #05070B,var(--shadow)}
+.pho-scr{position:relative;overflow:hidden;border-radius:12cqw;aspect-ratio:9/18.4;background:var(--s-canvas);color:var(--s-ink);display:grid;grid-template-rows:auto auto 1fr auto;gap:4.4cqw;padding:17cqw 6.5cqw 6.5cqw}
+.pho-isl{position:absolute;left:50%;top:3.8cqw;width:28cqw;height:6.6cqw;transform:translateX(-50%);background:#05070B;border-radius:99px}
+.ca-top{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.ca-top b{font-size:8cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
+.ca-lang{display:flex;gap:1cqw;font:500 4.2cqw/1 var(--m)}
+.ca-lang i{font-style:normal;padding:1.8cqw 2.2cqw;border-radius:2cqw;color:var(--s-muted)}
+.ca-lang i.on{background:var(--s-deep);color:#fff}
+.ca-tabs{display:flex;gap:4.4cqw;font-size:5.2cqw;line-height:1;color:var(--s-muted);border-bottom:1px solid var(--s-line);padding-bottom:3cqw}
+.ca-tabs i{font-style:normal}
+.ca-tabs i.on{color:var(--s-ink);font-weight:600}
+.ca-list{display:grid;align-content:start;gap:3.4cqw}
+.ca-it{display:grid;grid-template-columns:1fr auto;gap:1cqw 3cqw;padding-bottom:3.4cqw;border-bottom:1px solid var(--s-line)}
+.ca-it b{font-size:5.6cqw;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.ca-it em{font:500 5cqw/1.2 var(--m);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ca-it span{grid-column:1 / -1;font-size:4.6cqw;line-height:1.2;color:var(--s-muted)}
+.ca-btn{height:13cqw;border-radius:3.6cqw;display:grid;place-items:center;background:var(--s-deep);color:#fff;font-size:5.6cqw;font-weight:600}
+
+/* 03 y 04. Ventanas de navegador */
+.brw{border-radius:2.6cqw;overflow:hidden;background:var(--s-canvas);color:var(--s-ink);box-shadow:0 0 0 1px #2B3242,var(--shadow);aspect-ratio:4/3;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.brw-bar{display:flex;align-items:center;gap:1.4cqw;height:7cqw;padding:0 2.6cqw;background:#fff;border-bottom:1px solid var(--s-line)}
+.brw-bar i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#DADCD7}
+.brw-bar span{margin-left:1.6cqw;flex:1;height:4.2cqw;border-radius:1.2cqw;background:#EEEFEC;font:400 2.5cqw/4.2cqw var(--m);color:var(--s-subtle);padding:0 2.2cqw;overflow:hidden;white-space:nowrap}
+/* La reserva */
+.rs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4cqw;padding:4.6cqw}
+.rs-form{display:grid;align-content:start;gap:2.8cqw}
+.rs-form > b{font-size:5.6cqw;font-weight:500;letter-spacing:-.035em;line-height:1}
+.rs-row{display:grid;gap:1.4cqw}
+.rs-row > span{font-size:2.6cqw;line-height:1;color:var(--s-muted)}
+.rs-ch{display:flex;gap:1.2cqw}
+.rs-ch i{font:500 2.6cqw/1 var(--m);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;padding:1.8cqw 1.9cqw;border-radius:1.4cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
+.rs-ch i.on{background:var(--s-deep);color:#fff;box-shadow:none}
+.rs-btn{margin-top:.6cqw;height:7.6cqw;border-radius:1.8cqw;display:grid;place-items:center;background:var(--s-deep);color:#fff;font-size:3cqw;font-weight:600}
+.rs-sum{align-self:start;border-radius:2.4cqw;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
+.rs-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#A9C9E0}
+.rs-img::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-62%;height:100%;border-radius:50%;background:var(--s-deep)}
+.rs-img::after{content:"";position:absolute;right:15%;top:17%;width:15%;aspect-ratio:1;border-radius:50%;background:var(--s-canvas)}
+.rs-info{padding:2.8cqw;display:grid;gap:1.3cqw;justify-items:start}
+.rs-info b{font-size:3.4cqw;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.rs-info span{font-size:2.7cqw;line-height:1.3;color:var(--s-muted)}
+.rs-ok{margin-top:.8cqw;font:500 2.4cqw/1 var(--m);color:#1D5B3A;background:#E5F1EA;padding:1.5cqw 2cqw;border-radius:1.2cqw}
+/* El panel */
+.pn{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:0}
+.pn-side{width:12cqw;padding:3.2cqw 2.4cqw;display:grid;align-content:start;gap:2.4cqw;background:#fff;border-right:1px solid var(--s-line)}
+.pn-side s{width:5cqw;height:5cqw;margin-bottom:1.4cqw;border-radius:1.4cqw;background:var(--s-deep)}
+.pn-side i{height:1.6cqw;border-radius:9px;background:#E3E5E1}
+.pn-side i.on{background:var(--s-accent)}
+.pn-main{padding:3.6cqw;display:grid;align-content:start;gap:2.6cqw;min-width:0}
+.pn-h{display:flex;align-items:baseline;justify-content:space-between;gap:2cqw}
+.pn-h b{font-size:4.2cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
+.pn-h span{font:400 2.5cqw/1 var(--m);color:var(--s-muted)}
+.pn-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
+.pn-k div{padding:2cqw;display:grid;gap:1.3cqw;border-radius:1.6cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
+.pn-k span{font-size:2.4cqw;line-height:1;color:var(--s-muted);white-space:nowrap}
+.pn-k b{font:500 4.2cqw/1 var(--m);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pn-l{display:grid;gap:1.2cqw}
+.pn-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:2cqw;padding:1.7cqw 2cqw;border-radius:1.6cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line);font-size:2.7cqw;line-height:1.2}
+.pn-r em{font:500 2.6cqw/1 var(--m);font-style:normal;font-variant-numeric:tabular-nums}
+.pn-r b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-r span{color:var(--s-muted);white-space:nowrap}
+.pn-r u{text-decoration:none;font:500 2.3cqw/1 var(--m);padding:1.3cqw 1.6cqw;border-radius:1.2cqw;color:#1D5B3A;background:#E5F1EA}
+.pn-new{box-shadow:inset 0 0 0 1px var(--s-accent)}
+.pn-new u{color:var(--s-deep);background:var(--s-tint)}
+
+/* Bucle del recorrido (14 s): la línea avanza de escena en escena y cada una hace su gesto.
+   En reposo todo está encendido; así se ve también con «reducir movimiento» o en pausa. */
+.stage.play .rail i{animation:rl 14s linear infinite}
+.stage.play .s2 .sc-cap,.stage.play .s2 .sc-dot::after{animation:lit2 14s ease infinite}
+.stage.play .s3 .sc-cap,.stage.play .s3 .sc-dot::after{animation:lit3 14s ease infinite}
+.stage.play .s4 .sc-cap,.stage.play .s4 .sc-dot::after{animation:lit4 14s ease infinite}
+.stage.play .plq-wv i{animation:pwv 14s ease-out infinite}
+.stage.play .plq-wv i + i{animation-delay:.28s}
+.stage.play .ca-btn{animation:cbt 14s var(--ease-out) infinite}
+.stage.play .rs-btn{animation:rbt 14s var(--ease-out) infinite}
+.stage.play .rs-ok{animation:rok 14s ease infinite}
+.stage.play .pn-new{animation:pnw 14s var(--ease-out) infinite}
+@keyframes rl{0%,4%{transform:scaleX(1);opacity:1}7%{transform:scaleX(1);opacity:0}7.5%{transform:scaleX(0);opacity:0}8%{transform:scaleX(0);opacity:1}80%,100%{transform:scaleX(1);opacity:1}}
+@keyframes lit2{0%,4%{opacity:1}8%,20.5%{opacity:var(--dim)}22.5%,100%{opacity:1}}
+@keyframes lit3{0%,4%{opacity:1}8%,34%{opacity:var(--dim)}36%,100%{opacity:1}}
+@keyframes lit4{0%,4%{opacity:1}8%,57.2%{opacity:var(--dim)}59.2%,100%{opacity:1}}
+@keyframes pwv{0%,8%{opacity:0;transform:scale(.45)}9.5%{opacity:.9}17%,100%{opacity:0;transform:scale(1)}}
+@keyframes cbt{0%,30%{transform:none}32%{transform:scale(.95)}34.5%,100%{transform:none}}
+@keyframes rbt{0%,43%{transform:none}45%{transform:scale(.96)}47.5%,100%{transform:none}}
+@keyframes rok{0%,4%{opacity:1}8%,47.5%{opacity:0}50%,100%{opacity:1}}
+@keyframes pnw{0%,4%{opacity:1;transform:none}8%,60%{opacity:0;transform:translateY(-35%)}64%,100%{opacity:1;transform:none}}
+.stage.paused *,.stage.paused *::after,.stage.off *,.stage.off *::after{animation-play-state:paused !important}
+/* Entrada del escenario (el único momento de entrada de la página, junto al titular) */
+.js-anim .stage .dev{opacity:0;transform:translateY(28px)}
+.js-anim .stage .rail,.js-anim .stage .sc-dot,.js-anim .stage .sc-cap{opacity:0}
+.stage.in .dev{opacity:1;transform:none;transition:transform .8s var(--ease-out),opacity .5s ease;transition-delay:calc(var(--k) * 90ms)}
+.stage.in .rail,.stage.in .sc-dot,.stage.in .sc-cap{opacity:1;transition:opacity .5s ease .4s}
+
+/* Piezas sueltas (se usan en la ilustración de la sección de piezas) */
 .nfc{position:absolute;z-index:4;right:19%;top:65%;width:24%;aspect-ratio:85.6/54;border-radius:1.4cqw;padding:1.8cqw;display:grid;grid-template-rows:auto 1fr auto;background:var(--surface-1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 50px rgba(0,0,0,.55);transform:rotate(-9deg);color:var(--ink)}
 .nfc-top{display:flex;justify-content:space-between;align-items:center}
 .nfc .nfc-mk{width:2.6cqw;height:2.6cqw}
@@ -182,34 +251,9 @@ section[id]{scroll-margin-top:96px}
 .nfc-chip{width:3.6cqw;height:2.8cqw;border-radius:.5cqw;background:#C9B07A;align-self:center}
 .nfc-n{font-size:1.25cqw;font-weight:500;letter-spacing:-.01em}
 .nfc-n small{display:block;font:400 .95cqw/1.3 var(--m);color:var(--ink-muted)}
-/* Ondas del toque */
-.wave{position:absolute;z-index:2;right:9%;top:52%;width:16%;aspect-ratio:1;pointer-events:none}
-.wave i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(124,184,255,.8);opacity:0}
-/* QR */
 .qr{position:absolute;z-index:4;left:1%;top:47%;width:17%;padding:1.3cqw;border-radius:1.6cqw;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.5);transform:rotate(7deg);color:var(--s-ink);display:grid;gap:1cqw}
 .qr svg{width:100%;height:auto}
 .qr span{font:500 1.15cqw/1 var(--m);text-align:center;color:var(--s-muted)}
-/* Bucle del toque (7 s): explica qué pasa al acercar la tarjeta. Se pausa con el botón, fuera de pantalla y con «reducir movimiento». */
-.stage.play .nfc{animation:tap 7s var(--ease-out) infinite}
-.stage.play .wave i{animation:wv 7s ease-out infinite}
-.stage.play .wave i:nth-child(2){animation-delay:.18s}
-.stage.play .wave i:nth-child(3){animation-delay:.36s}
-.stage.play .ph-scan{animation:phA 7s ease infinite}
-.stage.play .ph-card{animation:phB 7s ease infinite}
-@keyframes tap{0%,8%{transform:rotate(-9deg) translate(0,0)}22%,48%{transform:rotate(-4deg) translate(30%,-60%)}62%,100%{transform:rotate(-9deg) translate(0,0)}}
-@keyframes wv{0%,20%{opacity:0;transform:scale(.4)}24%{opacity:1}44%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
-@keyframes phA{0%,26%{opacity:1}31%,92%{opacity:0}97%,100%{opacity:1}}
-@keyframes phB{0%,27%{opacity:0;transform:translateY(4%)}33%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
-.stage.paused *,.stage.off *{animation-play-state:paused !important}
-/* Entrada del escenario (el único momento de entrada de la página, junto al titular) */
-.js-anim .stage .mac{opacity:0;transform:translateY(9%) rotateX(16deg) scale(.95)}
-.js-anim .stage .ip{opacity:0;transform:translate(22%,6%)}
-.js-anim .stage .qr{opacity:0;transform:translate(-22%,6%) rotate(0deg)}
-.js-anim .stage .nfc{opacity:0}
-.stage.in .mac{opacity:1;transform:none;transition:transform .9s var(--ease-out),opacity .5s ease}
-.stage.in .ip{opacity:1;transform:none;transition:transform .8s var(--ease-out) .2s,opacity .4s ease .2s}
-.stage.in .qr{opacity:1;transform:rotate(7deg);transition:transform .8s var(--ease-out) .28s,opacity .4s ease .28s}
-.stage.in .nfc{opacity:1;transition:opacity .5s ease .5s}
 .motion-btn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink-muted);transition:border-color var(--d-2) ease,color var(--d-2) ease,transform var(--d-1) var(--ease-out)}
 .motion-btn:active{transform:scale(.94)}
 .motion-btn svg{width:14px;height:14px}
@@ -262,6 +306,25 @@ section[id]{scroll-margin-top:96px}
 .bars i{flex:1;border-radius:3px 3px 1px 1px;background:#CFE0EE;height:var(--h);transform-origin:bottom;transition:transform .6s var(--ease-out)}
 .bars i.on{background:var(--s-accent)}
 .js-anim .vis:not(.in) .bars i{transform:scaleY(.08)}
+/* Citas: reservas con disponibilidad real */
+.bk{gap:10px}
+.bk-h{font-size:19px;font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--s-deep)}
+.bk-ch{display:flex;flex-wrap:wrap;gap:6px}
+.bk-ch i{font-style:normal;font-size:11.5px;line-height:1;padding:7px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--s-line);white-space:nowrap}
+.bk-ch.mono i{font:500 11px/1 var(--m);font-variant-numeric:tabular-nums}
+.bk-ch i.on{background:var(--s-deep);color:#fff;box-shadow:none}
+.bk-ch i.no{color:#9AA0A6;background:#F4F4F1;text-decoration:line-through}
+.bk-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--s-line)}
+.bk-f span{font-size:11.5px;color:var(--s-muted)}
+.bk-f b{font-size:11.5px;font-weight:600;line-height:1;padding:9px 12px;border-radius:7px;background:var(--s-deep);color:#fff;white-space:nowrap}
+/* Landing */
+.ld{border-radius:var(--r-2);padding:16px;background:var(--s-tint);display:grid;gap:10px}
+.ld > b{font-size:22px;letter-spacing:-.035em;line-height:1.02;font-weight:500;color:var(--s-deep)}
+.ld > span{font-size:11.5px;line-height:1.4;color:var(--s-muted);max-width:34ch}
+.ld-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.ld-f i,.ld-f b{height:32px;border-radius:7px;display:flex;align-items:center;font-size:11.5px;line-height:1}
+.ld-f i{font-style:normal;padding:0 10px;background:#fff;box-shadow:inset 0 0 0 1px #C8DAE8;color:var(--s-subtle)}
+.ld-f b{padding:0 12px;font-weight:600;background:var(--s-deep);color:#fff}
 /* Web: puntuaciones */
 .web-hero{border-radius:var(--r-2);padding:16px;background:var(--s-tint);display:grid;gap:8px}
 .web-hero b{font-size:20px;letter-spacing:-.03em;line-height:1.05;font-weight:500;color:var(--s-deep)}
@@ -435,6 +498,13 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
   .mtab-t{position:absolute;left:0;top:4px;height:44px;border-radius:var(--r-3);background:#fff;opacity:0;transition:transform var(--d-3) var(--ease-out),width var(--d-3) var(--ease-out),opacity var(--d-2) ease}
 }
 @media (max-width:960px){
+  .stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,6fr);grid-template-rows:auto auto;gap:28px 16px}
+  .sc{grid-template-rows:auto auto;grid-row:auto;gap:14px;align-content:start}
+  .s1,.s2{grid-row:1 / span 2;align-self:center}
+  .s3{grid-column:3;grid-row:1}
+  .s4{grid-column:3;grid-row:2}
+  .rail,.sc-dot{display:none}
+  .sc-cap{padding-right:0}
   .head{grid-template-columns:minmax(0,1fr);margin-bottom:40px}
   .g-2,.g-3,.plain{grid-template-columns:minmax(0,1fr)}
   .plain{gap:32px 0}
@@ -464,12 +534,11 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
   .hero-cta .btn{flex:1 1 auto}
   .card{padding:22px}
   .f-row{grid-template-columns:minmax(0,1fr)}
-  .stage{aspect-ratio:1000/720}
-  .stage .mac{left:0;width:84%}
-  .stage .ip{right:0;top:22%;width:26%}
-  .stage .nfc{right:18%;top:66%;width:32%}
-  .stage .qr{display:none}
-  .wave{right:6%;top:60%;width:20%}
+  .stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px 16px}
+  .s1{grid-column:1;grid-row:1;align-self:center}
+  .s2{grid-column:2;grid-row:1}
+  .s3,.s4{grid-column:1 / -1;grid-row:auto}
+  .stage-t{margin-bottom:24px}
   .fv-panel{grid-template-columns:minmax(0,1fr)}
   .fv-side{display:none}
   .f-end .btn{width:100%}
@@ -494,10 +563,8 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ww > i{opacity:1;transform:none;filter:none;transition:none}
-  .js-anim .stage .mac,.js-anim .stage .ip,.js-anim .stage .nfc{opacity:1;transform:none}
-  .js-anim .stage .qr{opacity:1;transform:rotate(7deg)}
-  .stage *,.logo .sl-mark *{animation:none !important}
-  .ph-scan{opacity:0}.ph-card{opacity:1}
+  .js-anim .stage .dev,.js-anim .stage .rail,.js-anim .stage .sc-dot,.js-anim .stage .sc-cap{opacity:1;transform:none}
+  .stage *,.stage *::after,.logo .sl-mark *{animation:none !important}
   .btn,.motion-btn,.chips span,.bars i,.score .fg,.nl-hl,.mtab,.mtab-t,.f-ok,.faq summary svg{transition:none}
   .btn:active,.motion-btn:active,.chips label:active span{transform:none}
   .faq details::details-content{transition:none}
@@ -549,54 +616,95 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <section class="stage-sec" aria-label="La digitalización, en una imagen">
+  <section class="stage-sec" aria-labelledby="h-stage">
     <div class="wrap">
+      <h2 class="stage-t" id="h-stage">Así funciona en un restaurante</h2>
       <div class="stage" id="stage">
-        <figure class="mac" aria-hidden="true">
-          <div class="mac-scr">
-            <div class="site">
-              <div class="site-bar"><b>Cala Serena</b><span></span><span></span><span></span><em></em></div>
-              <div class="site-body">
-                <div class="site-copy">
-                  <span class="site-k">Reserva online</span>
-                  <span class="site-h">Tu mesa frente al mar.</span>
-                  <span class="site-p"><i></i><i></i><i></i></span>
-                  <span class="site-btns"><i></i><i></i></span>
+        <span class="rail" aria-hidden="true"><i></i></span>
+
+        <div class="sc s1">
+          <div class="dev" aria-hidden="true">
+            <div class="plq">
+              <b translate="no">Cala Serena</b>
+              <div class="plq-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><span class="plq-wv"><i></i><i></i></span></div>
+              <span>Escanea la carta</span>
+              <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg>o acerca el móvil</small>
+            </div>
+            <div class="plq-base"></div>
+          </div>
+          <span class="sc-dot" aria-hidden="true"></span>
+          <p class="sc-cap"><b><span class="sc-n" aria-hidden="true">01</span>En la mesa</b><span>Tu cliente escanea la placa o acerca el móvil.</span></p>
+        </div>
+
+        <div class="sc s2">
+          <div class="dev" aria-hidden="true">
+            <div class="pho">
+              <div class="pho-scr">
+                <span class="pho-isl"></span>
+                <div class="ca-top"><b translate="no">Cala Serena</b><span class="ca-lang"><i class="on">ES</i><i>EN</i><i>DE</i></span></div>
+                <div class="ca-tabs"><i>Entrantes</i><i class="on">Arroces</i><i>Postres</i></div>
+                <div class="ca-list">
+                  <div class="ca-it"><b>Arroz de gamba roja</b><em>24,00&nbsp;€</em><span>Para dos personas</span></div>
+                  <div class="ca-it"><b>Arroz negro con alioli</b><em>19,50&nbsp;€</em><span>Sepia y calamar</span></div>
+                  <div class="ca-it"><b>Paella de verduras</b><em>16,00&nbsp;€</em><span>De temporada</span></div>
+                  <div class="ca-it"><b>Fideuá de marisco</b><em>21,00&nbsp;€</em><span>Con alioli suave</span></div>
                 </div>
-                <div class="site-img">
-                  <div class="site-card"><s></s><u><i></i><i></i></u><b>Confirmada</b></div>
+                <div class="ca-btn">Reservar mesa</div>
+              </div>
+            </div>
+          </div>
+          <span class="sc-dot" aria-hidden="true"></span>
+          <p class="sc-cap"><b><span class="sc-n" aria-hidden="true">02</span>En su móvil</b><span>Se abre la carta en su idioma, con los precios de hoy.</span></p>
+        </div>
+
+        <div class="sc s3">
+          <div class="dev" aria-hidden="true">
+            <div class="brw">
+              <div class="brw-bar"><i></i><i></i><i></i><span>tumarca.com/reservar</span></div>
+              <div class="rs">
+                <div class="rs-form">
+                  <b>Reserva tu mesa</b>
+                  <div class="rs-row"><span>Día</span><div class="rs-ch"><i>Vie 12</i><i class="on">Sáb 13</i><i>Dom 14</i></div></div>
+                  <div class="rs-row"><span>Hora</span><div class="rs-ch"><i>13:30</i><i class="on">14:00</i><i>14:30</i></div></div>
+                  <div class="rs-row"><span>Personas</span><div class="rs-ch"><i>2</i><i>3</i><i class="on">4</i><i>5</i><i>6</i></div></div>
+                  <div class="rs-btn">Confirmar reserva</div>
+                </div>
+                <div class="rs-sum">
+                  <div class="rs-img"></div>
+                  <div class="rs-info"><b translate="no">Cala Serena</b><span>Sábado 13, a las 14:00<br>Mesa para 4</span><span class="rs-ok">Confirmada</span></div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="mac-base"></div>
-        </figure>
-        <div class="qr" aria-hidden="true"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><span>Escanea la carta</span></div>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="ip" aria-hidden="true">
-          <div class="ip-scr">
-            <span class="ip-isl"></span>
-            <div class="ph ph-scan">
-              <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
-              <b>Acerca la tarjeta</b>
-              <small>Lector NFC</small>
-            </div>
-            <div class="ph ph-card">
-              <div class="pc-av">TM</div>
-              <div class="pc-n"><b>Tu Marca</b><span>Hostelería, Mallorca</span></div>
-              <div class="pc-b"><i>Guardar contacto</i><i>Ver la web</i><i>Dejar reseña</i></div>
-              <span class="pc-ok">NFC leída</span>
+          <span class="sc-dot" aria-hidden="true"></span>
+          <p class="sc-cap"><b><span class="sc-n" aria-hidden="true">03</span>En tu web</b><span>Reserva mesa en tres toques, sin llamar ni esperar respuesta.</span></p>
+        </div>
+
+        <div class="sc s4">
+          <div class="dev" aria-hidden="true">
+            <div class="brw">
+              <div class="brw-bar"><i></i><i></i><i></i><span>panel.tumarca.com</span></div>
+              <div class="pn">
+                <div class="pn-side"><s></s><i class="on"></i><i></i><i></i><i></i></div>
+                <div class="pn-main">
+                  <div class="pn-h"><b>Reservas de hoy</b><span>Sáb 13</span></div>
+                  <div class="pn-k"><div><span>Reservas</span><b>18</b></div><div><span>Comensales</span><b>64</b></div><div><span>Carta vista</span><b>212</b></div></div>
+                  <div class="pn-l">
+                    <div class="pn-r"><em>13:00</em><b>Marta R.</b><span>2, mesa 3</span><u>Confirmada</u></div>
+                    <div class="pn-r"><em>13:30</em><b>Jon A.</b><span>5, mesa 9</span><u>Confirmada</u></div>
+                    <div class="pn-r"><em>14:30</em><b>Lucía P.</b><span>6, mesa 12</span><u>Confirmada</u></div>
+                    <div class="pn-r pn-new"><em>14:00</em><b>Irene S.</b><span>4, mesa 7</span><u>Nueva</u></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="nfc" aria-hidden="true">
-          <div class="nfc-top"><svg class="nfc-mk" viewBox="0 0 32 32"><use href="#mk"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
-          <span class="nfc-chip"></span>
-          <span class="nfc-n">Tu Marca<small>Tarjeta NFC</small></span>
+          <span class="sc-dot" aria-hidden="true"></span>
+          <p class="sc-cap"><b><span class="sc-n" aria-hidden="true">04</span>En tu panel</b><span>La reserva te llega al momento, con su mesa asignada.</span></p>
         </div>
       </div>
       <div class="stage-foot">
-        <span class="ex">Vista de ejemplo</span>
+        <span class="ex">Vista de ejemplo: un restaurante ficticio</span>
         <button class="motion-btn" type="button" aria-label="Pausar animaciones" aria-pressed="false">
           <svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg>
           <svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z"/></svg>
@@ -712,8 +820,26 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 
       <div class="grid g-2">
         <article class="card">
+          <h3>Webs con reservas y base de datos</h3>
+          <p>Tu cliente reserva mesa, pide cita o alquila sin llamarte. La web consulta la disponibilidad real y guarda cada reserva en tu base de datos.</p>
+          <div class="vis">
+            <div class="mini" aria-hidden="true">
+              <div class="mini-bar"><i></i><i></i><i></i><span>www.tumarca.com/citas</span></div>
+              <div class="mini-in bk">
+                <b class="bk-h">Pide tu cita</b>
+                <div class="bk-ch"><i class="on">Fisioterapia</i><i>Osteopatía</i><i>Pilates</i></div>
+                <div class="bk-ch mono"><i>Lun 9</i><i>Mar 10</i><i class="on">Mié 11</i><i>Jue 12</i><i>Vie 13</i></div>
+                <div class="bk-ch mono"><i>09:00</i><i class="no">09:45</i><i class="on">10:30</i><i>11:15</i><i class="no">12:00</i><i>16:30</i></div>
+                <div class="bk-f"><span>Miércoles 11, a las 10:30</span><b>Confirmar cita</b></div>
+              </div>
+            </div>
+            <span class="ex">Vista de ejemplo</span>
+          </div>
+        </article>
+
+        <article class="card">
           <h3>Software a medida</h3>
-          <p>Paneles, plataformas y herramientas internas hechas para tu forma de trabajar, no al revés. Con pagos, usuarios y datos en tiempo real.</p>
+          <p>Paneles y herramientas internas hechas para tu forma de trabajar: reservas, pedidos, stock, clientes y pagos, con los datos al momento.</p>
           <div class="vis">
             <div class="mini" aria-hidden="true">
               <div class="mini-bar"><i></i><i></i><i></i><span>panel.tuempresa.com</span></div>
@@ -729,15 +855,36 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
             <span class="ex">Vista de ejemplo</span>
           </div>
         </article>
+      </div>
+
+      <div class="grid g-2">
+        <article class="card">
+          <h3>Landings</h3>
+          <p>Una sola página para una campaña, un producto o una apertura, con un único objetivo: que te dejen su contacto, reserven o compren. Se abre desde un QR, un anuncio o tus redes.</p>
+          <div class="vis">
+            <div class="mini" aria-hidden="true">
+              <div class="mini-bar"><i></i><i></i><i></i><span>www.tumarca.com/apertura</span></div>
+              <div class="mini-in">
+                <div class="ld"><b>Abrimos el 3 de mayo.</b><span>Déjanos tu email y te guardamos sitio en la inauguración.</span><div class="ld-f"><i>tu@email.com</i><b>Avísame</b></div></div>
+                <div class="kpis">
+                  <div class="kpi"><span>Visitas</span><b>1.940</b></div>
+                  <div class="kpi"><span>Apuntados</span><b>128</b></div>
+                  <div class="kpi"><span>Desde el QR</span><b>61&nbsp;%</b></div>
+                </div>
+              </div>
+            </div>
+            <span class="ex">Vista de ejemplo</span>
+          </div>
+        </article>
 
         <article class="card">
-          <h3>Webs y tiendas online</h3>
-          <p>Webs rápidas, accesibles y fáciles de encontrar en Google. Corporativas, landing pages, reservas y e-commerce, preparadas para móvil desde el primer día.</p>
+          <h3>Webs corporativas y tiendas online</h3>
+          <p>Webs rápidas, accesibles y fáciles de encontrar en Google, con tu catálogo, tus pagos y tu marca, preparadas para móvil desde el primer día.</p>
           <div class="vis">
             <div class="mini" aria-hidden="true">
               <div class="mini-bar"><i></i><i></i><i></i><span>www.tumarca.com</span></div>
               <div class="mini-in">
-                <div class="web-hero"><b>Reserva en dos toques.</b><i></i><i></i></div>
+                <div class="web-hero"><b>Tu tienda, siempre abierta.</b><i></i><i></i></div>
                 <div class="scores">
                   <div class="score"><div><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="--o:0"/></svg><b>100</b></div><span>Rendimiento</span></div>
                   <div class="score"><div><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="--o:0"/></svg><b>100</b></div><span>Accesibilidad</span></div>
