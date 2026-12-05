@@ -25,6 +25,13 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - Las pantallas dibujadas son claras («pantallas encendidas») y llevan «Vista de ejemplo».
 - Referencias de diseño usadas (skills instaladas en `~/.claude/skills` y `~/.claude/commands`): `frontend-design`, `ui-ux-pro-max`, `impeccable`, `web-interface-guidelines` y `emil-design-eng`.
 
+## Posicionamiento y contenido (5 dic 2026)
+- **Lo principal es la digitalización de negocios y el aspecto premium de las piezas físicas ligadas a ella** (tarjetas NFC, placas de reseñas, cartas y catálogos con QR). Software, webs y apps son «lo que hay detrás de cada pieza», no el titular.
+- Orden de la página: inicio → `#digitalizacion` (qué es digitalizar) → `#piezas` (piezas premium) → frase → `#servicios` (lo digital detrás, con la lista de tecnologías al final) → `#favent` (producto propio) → `#proceso` → `#faq` → `#contacto`.
+- El dueño quiere una página **más visual y menos conceptual**, con **ejemplos concretos**: software a medida, QR que lleva a la carta, reserva de mesas, webs con base de datos y reservas integradas, landings. Los ejemplos son de negocios ficticios y van marcados como «Vista de ejemplo».
+- No nombrar materiales ni acabados concretos de las piezas (metal, madera, metacrilato…) hasta que el dueño los confirme.
+- El dueño pidió publicar los cambios directamente, sin pedir confirmación antes de cada push.
+
 ## Honestidad del contenido
 - No inventar clientes, logos, cifras, reseñas ni testimonios. Los datos de las pantallas son de ejemplo y van marcados.
 - Los QR dibujados son decorativos (no se pueden escanear).
