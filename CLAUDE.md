@@ -3,7 +3,10 @@
 Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (favent.app, el canal de ventas B2B) es uno de sus productos propios.
 
 ## Este repositorio
-- Web estática: un único `index.html` con CSS y JS en línea, sin build ni dependencias. Fuentes en `fonts/`.
+- GitHub: `rodrignzlzz/FaventSolutions` (público), rama `main`. Publicado con **GitHub Pages** (rama `main`, carpeta raíz): cada push a `main` se publica en **https://www.faventsolutions.com** (`faventsolutions.com` redirige a `www`).
+- **No borrar ni modificar el archivo `CNAME`** (contiene `www.faventsolutions.com`).
+- Dominio en **Namecheap** (DNS de Namecheap): cuatro registros A de `@` a GitHub Pages (185.199.108–111.153), CNAME `www` → `rodrignzlzz.github.io.` y TXT `_github-pages-challenge-rodrignzlzz` (verificación del dominio en la cuenta de GitHub). El correo es **Namecheap Private Email** (MX, SPF, autodiscover, autoconfig, en «Mail Settings»): no tocar esos registros.
+- Web estática: un único `index.html` con CSS y JS en línea, sin build ni dependencias. Fuentes en `fonts/`. `robots.txt` y `sitemap.xml` en la raíz (actualizar `sitemap.xml` al añadir páginas).
 - Vista local: `python -m http.server 5180` en esta carpeta (configurado en `.claude/launch.json`).
 - El formulario de contacto abre un email ya escrito a `info@favent.es` (constante `CONTACT` en el script). Para enviarlo sin abrir el correo, conectar un servicio externo (Web3Forms, Formspree…).
 
@@ -24,7 +27,7 @@ Parte de la base nocturna de favent.app (`favent-web-main/DESIGN.md`, identidad 
 - Los QR dibujados son decorativos (no se pueden escanear).
 
 ## Pendientes
-1. Confirmar el dominio de Favent Solutions. (El email de contacto es `info@favent.es`, confirmado el 4 dic 2026.)
+1. Email de contacto: `info@favent.es` (confirmado el 4 dic 2026). Valorar uno del dominio propio (p. ej. `info@faventsolutions.com`, ya hay Private Email).
 2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
 3. Imagen social (`og:image`) e iconos PNG para Apple/Android a partir de `favicon.svg`.
 4. Fotos reales de productos NFC/QR cuando existan.
