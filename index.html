@@ -243,17 +243,6 @@ section[id]{scroll-margin-top:96px}
 .stage.in .dev{opacity:1;transform:none;transition:transform .8s var(--ease-out),opacity .5s ease;transition-delay:calc(var(--k) * 90ms)}
 .stage.in .rail,.stage.in .sc-dot,.stage.in .sc-cap{opacity:1;transition:opacity .5s ease .4s}
 
-/* Piezas sueltas (se usan en la ilustración de la sección de piezas) */
-.nfc{position:absolute;z-index:4;right:19%;top:65%;width:24%;aspect-ratio:85.6/54;border-radius:1.4cqw;padding:1.8cqw;display:grid;grid-template-rows:auto 1fr auto;background:var(--surface-1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 24px 50px rgba(0,0,0,.55);transform:rotate(-9deg);color:var(--ink)}
-.nfc-top{display:flex;justify-content:space-between;align-items:center}
-.nfc .nfc-mk{width:2.6cqw;height:2.6cqw}
-.nfc svg{width:2.6cqw;height:2.6cqw;color:var(--ink-2)}
-.nfc-chip{width:3.6cqw;height:2.8cqw;border-radius:.5cqw;background:#C9B07A;align-self:center}
-.nfc-n{font-size:1.25cqw;font-weight:500;letter-spacing:-.01em}
-.nfc-n small{display:block;font:400 .95cqw/1.3 var(--m);color:var(--ink-muted)}
-.qr{position:absolute;z-index:4;left:1%;top:47%;width:17%;padding:1.3cqw;border-radius:1.6cqw;background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.5);transform:rotate(7deg);color:var(--s-ink);display:grid;gap:1cqw}
-.qr svg{width:100%;height:auto}
-.qr span{font:500 1.15cqw/1 var(--m);text-align:center;color:var(--s-muted)}
 .motion-btn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink-muted);transition:border-color var(--d-2) ease,color var(--d-2) ease,transform var(--d-1) var(--ease-out)}
 .motion-btn:active{transform:scale(.94)}
 .motion-btn svg{width:14px;height:14px}
@@ -289,6 +278,7 @@ section[id]{scroll-margin-top:96px}
 .plain svg{width:22px;height:22px;color:var(--sig-soft);margin-bottom:6px}
 .plain h3{font-size:18px;line-height:1.3;letter-spacing:-.015em}
 .plain p{font-size:var(--t-ui);color:var(--ink-muted);max-width:40ch}
+.p-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 /* Pantallas dibujadas (siempre claras: «pantallas encendidas») */
 .mini{background:#fff;border:1px solid var(--s-line);border-radius:var(--r-3);color:var(--s-ink);box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;font-size:13px}
@@ -340,19 +330,6 @@ section[id]{scroll-margin-top:96px}
 .score b{position:absolute;font:500 12px/1 var(--m);color:#1D5B3A;font-variant-numeric:tabular-nums}
 .score div{position:relative;display:grid;place-items:center}
 .score span{font-size:10.5px;color:var(--s-muted);text-align:center;line-height:1.2}
-/* NFC y QR (tarjeta ancha) */
-.nq{position:relative;border-radius:var(--r-3);padding:28px;min-height:300px;display:grid;place-items:center;background:var(--canvas);border:1px solid var(--line);overflow:hidden;container-type:inline-size}
-.nq-items{position:relative;width:100%;max-width:440px;aspect-ratio:440/280}
-.nq .nfc{right:auto;left:2%;top:14%;width:52%;border-radius:3cqw;padding:3.6cqw;transform:rotate(-7deg)}
-.nq .nfc .nfc-mk{width:5.6cqw;height:5.6cqw}
-.nq .nfc svg{width:5.4cqw;height:5.4cqw}
-.nq .nfc-chip{width:7.6cqw;height:5.8cqw;border-radius:1cqw}
-.nq .nfc-n{font-size:2.8cqw}
-.nq .nfc-n small{font-size:2.1cqw}
-.nq .qr{left:auto;right:3%;top:8%;width:36%;padding:2.6cqw;border-radius:3cqw;transform:rotate(6deg)}
-.nq .qr span{font-size:2.4cqw}
-.nq .tag{position:absolute;z-index:5;left:38%;bottom:0;width:26%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 18px 40px rgba(0,0,0,.5)}
-.nq .tag svg{width:34%;height:34%;color:var(--sig-soft)}
 
 /* ===== Frase grande ===== */
 .statement{padding:var(--sp) 0;border-top:1px solid var(--line)}
@@ -389,9 +366,69 @@ section[id]{scroll-margin-top:96px}
 .fv-tot span{color:var(--s-muted)}
 .fv-tot b{font:500 13px/1 var(--m);color:#1D5B3A;background:#E5F1EA;padding:5px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
 .fv-panel + .ex{margin-top:10px}
+/* ===== Piezas dibujadas =====
+   Cada vitrina (.shelf) es un contenedor: las piezas se miden en cqw y escalan con ella.
+   Son ilustraciones, no fotos; por eso llevan «Ilustración de ejemplo». Los QR son decorativos. */
+.pz-fig{display:grid;gap:10px;min-width:0}
+.card > .pz-fig{margin-bottom:10px}
+.shelf{position:relative;container-type:inline-size;aspect-ratio:5/4;border-radius:var(--r-3);background:var(--canvas);border:1px solid var(--line);overflow:hidden}
+.wide .shelf{aspect-ratio:16/11}
+.shelf.tbl::after{content:"";position:absolute;left:0;right:0;top:82%;height:1px;background:var(--line-2)}
+.pz{position:absolute;z-index:1}
+.pz::before{content:"";position:absolute;inset:var(--fr,2cqw);border-radius:var(--frr,2cqw);border:1px solid currentColor;opacity:.14;pointer-events:none}
+.pz-d{background:var(--surface-1);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),var(--shadow)}
+.pz-l{background:var(--s-canvas);color:var(--s-ink);box-shadow:var(--shadow)}
+.pz-d .pz-m{color:var(--ink-muted)}
+.pz-l .pz-m{color:var(--s-muted)}
+.pz-std::after{content:"";position:absolute;left:16%;right:16%;top:100%;height:1.5cqw;border-radius:0 0 .8cqw .8cqw;background:#232833;border-top:1px solid #4A5262}
+.pz-qr{background:#fff;border-radius:1.6cqw;padding:1.4cqw}
+.pz-l .pz-qr{box-shadow:inset 0 0 0 1px var(--s-line)}
+.pz-qr svg{display:block;width:100%;height:auto}
+.pz-d .pz-wv{color:var(--sig-soft)}
+.pz-l .pz-wv{color:var(--s-accent)}
+/* Tarjetas de visita: anverso oscuro y reverso claro */
+.vc{width:60%;aspect-ratio:85.6/54;border-radius:3cqw;padding:5.4cqw;--fr:1.8cqw;--frr:1.6cqw}
+.vc-b{right:6%;top:9%;transform:rotate(6deg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3cqw}
+.vc-b .pz-qr{width:17cqw;align-self:center}
+.vc-bt{display:grid;align-content:start;gap:1.4cqw}
+.vc-bt b{font-size:3.6cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
+.vc-bt span{font:400 2.3cqw/1.3 var(--m)}
+.vc-f{z-index:2;left:6%;bottom:10%;transform:rotate(-5deg);display:grid;grid-template-rows:auto 1fr}
+.vc-top{display:flex;align-items:flex-start;justify-content:space-between}
+.vc-top b{font-size:4.2cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
+.vc-top svg{width:6cqw;height:6cqw}
+.vc-id{align-self:end;display:grid;gap:1.3cqw}
+.vc-id b{font-size:3.6cqw;font-weight:500;letter-spacing:-.02em;line-height:1}
+.vc-id span{font-size:2.5cqw;line-height:1.2}
+/* Placa de reseñas y pegatina */
+.rv{left:12%;bottom:calc(18% + 1.5cqw);width:40%;aspect-ratio:3/4.2;border-radius:3cqw;padding:4.8cqw 3.6cqw 3.8cqw;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;text-align:center;gap:2.2cqw;--fr:1.6cqw;--frr:1.8cqw}
+.rv > b{font-size:2.8cqw;font-weight:600;letter-spacing:-.02em;line-height:1}
+.rv-st{display:flex;gap:.9cqw;margin-top:1.6cqw}
+.rv-st svg{width:3.8cqw;height:3.8cqw}
+.rv-t{display:grid;gap:1.2cqw;align-content:start}
+.rv-t b{font-size:4cqw;font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.rv-t span{font-size:2.4cqw;line-height:1.25}
+.rv-b{display:flex;align-items:center;gap:2.4cqw}
+.rv-b .pz-qr{width:9.5cqw;padding:.9cqw;border-radius:1.1cqw}
+.rv-b .pz-wv{width:5.4cqw;height:5.4cqw}
+.stk{right:11%;top:16%;width:27%;aspect-ratio:1;border-radius:3.4cqw;padding:3cqw;display:grid;justify-items:center;align-content:center;gap:1.8cqw;text-align:center;transform:rotate(5deg);--fr:1.3cqw;--frr:2.3cqw}
+.stk .pz-wv{width:6.4cqw;height:6.4cqw}
+.stk b{font-size:2.9cqw;font-weight:600;letter-spacing:-.02em;line-height:1.12}
+/* Carta de mesa y etiqueta de producto */
+.mn{left:12%;bottom:calc(18% + 1.5cqw);width:38%;aspect-ratio:3/4.1;border-radius:3cqw;padding:4.4cqw 3.6cqw 3.8cqw;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;text-align:center;gap:2cqw;--fr:1.6cqw;--frr:1.8cqw}
+.mn > b{font-size:3.4cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
+.mn .pz-qr{width:62%;align-self:center}
+.mn > span{font-size:3cqw;font-weight:500;line-height:1.1}
+.mn small{display:flex;gap:1.8cqw;font:500 2.1cqw/1 var(--m)}
+.mn small i{font-style:normal}
+.tg{right:15%;top:13%;width:21%;aspect-ratio:1/1.72;border-radius:2.4cqw;padding:7.4cqw 2.6cqw 2.8cqw;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;gap:1.6cqw;transform:rotate(7deg);transform-origin:50% 3.6cqw;--fr:1.2cqw;--frr:1.5cqw}
+.tg-h{position:absolute;left:50%;top:2.6cqw;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;border-radius:50%;background:var(--canvas);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.tg-h::after{content:"";position:absolute;left:50%;bottom:50%;width:1px;height:24cqw;background:var(--ink-dim)}
+.tg > b{font-size:2.6cqw;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.tg .pz-qr{width:80%;align-self:center;padding:.9cqw;border-radius:1.1cqw}
+.tg > span{font-size:2.2cqw;line-height:1.2}
+
 /* Líneas de producto */
-.prod-ico{width:100%;aspect-ratio:16/9;border-radius:var(--r-3);margin-bottom:10px;display:grid;place-items:center;background:var(--canvas);border:1px solid var(--line);overflow:hidden}
-.prod-ico svg{width:80%;height:auto}
 
 /* ===== Proceso ===== */
 .steps-w{position:relative}
@@ -554,6 +591,9 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
   .nav-end{display:none}
   .mtab a{padding:0 8px;font-size:13px}
 }
+@media (min-width:641px) and (max-width:960px){
+  .p-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+}
 /* Pantallas táctiles: zonas de toque de 44 px como mínimo */
 @media (pointer:coarse){
   .logo{min-height:44px}
@@ -580,6 +620,7 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
     <path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#E9EEF6" stroke-width="2.4" stroke-linecap="round"/>
     <path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#E9EEF6" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
   </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6 14.9 8.5l6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></symbol>
 </svg>
 <a class="skip" href="#main">Saltar al contenido</a>
 
@@ -750,53 +791,89 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 
       <article class="card wide">
         <div class="wide-copy">
-          <h3>Diseño, fabricación y programación</h3>
-          <p>Nos encargamos de la pieza entera: la diseñamos con tu identidad, la fabricamos, la programamos y la conectamos a tu web o a tu software.</p>
+          <h3>Tarjetas de visita NFC</h3>
+          <p>Una sola tarjeta, diseñada con tu marca. No se reparte: se acerca al móvil y tu contacto, tu web y tus redes quedan guardados.</p>
           <ul class="list">
-            <li>Tarjetas, placas, pegatinas y etiquetas con tu logotipo, tus colores y tu tipografía</li>
-            <li>Enlaces dinámicos: cambia el destino sin volver a fabricar la pieza</li>
-            <li>Funcionan con cualquier móvil actual, sin instalar apps</li>
-            <li>Todas llevan código QR además de NFC</li>
-            <li>Estadísticas de escaneos y toques</li>
+            <li>Tu logotipo, tus colores y tu tipografía en las dos caras</li>
+            <li>Código QR en el reverso, para quien no tenga NFC</li>
+            <li>Cambias tus datos cuando quieras, sin pedir otra tarjeta</li>
           </ul>
         </div>
-        <div class="vis">
-          <div class="nq">
-            <div class="nq-items" aria-hidden="true">
-              <div class="nfc">
-                <div class="nfc-top"><svg class="nfc-mk" viewBox="0 0 32 32"><use href="#mk"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
-                <span class="nfc-chip"></span>
-                <span class="nfc-n">Tu Marca<small>Tarjeta NFC</small></span>
-              </div>
-              <div class="qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><span>QR dinámico</span></div>
-              <div class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
+        <div class="pz-fig">
+          <div class="shelf" aria-hidden="true">
+            <div class="pz pz-l vc vc-b">
+              <div class="vc-bt"><b>Tu Marca</b><span class="pz-m">tumarca.com</span></div>
+              <div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
+            </div>
+            <div class="pz pz-d vc vc-f">
+              <div class="vc-top"><b>Tu Marca</b><svg class="pz-wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
+              <div class="vc-id"><b>Tu nombre</b><span class="pz-m">Tu cargo</span></div>
             </div>
           </div>
-          <span class="ex">Vista de ejemplo</span>
+          <span class="ex">Ilustración de ejemplo</span>
         </div>
       </article>
 
-      <div class="grid g-3">
+      <div class="grid g-2">
         <article class="card">
-          <div class="prod-ico" aria-hidden="true">
-            <svg viewBox="0 0 160 90" fill="none"><rect x="30" y="16" width="100" height="62" rx="9" fill="#121826" stroke="rgba(255,255,255,.18)"/><rect x="42" y="38" width="16" height="12" rx="2.5" fill="#C9B07A"/><use href="#mk" x="42" y="23" width="11" height="11"/><rect x="57" y="26.5" width="22" height="4" rx="2" fill="rgba(255,255,255,.5)"/><path d="M112 36a8 8 0 0 1 0 12M117 32a14 14 0 0 1 0 20" stroke="#7CB8FF" stroke-width="1.8" stroke-linecap="round"/><rect x="42" y="60" width="38" height="4" rx="2" fill="rgba(255,255,255,.4)"/></svg>
-          </div>
-          <h3>Tarjetas de visita NFC</h3>
-          <p>Una sola tarjeta, diseñada con tu marca. No se reparte: se acerca al móvil y tu contacto, tu web y tus redes quedan guardados. Actualizable cuando quieras.</p>
-        </article>
-        <article class="card">
-          <div class="prod-ico" aria-hidden="true">
-            <svg viewBox="0 0 160 90" fill="none"><rect x="48" y="10" width="64" height="72" rx="10" fill="#F6F6F3"/><path d="M80 24l3.2 6.5 7.2 1-5.2 5 1.2 7.1L80 40.3l-6.4 3.3 1.2-7.1-5.2-5 7.2-1z" fill="#2F81FF"/><rect x="60" y="52" width="40" height="4" rx="2" fill="#C9CCC6"/><rect x="66" y="61" width="28" height="4" rx="2" fill="#DCDFDA"/><path d="M118 38a8 8 0 0 1 0 12M123 34a14 14 0 0 1 0 20" stroke="#7CB8FF" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="pz-fig">
+            <div class="shelf tbl" aria-hidden="true">
+              <div class="pz pz-d pz-std rv">
+                <b>Tu Marca</b>
+                <span class="rv-st"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></span>
+                <div class="rv-t"><b>¿Qué tal todo?</b><span class="pz-m">Deja tu reseña en Google</span></div>
+                <div class="rv-b"><div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div><svg class="pz-wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
+              </div>
+              <div class="pz pz-l stk"><svg class="pz-wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg><b>Tu reseña, con un toque</b></div>
+            </div>
+            <span class="ex">Ilustración de ejemplo</span>
           </div>
           <h3>Placas de reseñas</h3>
-          <p>Para el mostrador o la mesa, a juego con tu local. El cliente acerca el móvil o escanea el QR y llega directo a dejar su reseña en Google.</p>
+          <p>Para el mostrador o la mesa, a juego con tu local. El cliente acerca el móvil o escanea el QR y llega directo a dejar su reseña en Google. También en pegatina, para la puerta o el escaparate.</p>
         </article>
         <article class="card">
-          <div class="prod-ico" aria-hidden="true">
-            <svg viewBox="0 0 160 90" fill="none"><rect x="36" y="12" width="44" height="68" rx="6" fill="#F6F6F3"/><rect x="44" y="22" width="28" height="4" rx="2" fill="#1E2226"/><rect x="44" y="32" width="22" height="3" rx="1.5" fill="#C9CCC6"/><rect x="44" y="40" width="26" height="3" rx="1.5" fill="#C9CCC6"/><rect x="44" y="48" width="18" height="3" rx="1.5" fill="#C9CCC6"/><rect x="88" y="26" width="38" height="38" rx="6" fill="#fff"/><g fill="#1E2226"><rect x="93" y="31" width="10" height="10" rx="1.5"/><rect x="111" y="31" width="10" height="10" rx="1.5"/><rect x="93" y="49" width="10" height="10" rx="1.5"/><rect x="111" y="49" width="4" height="4"/><rect x="117" y="55" width="4" height="4"/><rect x="111" y="55" width="3" height="3"/></g></svg>
+          <div class="pz-fig">
+            <div class="shelf tbl" aria-hidden="true">
+              <div class="pz pz-l pz-std mn">
+                <b>Tu Marca</b>
+                <div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
+                <span>Escanea la carta</span>
+                <small class="pz-m"><i>ES</i><i>EN</i><i>DE</i><i>FR</i></small>
+              </div>
+              <div class="pz pz-d tg">
+                <span class="tg-h"></span>
+                <b>Tu Marca</b>
+                <div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
+                <span class="pz-m">Ver la ficha</span>
+              </div>
+            </div>
+            <span class="ex">Ilustración de ejemplo</span>
           </div>
           <h3>Cartas y catálogos QR</h3>
-          <p>El QR, integrado en el diseño de tu carta, tu catálogo o tu ficha de producto. El contenido, siempre al día y en varios idiomas, sin volver a imprimir.</p>
+          <p>El QR, integrado en el diseño de tu carta, tu catálogo o la etiqueta de tu producto. El contenido, siempre al día y en varios idiomas, sin volver a imprimir.</p>
+        </article>
+      </div>
+
+      <div class="plain p-4">
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8.5 16 3.5-8 3.5 8M9.8 13.5h4.4"/></svg>
+          <h3>Diseñadas con tu marca</h3>
+          <p>Tu logotipo, tus colores y tu tipografía. Ves el diseño antes de que fabriquemos nada.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h11"/><path d="m11 7 5 5-5 5"/><path d="M20 5v14"/></svg>
+          <h3>Hechas de principio a fin</h3>
+          <p>Diseñamos la pieza, la fabricamos, la programamos y la conectamos a tu web o a tu software.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.5 4M20 20v-3.5h-3.5"/></svg>
+          <h3>Actualizables</h3>
+          <p>Con enlaces dinámicos cambias el destino sin volver a fabricar la pieza, y ves cuántos toques y escaneos recibe.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+          <h3>Para cualquier móvil</h3>
+          <p>NFC y código QR en la misma pieza. Funciona con iPhone y Android, sin instalar apps.</p>
         </article>
       </div>
     </div>
