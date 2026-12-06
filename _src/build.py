@@ -636,15 +636,15 @@ def build_webs():
 
 # ================================================================ SECTORES
 def product(p):
-    ok = p['estado'] == 'Ya funciona'
+    # Sin etiqueta «Ya funciona» / «A medida»: el dueño no las quiere en la web (sí en los PDF).
     return '''
           <details class="prod" id="%s">
-            <summary><span class="prod-n">%s</span><span class="prod-m">%s</span>%s%s</summary>
+            <summary><span class="prod-n">%s</span><span class="prod-m">%s</span>%s</summary>
             <div class="prod-b">
               <div><p class="was-l"><b>Antes</b>%s</p><p>%s</p><ul class="list">%s</ul></div>
               %s
             </div>
-          </details>''' % (slug(p['nombre']), e(p['nombre']), e(p['mejora']), tag(p['estado'], ok), I_PLUS, e(p['antes']), e(p['que_cambia']),
+          </details>''' % (slug(p['nombre']), e(p['nombre']), e(p['mejora']), I_PLUS, e(p['antes']), e(p['que_cambia']),
                            ''.join('<li>%s</li>' % e(d) for d in p['detalle']), tcv(p, True))
 
 
@@ -662,10 +662,6 @@ def build_sector(key, path, short, para, pdf):
         </div>
       </div>''' % (e(pk['nombre']), e(pk['texto']), ''.join(product(by[n]) for n in pk['incluye']))
     assert used == set(by), (key, set(by) - used)
-    has_ok = any(p['estado'] == 'Ya funciona' for p in s['productos'])
-    ok_txt = 'Ya está hecho en el software de USA Auto Drivers, un proyecto real.' if key == 'vehiculos' else 'Ya está hecho en la app de Favent.'
-    legend = '<ul class="legend">' + ('<li>%s%s</li>' % (tag('Ya funciona', True), ok_txt) if has_ok else '') + '<li>%s%s</li></ul>' % (
-        tag('A medida'), 'Lo construimos para tu negocio.' if has_ok else 'Todos los productos de este sector se construyen para tu negocio.')
     extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>%s</div>' % (
         WA, I_WA, NEW_TAB, '<a class="btn btn-ghost" href="/pdf/%s" target="_blank" rel="noopener">Ver el PDF%s</a>' % (pdf, NEW_TAB) if pdf else '')
     body = phero([('Sectores', '/sectores/'), (short, None)], s['titular'], s['subtitulo'], extra)
@@ -691,12 +687,12 @@ def build_sector(key, path, short, para, pdf):
     <div class="wrap">
       <div class="head">
         <h2 class="h2" id="h-prods">Productos para %s<span class="dot"></span></h2>
-        <div style="display:grid;gap:16px"><p class="lead">Toca un producto para ver qué cambia en tu tiempo, en tu control y en tus ventas.</p>%s</div>
+        <p class="lead">Toca un producto para ver qué cambia en tu tiempo, en tu control y en tus ventas.</p>
       </div>%s
     </div>
   </section>
 ''' % (''.join('<article><h3>%s</h3><p>%s</p></article>' % (e(x['titulo']), e(x['texto'])) for x in s['problemas']),
-       e(s['por_donde_empezar']), EXAMPLE[key], e(para), legend, packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
+       e(s['por_donde_empezar']), EXAMPLE[key], e(para), packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
     if pdf:
         body += downloads([(pdf, '%s: un producto por página' % short)])
     body += cta_band(sector=path)
