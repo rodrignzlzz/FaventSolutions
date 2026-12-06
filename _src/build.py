@@ -92,6 +92,45 @@ I_NFC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 MARK = ('<svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true">'
         '<rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="#C9A76B" stroke-width="3"/>'
         '<rect class="pc" x="15" y="15" width="9" height="9" rx="2.2" fill="#C9A76B"/></svg>')
+# Vitrina del inicio (pedida por el dueño el 7 dic 2026): las piezas pasan de una a otra con el scroll.
+# (tipo, material, dibujo). Los QR los rellena site.js; son decorativos.
+_Q = '<svg class="vq" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>'
+_STAR = '<svg viewBox="0 0 24 24"><use href="#star"/></svg>'
+VITRINA = [
+    ('QR grabado', 'Lámina de acero cepillado',
+     '<div class="o-plate"><i class="scr"></i><i class="scr"></i><i class="scr"></i><i class="scr"></i>'
+     '<span class="o-brand">tu marca</span>' + _Q + '<span class="o-cta">Escanea y reserva</span><i class="vp-sheen"></i></div>'),
+    ('QR y NFC', 'Bloque de madera',
+     '<div class="o-block"><i class="bt"></i><i class="bs"></i><div class="bf"><span class="o-brand">tu marca</span>' + _Q +
+     '<span class="o-cta">' + I_NFC + 'Acerca el móvil</span></div></div>'),
+    ('QR en mármol', 'Mármol con base de hierro',
+     '<div class="o-marble"><div class="ms"><span class="o-brand">tu marca</span>' + _Q + '<span class="o-cta">La carta, aquí</span></div>'
+     '<div class="mb"></div></div>'),
+    ('Tarjeta NFC', 'PVC negro, con QR detrás',
+     '<div class="o-cards"><div class="cb">' + _Q + '<span>tumarca.com</span></div>'
+     '<div class="cf"><span class="o-brand">tu marca</span>' + I_NFC + '<span class="cn">Nombre Apellido</span></div></div>'),
+    ('Placa de reseñas', 'Aluminio, con NFC y QR',
+     '<div class="o-review"><span class="rs">' + _STAR * 5 + '</span><span class="rt">¿Te ha gustado?</span>' + _Q +
+     '<span class="o-cta">' + I_NFC + 'Déjanos tu reseña</span><i class="vp-sheen"></i></div>'),
+]
+
+
+def vitrina():
+    n = len(VITRINA)
+    pz = ''.join('<div class="vp%s" data-k="%d"><i class="vp-sh"></i><div class="vp-o">%s</div></div>' % (' on' if k == 0 else '', k, o)
+                 for k, (_, _, o) in enumerate(VITRINA))
+    names = ''.join('<li class="vn%s"><b>%s</b><span>%s</span></li>' % (' on' if k == 0 else '', e(t), e(m)) for k, (t, m, _) in enumerate(VITRINA))
+    dots = ''.join('<button type="button" aria-label="%s, %s"%s><i></i></button>' % (e(t), e(m), ' aria-current="true"' if k == 0 else '')
+                   for k, (t, m, _) in enumerate(VITRINA))
+    return '''            <div class="vit-stage" aria-hidden="true">%s</div>
+            <div class="vit-cap">
+              <span class="vit-i"><b>01</b> / %02d</span>
+              <ol class="vit-names" aria-live="polite">%s</ol>
+              <div class="vit-dots" role="group" aria-label="Piezas">%s</div>
+            </div>
+            <span class="ex">Ilustraciones de ejemplo</span>''' % (pz, n, names, dots)
+
+
 LOGO = '<span class="sl" translate="no">' + MARK + '<span class="sl-w">favent<i></i><b>solutions</b></span></span>'
 NEW_TAB = '<span class="sr"> (se abre en otra pestaña)</span>'
 
@@ -541,34 +580,25 @@ def build_home():
 
     w = c['webs']
     body = '''
-  <section class="hero" aria-labelledby="h-hero">
-    <div class="wrap hero-grid">
-      <div class="hero-in">
-        <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
-        <p class="lead">QR y NFC en madera, metal, aluminio y PVC, conectados a tu web, a tus reservas y a tu software.</p>
-        <div class="hero-cta">
-          <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
-          <a class="btn btn-ghost" href="/webs/">Ver webs</a>
-        </div>
-      </div>
-      <div class="piece" id="piece" data-mat="metal">
-        <div class="piece-dev" aria-hidden="true">
-          <div class="pq">
-            <span class="pq-brand">tu marca</span>
-            <svg class="pq-qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
-            <span class="pq-cta">''' + I_NFC + '''Acerca el móvil o escanea</span>
-            <i class="pq-sheen"></i>
+  <section class="hero hero-v" aria-labelledby="h-hero">
+    <div class="hv-track" id="vit" style="--n:''' + str(len(VITRINA)) + '''">
+      <div class="hv-stick">
+        <div class="wrap hero-grid">
+          <div class="hero-in">
+            <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
+            <p class="lead">QR y NFC en madera, metal, mármol, aluminio y PVC, conectados a tu web, a tus reservas y a tu software.</p>
+            <div class="hero-cta">
+              <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
+              <a class="btn btn-ghost" href="/webs/">Ver webs</a>
+            </div>
           </div>
-          <div class="pq-base"></div>
+          <div class="vit">
+''' + vitrina() + '''
+          </div>
+          <div class="hv-sp2" aria-hidden="true"></div>
         </div>
-        <div class="mats" role="group" aria-label="Material de la pieza">
-          <button type="button" data-m="madera" aria-pressed="false"><i style="--c:#A97C53"></i>Madera</button>
-          <button type="button" data-m="metal" aria-pressed="true"><i style="--c:#C9A76B"></i>Metal</button>
-          <button type="button" data-m="aluminio" aria-pressed="false"><i style="--c:#C5C8CC"></i>Aluminio</button>
-          <button type="button" data-m="pvc" aria-pressed="false"><i style="--c:#F1EFE9"></i>PVC</button>
-        </div>
-        <span class="ex">Ilustración de ejemplo</span>
       </div>
+      <div class="hv-sp" aria-hidden="true"></div>
     </div>
   </section>
 
