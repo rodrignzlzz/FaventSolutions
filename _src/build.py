@@ -56,6 +56,15 @@ def slug(s):
 
 
 CAT = json.loads(read(SRC, 'catalogo.json'))
+# Sectores retirados de la web por el dueño (6 dic 2026): poco informatizados, o llevados por empresas más grandes
+# con programas del sector ya asentados. Sus textos siguen en catalogo.json y en _src/sectores/ por si vuelven:
+# para recuperar uno, quitarlo de aquí (y, si es alojamientos o vehiculos, volver a ponerlo en SECT).
+RETIRADOS = {'alojamientos', 'vehiculos', 'ciclismo', 'rent-a-car-y-alquiler-de-motos', 'puertos-deportivos-y-varaderos',
+             'gestoras-de-alquiler-vacacional', 'golf', 'clinicas-dentales-fisio-y-psicologia', 'veterinarias', 'inmobiliarias',
+             'coworkings-y-salas'}
+CAT['sectores'] = {k: v for k, v in CAT['sectores'].items() if k not in RETIRADOS}
+CAT['mas_sectores'] = [m for m in CAT['mas_sectores'] if slug(m['sector']) not in RETIRADOS]
+assert len(CAT['sectores']) + len(CAT['mas_sectores']) == 34 - len(RETIRADOS), 'algún sector retirado no se ha encontrado'
 # Catálogo completo (problemas, productos y packs) de los sectores de «más sectores»: _src/sectores/<sector>.json,
 # con el mismo esquema que CAT['sectores']. Lo comprueba _src/valida_sectores.py. El sector que aún no lo tenga
 # sale con su camino en cinco pasos.
@@ -84,13 +93,11 @@ NEW_TAB = '<span class="sr"> (se abre en otra pestaña)</span>'
 SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
     ('nautica', 'nautica', 'Náutica', 'náutica', 'Favent-Solutions-Nautica.pdf'),
     ('restaurantes', 'restaurantes', 'Restaurantes', 'restaurantes', 'Favent-Solutions-Restaurantes.pdf'),
-    ('alojamientos', 'alojamientos', 'Alojamientos', 'alojamientos', 'Favent-Solutions-Alojamientos.pdf'),
-    ('vehiculos', 'transporte-de-vehiculos', 'Transporte de vehículos', 'transporte de vehículos', 'Favent-Solutions-Transporte-de-vehiculos.pdf'),
-]
+]  # alojamientos y transporte de vehículos, retirados (ver RETIRADOS)
 
 # Los PDF de pdf/ los genera _src/pdfs.py con este mismo catálogo.
 PDF_WEBS = ('Favent-Solutions-Webs.pdf', 'Webs: las nueve piezas, con capturas de proyectos reales')
-PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Resumen: 30 sectores, cada uno en cinco pasos')
+PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Resumen: %d sectores, cada uno en cinco pasos' % len(CAT['mas_sectores']))
 PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas y un software a medida, con sus capturas')
 PDF_PIEZAS = ('Favent-Solutions-Piezas.pdf', 'Piezas: tarjetas NFC, placas de reseñas y cartas con QR')
 PDFS_SECT = [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
@@ -392,15 +399,21 @@ def scard(name, sl, pdf, pg=None, anchor=False):
 FOTOS_SEC = '<p class="ex" style="margin-top:14px">Fotos de referencia, de Unsplash.</p>'
 
 
+def mas_card(m):
+    sl = slug(m['sector'])
+    return scard(m['sector'], sl, 'sectores/Favent-Solutions-%s.pdf' % sl, '/sectores/%s/' % sl, anchor=True)
+
+
 def sector_cards():
-    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + '</ul>'
+    """Las cuatro del inicio: los sectores de SECT y, hasta cuatro, los primeros de los demás."""
+    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + ''.join(
+        mas_card(m).replace(' id="%s"' % slug(m['sector']), '') for m in CAT['mas_sectores'][:max(0, 4 - len(SECT))]) + '</ul>'
 
 
 def all_cards():
-    """Los 34 sectores en una sola rejilla, al mismo nivel: los cuatro primeros arriba y después el resto."""
+    """Todos los sectores en una sola rejilla, al mismo nivel: los de SECT arriba y después el resto."""
     return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + ''.join(
-        scard(m['sector'], slug(m['sector']), 'sectores/Favent-Solutions-%s.pdf' % slug(m['sector']), '/sectores/%s/' % slug(m['sector']), anchor=True)
-        for m in CAT['mas_sectores']) + '</ul>'
+        mas_card(m) for m in CAT['mas_sectores']) + '</ul>'
 
 
 # ---------------------------------------------------------------- pantallas dibujadas (ejemplos de sector)
@@ -446,16 +459,7 @@ EXAMPLE = {
               [('Arroz de gamba roja', '24,00 €', 'Para dos personas'), ('Arroz negro con alioli', '19,50 €', 'Sepia y calamar'),
                ('Paella de verduras', '16,00 €', 'De temporada'), ('Fideuá de marisco', '21,00 €', 'Con alioli suave')], 'Reservar mesa'),
         'un restaurante ficticio'),
-    'alojamientos': drawn(
-        panel('panel.tumarca.com', 'Reservas del mes', 'Julio', [('Reservas', '42'), ('Huéspedes', '96'), ('Comisión', '318 €')],
-              [('Lun 14', 'Paseo en barco', '2 personas', 'Pagada', False), ('Mar 15', 'Ruta en bici', '4 personas', 'Pagada', False),
-               ('Jue 17', 'Cata en bodega', '2 personas', 'Pagada', False), ('Vie 18', 'Traslado al aeropuerto', '3 personas', 'Nueva', True)]),
-        phone('Finca Son Brisa', ['Excursiones', 'Comer', 'Traslados'],
-              [('Paseo en barco al atardecer', '65,00 €', '2 h 30 min, desde el puerto'), ('Ruta en bici por la sierra', '45,00 €', 'Con guía, medio día'),
-               ('Cata en una bodega', '30,00 €', 'Cinco vinos de la isla'), ('Mercado y cocina', '55,00 €', 'Por la mañana')], 'Reservar'),
-        'un alojamiento ficticio'),
-    'vehiculos': duo('usad-d', 'usad-m', label('Proyecto real · usaautodrivers.com, con datos de prueba')),
-}
+}  # los ejemplos de alojamientos y de transporte de vehículos se quitaron con sus sectores (están en el historial de git)
 
 
 # ================================================================ INICIO
@@ -741,7 +745,7 @@ def lower1(t):
 
 
 def build_mas(k):
-    """La página de uno de los 30 sectores. Con catálogo completo (FULL), la misma plantilla que los cuatro primeros;
+    """La página de uno de los sectores de mas_sectores. Con catálogo completo (FULL), la misma plantilla que los de SECT;
     si aún no lo tiene, su camino en cinco pasos."""
     mas = CAT['mas_sectores']
     m = mas[k]
@@ -827,7 +831,7 @@ def build_sectores():
     body += downloads([PDF_MAS], title='En resumen')
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
-                'Software para %d sectores: náutica, restaurantes, alojamientos, transporte de vehículos, rent a car, excursiones, peluquerías y más. Cada uno con su página y su PDF.' % total,
+                'Software para %d sectores: náutica, restaurantes, excursiones, escuelas de buceo y vela, beach clubs, peluquerías y más. Cada uno con su página y su PDF.' % total,
                 'sectores', body)
 
 
@@ -847,7 +851,7 @@ PROJ = [
      'piezas': [4], 'shots': ['favent-d', 'favent-m', 'favent-producto', 'favent-funciona', 'favent-planes']},
     {'id': 'usa-auto-drivers', 'nombre': 'USA Auto Drivers', 'url': 'https://usaautodrivers.com', 'dominio': 'usaautodrivers.com', 'tipo': 'Software de transporte de vehículos',
      'texto': 'Software a medida para una empresa de transporte de vehículos. El cliente pide el traslado, la oficina lo asigna y lo sigue en el mapa, el conductor recoge y entrega el coche con fotos y firma desde su app, y la factura sale sola con los viajes del periodo. Las capturas llevan datos de prueba.',
-     'piezas': [], 'sector': ('transporte-de-vehiculos', 'transporte de vehículos'),
+     'piezas': [], 'uses': 'Software a medida, de la petición del cliente a la factura',
      'shots': ['usad-d', 'usad-m', 'usad-detalle', 'usad-conductor', 'usad-factura']},
 ]
 
@@ -861,7 +865,7 @@ def build_proyectos():
         if u:
             uses = 'Piezas de web que usa: ' + (u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1])
         else:
-            uses = 'Lo que hace, producto a producto: <a href="/%s/">software para %s</a>' % p['sector']
+            uses = e(p['uses'])
         s = p['shots']
         arts += '''
       <article class="proj" id="%s">
@@ -902,7 +906,7 @@ def build_pdfs():
 ''' % (''.join(pdf_row(f, n) for f, n in PDFS), len(CAT['mas_sectores']))
     body += cta_band()
     return page('pdf/index.html', 'Catálogos en PDF | Favent Solutions',
-                'Los catálogos de Favent Solutions en PDF: webs, náutica, restaurantes, alojamientos, transporte de vehículos, más sectores, proyectos y piezas. Para ver o descargar.',
+                'Los catálogos de Favent Solutions en PDF: webs, náutica, restaurantes, más sectores, proyectos y piezas, y uno por cada sector. Para ver o descargar.',
                 '', body)
 
 

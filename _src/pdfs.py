@@ -306,7 +306,7 @@ def proyectos(fname):
         if u:
             uses = 'Piezas de web que usa: ' + (u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1])
         else:
-            uses = 'Lo que hace, producto a producto: software para ' + p['sector'][1]
+            uses = p['uses']
         lab = B.label('Proyecto real' + (' · ' + p['dominio'] if p['dominio'] else ''))
         s = p['shots']
         d.add('<div class="pr web"><div><p class="pjk">%s</p><h2 class="pjn" translate="no">%s</h2><p class="pw">%s</p>'
@@ -435,8 +435,6 @@ DOCS = [  # (clave, documento)
     ('webs', lambda: webs('Favent-Solutions-Webs.pdf')),
     ('nautica', lambda: sector('nautica', 'Náutica', 'náutica', 'Favent-Solutions-Nautica.pdf')),
     ('restaurantes', lambda: sector('restaurantes', 'Restaurantes', 'restaurantes', 'Favent-Solutions-Restaurantes.pdf')),
-    ('alojamientos', lambda: sector('alojamientos', 'Alojamientos', 'alojamientos', 'Favent-Solutions-Alojamientos.pdf')),
-    ('vehiculos', lambda: sector('vehiculos', 'Transporte de vehículos', 'transporte de vehículos', 'Favent-Solutions-Transporte-de-vehiculos.pdf')),
     ('mas', lambda: mas('Favent-Solutions-Mas-sectores.pdf')),
     ('proyectos', lambda: proyectos('Favent-Solutions-Proyectos.pdf')),
     ('piezas', lambda: piezas('Favent-Solutions-Piezas.pdf')),
