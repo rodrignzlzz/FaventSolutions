@@ -88,10 +88,10 @@ I_EYE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width
 I_DOWN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 16.5h12"/></svg>'
 I_WA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8a7.2 7.2 0 0 0-6.2 10.9L3 17l3.4-.8A7.2 7.2 0 1 0 10 2.8z"/></svg>'
 I_NFC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a8.5 8.5 0 0 1 0 12"/><path d="M15 3.5a12 12 0 0 1 0 17"/></svg>'
-MARK = ('<svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#15181C" stroke="#C9A76B" stroke-opacity=".7" stroke-width="1.5"/>'
-        '<rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#C9A76B"/>'
-        '<path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#EEEBE5" stroke-width="2.4" stroke-linecap="round"/>'
-        '<path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#EEEBE5" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg>')
+# Símbolo «la pieza en su marco» (elegido por el dueño el 7 dic 2026): un marco de esquinas redondeadas y una pieza en latón
+MARK = ('<svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true">'
+        '<rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="#C9A76B" stroke-width="3"/>'
+        '<rect class="pc" x="15" y="15" width="9" height="9" rx="2.2" fill="#C9A76B"/></svg>')
 LOGO = '<span class="sl" translate="no">' + MARK + '<span class="sl-w">favent<i></i><b>solutions</b></span></span>'
 NEW_TAB = '<span class="sr"> (se abre en otra pestaña)</span>'
 
@@ -170,14 +170,14 @@ def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Favent Solutions">
-<meta property="og:image" content="{site}/img/og-image.jpg?v=1">
+<meta property="og:image" content="{site}/img/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Favent Solutions: digitalizamos tu empresa">
 <meta name="twitter:card" content="summary_large_image">
-{robots}<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=1">
-<link rel="manifest" href="/site.webmanifest?v=1">{ld}
+{robots}<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">{ld}
 <link rel="preload" href="/fonts/funnel-display-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/michroma-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={css}">
@@ -985,7 +985,7 @@ def build_404():
 
 MANIFEST = {'name': 'Favent Solutions', 'short_name': 'Favent Solutions', 'start_url': '/', 'display': 'browser',
             'background_color': '#0F1114', 'theme_color': '#0F1114', 'lang': 'es',
-            'icons': [{'src': '/img/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/img/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+            'icons': [{'src': '/img/icon-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/img/icon-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'}]}
 
 
 def main():
