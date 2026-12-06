@@ -518,8 +518,6 @@ def build_webs():
     </div>
   </section>
 ''' % (''.join(piece(p) for p in w[:5]), real, ''.join(piece(p) for p in w[5:]))
-    body += downloads([('Favent-Webs-cliente.pdf', 'Las nueve piezas de web, una por página'), ('Favent-Landings.pdf', 'Landings, explicadas'),
-                       ('Favent-Webs-con-reservas.pdf', 'Webs con reservas, explicadas')])
     body += cta_band('Hablemos de tu web', 'Cuéntanos qué tienes hoy y qué te gustaría que hiciera tu web. Te respondemos con una propuesta.')
     return page('webs/index.html', 'Webs y landings con reservas | Favent Solutions',
                 'Nueve piezas para tu web: de la landing esencial a la web con reservas, pago de la señal y agenda. Con proyectos reales.',

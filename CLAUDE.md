@@ -19,7 +19,7 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
   - `assets/site.css` y `assets/site.js`: estilos y script comunes. El generador les pone un sello `?v=` para que el navegador no use una copia vieja.
 - Rutas siempre desde la raíz (`/assets/…`, `/img/…`, `/fonts/…`).
 - `_src/` no se publica (GitHub Pages ignora las carpetas que empiezan por `_`), pero **el repositorio es público**: no guardar en él nada que no se pueda enseñar.
-- Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF descargables en `pdf/`.
+- Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF descargables en `pdf/` (hoy, los de náutica, restaurantes y alojamientos).
 
 ## Diseño: identidad «Señal» (rediseño del 5 dic 2026, paleta «Latón» del 6 dic 2026)
 Parte de la base nocturna de favent.app, pero con identidad propia. Sistema definido en los tokens de `:root` de `assets/site.css`; no añadir valores sueltos.
@@ -46,7 +46,7 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 
 ## Ejemplos de web con reservas: Zafiro Boat (6 dic 2026)
 - **El ejemplo de web con reservas es la de Zafiro Boat**, que es real y funciona entera (lo pidió el dueño): `https://zafiro-reservas.vercel.app/?lang=es` (constante `ZRES` en `_src/build.py`; se llega desde «Reservar ahora» en zafiroboat.com). Calendario con los días libres, horarios con precio, señal del 50 % con tarjeta (Stripe) y tres idiomas.
-- **El dueño mandó quitar los conceptos de diseño (Marea Alta, Pedal Norte) y la demo «Lumen Boats» porque le parecen muy feos. No volver a ponerlos** en la web: ni sus páginas (`/conceptos/`, `/demo-reservas/`), ni sus capturas. Siguen saliendo en tres PDF de `pdf/` (Landings, Webs-cliente y Webs-con-reservas), que son del dueño.
+- **El dueño mandó quitar los conceptos de diseño (Marea Alta, Pedal Norte) y la demo «Lumen Boats» porque le parecen muy feos. No volver a ponerlos** en la web: ni sus páginas (`/conceptos/`, `/demo-reservas/`), ni sus capturas. Por eso tampoco se ofrecen los tres PDF que los traen (`Favent-Landings.pdf`, `Favent-Webs-cliente.pdf` y `Favent-Webs-con-reservas.pdf`): se quitaron de `pdf/` y de la página de Webs el 6 dic 2026, hasta que el dueño tenga una versión sin ellos. Están en la carpeta del encargo.
 - Piezas de `/webs/`: la 5 (diseño a medida) enseña la portada de Zafiro; la 6, sus excursiones; la 7 y la 8, su web de reservas (`img/cap/zres-*.webp`: día y horarios, y pago de la señal); la 9 (agenda) va con una pantalla dibujada («Vista de ejemplo»), porque la agenda de Zafiro es privada y tiene datos de sus clientes. El campo `ejemplo` de `_src/catalogo.json` se cambió para que cada etiqueta diga lo que se ve.
 - Las capturas `zres-*` se hicieron con Chrome sin ventana, eligiendo día y horario en la página y **sin enviar el formulario**. Es la web de un cliente: no hacer reservas de prueba en ella.
 
