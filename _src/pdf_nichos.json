@@ -1,0 +1,293 @@
+{
+ "_nota": "Pasos de los PDF por nicho del 6 dic 2026 (más completos que los de mas_sectores). Los usa el formulario de contacto en lugar de los pasos de mas_sectores de ese sector.",
+ "Escuelas de buceo, vela y surf": [
+  {
+   "nombre": "Landing",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Reserva de inmersiones",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Ficha del buceador online",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Pago de la señal",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Equipo por tallas",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Grupos e instructores",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Check-in con QR en el muelle",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Aviso por mal tiempo",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Cursos y bonos",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Venta en hoteles",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Informes",
+   "ya_funciona": true
+  }
+ ],
+ "Rent a car y alquiler de motos": [
+  {
+   "nombre": "Landing con precios",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Reserva online por fechas",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Agenda de la flota",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Pago y fianza con tarjeta",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Contrato digital y firma",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Entrega con fotos",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Entrega en el hotel",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Localizador GPS",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Mantenimiento e ITV",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Venta en hoteles",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Informes de ocupación",
+   "ya_funciona": true
+  }
+ ],
+ "Excursiones y actividades": [
+  {
+   "nombre": "Landing en varios idiomas",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Plazas por salida",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Pago de la señal",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Punto de encuentro y avisos",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Entrada con QR",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Descargo firmado",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Guías en la agenda",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Aviso por mal tiempo",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Fotos para el cliente",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Venta en hoteles",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Informes por actividad",
+   "ya_funciona": true
+  }
+ ],
+ "Beach clubs": [
+  {
+   "nombre": "Landing con reserva de camas",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Camas con señal",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Carta digital",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Pedido desde la hamaca",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Comandas a barra y cocina",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Pago desde la hamaca",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Lista de espera",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Grupos y eventos",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Tarjeta de cliente",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Informes de ventas",
+   "ya_funciona": false
+  }
+ ],
+ "Peluquerías, estética y spas": [
+  {
+   "nombre": "Landing",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "App de citas con tu marca",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Recordatorio y señal",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Agenda del equipo",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Ficha del cliente",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Bonos y tarjetas regalo",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Aviso de «te toca»",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Informes por profesional",
+   "ya_funciona": true
+  }
+ ],
+ "Talleres mecánicos y náuticos": [
+  {
+   "nombre": "Landing con cita previa",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Cita previa online",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Recepción con fotos",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Presupuesto aprobado en el móvil",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Aviso de «listo»",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Cuadrante del taller",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Historial por matrícula o barco",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Pago y factura",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Aviso de revisión",
+   "ya_funciona": false
+  }
+ ],
+ "Gestoras de alquiler vacacional": [
+  {
+   "nombre": "Landing para propietarios",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Calendario de todas las casas",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Check-in online",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Llave digital",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Guía de la casa",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Partes de limpieza con fotos",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Incidencias y mantenimiento",
+   "ya_funciona": false
+  },
+  {
+   "nombre": "Excursiones con comisión",
+   "ya_funciona": true
+  },
+  {
+   "nombre": "Informe al propietario",
+   "ya_funciona": false
+  }
+ ]
+}

@@ -8,7 +8,7 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
 - Dominio en **Namecheap** (DNS de Namecheap): cuatro registros A de `@` a GitHub Pages (185.199.108–111.153), CNAME `www` → `rodrignzlzz.github.io.` y TXT `_github-pages-challenge-rodrignzlzz` (verificación del dominio en la cuenta de GitHub). El correo es **Namecheap Private Email** (MX, SPF, autodiscover, autoconfig, en «Mail Settings»): no tocar esos registros.
 - Web estática de varias páginas, **generada con `python _src/build.py`** (sin dependencias). El resultado se guarda en el repositorio, porque GitHub Pages sirve los archivos tal cual. Ver «Cómo se construye».
 - Vista local: `python -m http.server 5180` en esta carpeta (configurado en `.claude/launch.json`).
-- Contacto: **WhatsApp +34 633 952 154** (`https://wa.me/34633952154`) e `info@favent.es`. El formulario abre un email ya escrito (constante `CONTACT` en `assets/site.js`). Para enviarlo sin abrir el correo, conectar un servicio externo (Web3Forms, Formspree…).
+- Contacto: **WhatsApp +34 633 952 154** (`https://wa.me/34633952154`) e `info@favent.es`.
 
 ## Cómo se construye (6 dic 2026)
 - **No editar a mano** los `index.html` de la raíz ni de `webs/`, `sectores/`, `nautica/`, `restaurantes/`, `alojamientos/`, `transporte-de-vehiculos/`, `proyectos/` y `piezas/`, ni `sitemap.xml`: los escribe `_src/build.py`. Cambiar la fuente y volver a generar.
@@ -20,6 +20,20 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
 - Rutas siempre desde la raíz (`/assets/…`, `/img/…`, `/fonts/…`).
 - `_src/` no se publica (GitHub Pages ignora las carpetas que empiezan por `_`), pero **el repositorio es público**: no guardar en él nada que no se pueda enseñar.
 - Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF en `pdf/` (ver «PDF»).
+
+## Formulario de contacto por sector (6 dic 2026)
+- Pedido por el dueño: sin tener que escribir. Primero un **desplegable con el sector** (los cuatro con catálogo, los 30 de «más sectores» y «Otro sector»); al elegirlo aparecen, en tarjetas y botones, **lo que se puede pedir en ese sector**: «Por dónde empezar» (servicio completo y los packs del sector), «Software para …» (sus productos, con un cuadradito de latón en los que ya funcionan), «Tu web» y «Piezas con QR y NFC». El comentario es opcional.
+- Los datos salen de `_src/catalogo.json` y de `_src/pdf_nichos.json` (pasos de los PDF por nicho: buceo, rent a car, excursiones, beach clubs, peluquerías, talleres y gestoras, que sustituyen a los de `mas_sectores`). `form_data()` en `_src/build.py` los mete en la portada como JSON (`#f-data`) y escribe las opciones del desplegable. Las listas comunes (`F_START`, `F_WEB`, `F_PIEZAS`, `F_OTRO`) están en `build.py`.
+- `/?sector=<id>#contacto` abre el formulario con el sector elegido (el botón «Pedir propuesta» de las páginas de sector lo usa).
+- Se envía con **Web3Forms** a `info@favent.es` (clave pública en `assets/site.js`, la misma cuenta que favent.app). Si el envío falla, aparece el mismo mensaje ya escrito para mandarlo por WhatsApp o por email. Campo trampa `botcheck` contra robots.
+- Al publicar la política de privacidad, mencionar Web3Forms como encargado del tratamiento.
+
+## Detalles técnicos (6 dic 2026)
+- Cada página lleva `og:image` (`img/og-image.jpg`, 1200×630, captura del inicio con el logotipo), `twitter:card`, icono de Apple (`img/apple-touch-icon.png`) y `site.webmanifest` (iconos `img/icon-192.png` e `img/icon-512.png`, sacados de `favicon.svg`). Si cambian, subir el `?v=` en `page()` de `_src/build.py`.
+- La portada lleva datos estructurados (`ORG`, `ProfessionalService`, zona Mallorca). `404.html` es la página de «no encontrada» (sin indexar).
+- Todos los enlaces de WhatsApp llevan el mensaje ya escrito con la página desde la que se escribe (`wa_link()`; `page()` los cambia solos).
+- Títulos de sector cortos para Google: «Software para … | Favent Solutions».
+- La portada ya no repite los proyectos (salen en «Webs» y en `/proyectos/`).
 
 ## Diseño: identidad «Señal» (rediseño del 5 dic 2026, paleta «Latón» del 6 dic 2026)
 Parte de la base nocturna de favent.app, pero con identidad propia. Sistema definido en los tokens de `:root` de `assets/site.css`; no añadir valores sueltos.
@@ -58,12 +72,9 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - Las capturas `zres-*` se hicieron con Chrome sin ventana, eligiendo día y horario en la página y **sin enviar el formulario**. Es la web de un cliente: no hacer reservas de prueba en ella.
 
 ## Reglas del encargo del 6 dic 2026
-- **Etiqueta en cada imagen**: «Proyecto real» solo en Sextante Capital (sextantecapital.com), North Luxury Transfers, Zafiro Boat (zafiroboat.com) y favent.app. «Vista de ejemplo» en las pantallas dibujadas. (El encargo preveía también «Concepto de diseño · negocio ficticio» y «Demo · negocio ficticio»; esas imágenes ya no están en la web.)
-- **«Ya funciona»** quiere decir que la pieza está hecha en la app de Favent (o en el proyecto de transporte de vehículos). Lo demás es **«A medida»** y no se presenta como hecho. Hoy: náutica 9 y 6, alojamientos 4 y 8, vehículos 8 y 5, restaurantes 0 y 12.
-- **El cliente del proyecto de transporte de vehículos**: el software es un proyecto real, pero **el dueño no ha confirmado que se pueda nombrar ni enseñar**. Su nombre está en el `ENCARGO.md` del 6 dic 2026 (carpeta del encargo, fuera del repositorio). Hasta que lo confirme:
-  - No nombrarlo en la web ni en ningún archivo del repositorio, tampoco aquí ni en los mensajes de commit: el repositorio es público. En `_src/catalogo.json` la nota que lo citaba dice «un proyecto real de transporte de vehículos».
-  - La página de transporte va con pantallas dibujadas («Vista de ejemplo»).
-  - No publicar los PDF del encargo `Favent-Vehiculos-cliente.pdf` (lo nombra y trae sus capturas) ni `Favent-Mas-sectores.pdf` (lo nombra una vez). Los PDF nuevos de transporte y de más sectores no lo nombran y sí se publican.
+- **Etiqueta en cada imagen**: «Proyecto real» solo en Sextante Capital (sextantecapital.com), North Luxury Transfers, Zafiro Boat (zafiroboat.com), favent.app y USA Auto Drivers (usaautodrivers.com). «Vista de ejemplo» en las pantallas dibujadas. (El encargo preveía también «Concepto de diseño · negocio ficticio» y «Demo · negocio ficticio»; esas imágenes ya no están en la web.)
+- **«Ya funciona»** quiere decir que la pieza está hecha en la app de Favent (o en el proyecto de transporte de vehículos). Lo demás es **«A medida»** y no se presenta como hecho. Hoy: náutica 9 y 6, alojamientos 4 y 8, vehículos 8 y 5 (hechos en el software de USA Auto Drivers), restaurantes 0 y 12.
+- **USA Auto Drivers (usaautodrivers.com)**: el software de transporte de vehículos es un proyecto real y **el dueño confirmó el 6 dic 2026 que se puede nombrar y enseñar**. Está en Proyectos (`PROJ`) y la página de transporte enseña sus capturas (`img/cap/usad-*.webp`, de los PDF del encargo). Las capturas llevan datos de prueba (DNI 12345678Z, nombres inventados) y lo dicen en la etiqueta y en el texto del proyecto.
 - North Luxury Transfers va sin enlace: el encargo no trae su dirección web.
 - **Fotos**: solo propias o con licencia. No usar fotos de North Luxury Transfers ni de Zafiro Boat fuera de sus capturas: son de esos clientes.
 - **Vocabulario**: «quien recomienda» y «quien presta el servicio». No usar «comisionista», «prescriptor» ni «proveedor».
@@ -82,7 +93,7 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - **Piezas dibujadas en grande** (página `/piezas/`): tarjetas de visita NFC (anverso oscuro y reverso claro con QR), placa de reseñas con pegatina, y carta de mesa con etiqueta de producto. Cada vitrina es un `.shelf` (contenedor) y cada pieza un `.pz` medido en `cqw`; llevan «Ilustración de ejemplo» porque no son fotos. Debajo, cuatro filas `.plain.p-4` con lo que tienen en común.
 - El dueño quiere una página **más visual y menos conceptual**, con **ejemplos concretos**: software a medida, QR que lleva a la carta, reserva de mesas, webs con base de datos y reservas integradas, landings. Los ejemplos son de negocios ficticios y van marcados como «Vista de ejemplo».
 - **Titular y materiales** (confirmados por el dueño el 5 dic 2026): el titular del inicio es «Digitalizamos tu empresa» y las piezas se hacen en **madera, metal, aluminio y PVC**. No nombrar otros materiales ni acabados (metacrilato, grabado láser…) sin que el dueño los confirme.
-- **Fotos de referencia** (`.shots`, en `#piezas` del inicio y en `/piezas/`): cuatro fotos de banco de imágenes de licencia libre en `img/ref-*.webp` (800×1000, 4:5), con la etiqueta «Fotos de referencia, de Pexels y Unsplash». No son piezas propias ni de otras empresas del sector: los pies describen solo lo que se ve. El dueño las irá cambiando por las suyas (mismo tamaño y nombre, o actualizar `src` y `alt`). Orígenes: `ref-qr-madera` Pexels 34006880, con el nombre del local grabado difuminado; `ref-tarjeta` Pexels 4066291 (cottonbro studio); `ref-soporte` Pexels 7319170 (Angela Roma); `ref-qr-metal` Unsplash `ziUgQq8yAgw` (CHUTTERSNAP), con el texto del local difuminado. No usar fotos de producto de otras empresas ni imágenes sin licencia.
+- **Fotos de referencia** (`.shots`, en `#piezas` del inicio y en `/piezas/`): cuatro fotos de banco de imágenes de licencia libre en `img/ref-*.webp` (800×1000, 4:5), con la etiqueta «Fotos de referencia, de Pexels y Unsplash». No son piezas propias ni de otras empresas del sector: los pies describen solo lo que se ve. El dueño las irá cambiando por las suyas (mismo tamaño y nombre, o actualizar `src` y `alt`). Orígenes: `ref-qr-madera` Pexels 34006880, con el nombre del local grabado difuminado; `ref-tarjeta` Pexels 4066291 (cottonbro studio), con QR, NFC y «tu marca» añadidos igual (el QR lleva a faventsolutions.com); `ref-soporte` Pexels 7319170 (Angela Roma), con un QR, el símbolo NFC y «tu marca» en dorado añadidos sobre la foto (6 dic 2026, pedido por el dueño); `ref-qr-metal` Unsplash `ziUgQq8yAgw` (CHUTTERSNAP), con el texto del local difuminado. No usar fotos de producto de otras empresas ni imágenes sin licencia.
 - El dueño pidió publicar los cambios directamente, sin pedir confirmación antes de cada push.
 - El dueño quiere la web **elegante, seria y muy profesional**; el inicio, **sencillo pero llamativo** (6 dic 2026).
 
@@ -92,8 +103,8 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 
 ## Pendientes
 1. Email de contacto: `info@favent.es` (confirmado el 4 dic 2026). Valorar uno del dominio propio (p. ej. `info@faventsolutions.com`, ya hay Private Email).
-2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
-3. Imagen social (`og:image`) e iconos PNG para Apple/Android a partir de `favicon.svg`.
-4. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC.
-5. Confirmar con el dueño si se puede nombrar y enseñar al cliente del proyecto de transporte de vehículos. Si dice que sí: poner sus capturas en la página y en el PDF de transporte y añadirlo a Proyectos.
-6. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.
+2. Páginas legales: ya escritas (`build_legal()`: `/aviso-legal/` y `/privacidad/`, que incluye cookies: la web no usa ninguna). Se generan y se enlazan en el pie solo cuando estén rellenos `titular`, `nif` y `domicilio` en `LEGAL` (`_src/build.py`). Faltan esos datos del dueño.
+5. Analítica sin cookies: poner en `GOATCOUNTER` el código de la cuenta de GoatCounter cuando el dueño la cree; la privacidad lo menciona sola.
+6. Versión en inglés y en polaco (pedida el 6 dic 2026).
+3. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC. El dueño las generará con Higgsfield.
+4. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.

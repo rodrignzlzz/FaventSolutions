@@ -6,6 +6,7 @@ Uso (desde la raíz del repositorio):  python _src/build.py
 Los textos del catálogo no se reescriben aquí: salen de catalogo.json.
 Estilos y script: assets/site.css y assets/site.js (se enlazan con un sello de versión).
 """
+import urllib.parse
 import hashlib, html, io, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,6 +17,14 @@ WA_TXT = '+34 633 952 154'
 MAIL = 'info@favent.es'
 ZRES = 'https://zafiro-reservas.vercel.app/?lang=es'  # la web de reservas de Zafiro Boat (proyecto real)
 HOY = '2026-12-06'
+
+# Datos de la empresa para el aviso legal y la privacidad. Mientras falte alguno, las páginas legales no se
+# generan ni se enlazan (no se publica un aviso legal con huecos). Los da el dueño.
+LEGAL = {'titular': '', 'nif': '', 'domicilio': '', 'registro': ''}  # registro: datos registrales (opcional)
+LEGAL_OK = all(LEGAL[k] for k in ('titular', 'nif', 'domicilio'))
+# Analítica sin cookies con GoatCounter: el código de la cuenta (p. ej. 'faventsolutions' para
+# faventsolutions.goatcounter.com). Vacío = sin analítica.
+GOATCOUNTER = ''
 
 
 def read(*p):
@@ -71,7 +80,7 @@ SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
 # Los PDF de pdf/ los genera _src/pdfs.py con este mismo catálogo.
 PDF_WEBS = ('Favent-Solutions-Webs.pdf', 'Webs: las nueve piezas, con capturas de proyectos reales')
 PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Más sectores: 30 sectores, paso a paso')
-PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas, con sus capturas')
+PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas y un software a medida, con sus capturas')
 PDF_PIEZAS = ('Favent-Solutions-Piezas.pdf', 'Piezas: tarjetas NFC, placas de reseñas y cartas con QR')
 PDFS_SECT = [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
 PDFS = [PDF_WEBS] + PDFS_SECT + [PDF_PROJ, PDF_PIEZAS]
@@ -83,7 +92,19 @@ def cur(k, current):
     return ' aria-current="page"' if k == current else ''
 
 
-def page(rel, title, desc, current, body, home=False):
+def wa_link(where=''):
+    txt = 'Hola, vengo de la web de Favent Solutions%s y quiero información.' % ((' (%s)' % where) if where else '')
+    return WA + '?text=' + urllib.parse.quote(txt)
+
+
+ORG = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Favent Solutions', 'url': SITE + '/',
+       'logo': SITE + '/img/icon-512.png', 'image': SITE + '/img/og-image.jpg',
+       'description': 'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC.',
+       'email': MAIL, 'telephone': '+34633952154', 'areaServed': {'@type': 'Place', 'name': 'Mallorca'},
+       'sameAs': ['https://www.favent.app']}
+
+
+def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa_from=None):
     css, js = ver('assets/site.css'), ver('assets/site.js')
     url = SITE + '/' + (rel[:-10] if rel.endswith('index.html') else rel)
     contact = '#contacto' if home else '/#contacto'
@@ -105,8 +126,15 @@ def page(rel, title, desc, current, body, home=False):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="es_ES">
-<link rel="canonical" href="{url}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<meta property="og:site_name" content="Favent Solutions">
+<meta property="og:image" content="{site}/img/og-image.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Favent Solutions: digitalizamos tu empresa">
+<meta name="twitter:card" content="summary_large_image">
+{robots}<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=1">
+<link rel="manifest" href="/site.webmanifest?v=1">{ld}
 <link rel="preload" href="/fonts/funnel-display-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/michroma-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={css}">
@@ -152,7 +180,7 @@ def page(rel, title, desc, current, body, home=False):
         <ul><li><a href="/piezas/">Piezas NFC y QR</a></li><li><a href="https://www.favent.app" target="_blank" rel="noopener" translate="no">Favent<span class="sr" translate="yes"> (se abre en otra pestaña)</span></a></li><li><a href="{contact}">Contacto</a></li><li><a href="{wa}" target="_blank" rel="noopener">WhatsApp {wa_txt}{new_tab}</a></li><li><a href="mailto:{mail}">{mail}</a></li></ul>
       </div>
     </div>
-    <div class="ft-bot"><span>© <span id="yr">2026</span> Favent Solutions</span><span>Hecho en casa, como todo lo que hacemos.</span></div>
+    <div class="ft-bot"><span>© <span id="yr">2026</span> Favent Solutions</span>{legal}<span>Hecho en casa, como todo lo que hacemos.</span></div>
   </div>
 </footer>
 
@@ -161,12 +189,18 @@ def page(rel, title, desc, current, body, home=False):
 {mt}  <a href="{contact}">Contacto</a>
 </nav>
 
-<script src="/assets/site.js?v={js}"></script>
+<script src="/assets/site.js?v={js}"></script>{gc}
 </body>
 </html>
 '''.format(title=e(title), desc=e(desc), url=url, css=css, js=js, logo=LOGO, nav=nav, mt=mt, body=body.rstrip('\n'),
            contact=contact, top=top, toplabel='volver arriba' if home else 'inicio', sect_links=sect_links,
-           wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '')
+           wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '', site=SITE,
+           gc=('\n<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' % GOATCOUNTER) if GOATCOUNTER else '',
+           legal='<span class="ft-legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad y cookies</a></span>' if LEGAL_OK else '',
+           robots='<meta name="robots" content="noindex">\n' if noindex else '<link rel="canonical" href="%s">\n' % url,
+           ld='\n<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False) if ld else '')
+    # WhatsApp con el mensaje ya escrito, que dice desde qué página escribe el cliente
+    out = out.replace('href="%s"' % WA, 'href="%s"' % wa_link(wa_from if wa_from is not None else title.split(' | ')[0]))
     write(rel, out)
     return url
 
@@ -213,6 +247,11 @@ ALT = {
     'zres-horarios-m': 'Web de reservas de Zafiro Boat en el móvil: horarios libres, con el precio y la señal de cada uno',
     'zres-pago-d': 'Web de reservas de Zafiro Boat: datos del cliente, condiciones de cancelación y el botón «Pagar 450 € y reservar»',
     'zres-pago-m': 'Web de reservas de Zafiro Boat en el móvil: resumen con el precio total, lo que se paga a bordo y la señal del 50 %',
+    'usad-d': 'Software de USA Auto Drivers: lista de servicios de transporte con cliente, estado, ruta, conductor y precio',
+    'usad-m': 'App del conductor de USA Auto Drivers: coche en tránsito con la hora de llegada y los botones de la entrega',
+    'usad-detalle': 'Software de USA Auto Drivers: un traslado de Madrid a Valencia en el mapa, con sus tramos, contactos y precio',
+    'usad-factura': 'Software de USA Auto Drivers: factura generada con los traslados del periodo, extras e IVA',
+    'usad-conductor': 'App del conductor de USA Auto Drivers: coche en tránsito, fotos de recogida y firma de entrega',
 }
 
 
@@ -233,19 +272,19 @@ def duo(d, m, caption, lazy=True):
     return '<figure class="cap"><div class="duo">%s%s</div><figcaption>%s</figcaption></figure>' % (win(d, lazy), mob(m, lazy), caption)
 
 
-def cta_band(title='Hablemos de tu negocio', text='Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.'):
+def cta_band(title='Hablemos de tu negocio', text='Elige lo que necesitas y te respondemos con una propuesta.', sector=''):
     return '''
   <section class="band" aria-labelledby="h-cta">
     <div class="wrap cta-in">
       <h2 class="h2" id="h-cta">%s<span class="dot"></span></h2>
       <p class="lead">%s</p>
       <div class="hero-cta">
-        <a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>
-        <a class="btn btn-ghost" href="mailto:%s">%s</a>
+        <a class="btn btn-sig" href="/%s#contacto">Pedir propuesta</a>
+        <a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>
       </div>
     </div>
   </section>
-''' % (e(title), e(text), WA, I_WA, NEW_TAB, MAIL, MAIL)
+''' % (e(title), e(text), ('?sector=' + sector) if sector else '', WA, I_WA, NEW_TAB)
 
 
 def phero(crumbs, h1, lead, extra=''):
@@ -356,7 +395,7 @@ def drawn(panel_html, phone_html, what):
             % (panel_html, phone_html, tag('Vista de ejemplo'), e(what)))
 
 
-ZRES_LINK = '<a class="more" style="margin:0;min-height:0" href="%s" target="_blank" rel="noopener">Abrir la web de reservas%s</a>' % (ZRES, NEW_TAB)
+ZRES_LINK = '<a class="more" style="margin:0" href="%s" target="_blank" rel="noopener">Abrir la web de reservas%s</a>' % (ZRES, NEW_TAB)
 
 AGENDA = drawn(
     panel('panel.tumarca.com', 'Agenda de hoy', 'Sáb 17', [('Salidas', '3'), ('Personas', '14'), ('De la web', '2')],
@@ -385,18 +424,57 @@ EXAMPLE = {
               [('Paseo en barco al atardecer', '65,00 €', '2 h 30 min, desde el puerto'), ('Ruta en bici por la sierra', '45,00 €', 'Con guía, medio día'),
                ('Cata en una bodega', '30,00 €', 'Cinco vinos de la isla'), ('Mercado y cocina', '55,00 €', 'Por la mañana')], 'Reservar'),
         'un alojamiento ficticio'),
-    'vehiculos': drawn(
-        panel('panel.tumarca.com', 'Viajes de hoy', 'Mar 15', [('En ruta', '6'), ('Entregados', '9'), ('Retrasos', '1')],
-              [('08:10', 'Palma a Alcúdia', '1234 KLM', 'Entregado', False), ('09:30', 'Manacor a Palma', '5678 BCD', 'En camino', False),
-               ('11:00', 'Inca a Sóller', '9012 FGH', 'Recogido', False), ('12:15', 'Palma a Calvià', 'Solicitud', 'Nueva', True)]),
-        phone('Entrega', ['Recogida', 'En ruta', 'Entrega'],
-              [('Fotos de recogida', '12', 'Exterior, interior y cuadro'), ('Kilómetros', '48.210', 'Al recoger'),
-               ('Nivel de combustible', '3/4', 'Al recoger'), ('Firma del cliente', 'Lista', 'Con nombre y hora')], 'Enviar acta'),
-        'una empresa ficticia'),
+    'vehiculos': duo('usad-d', 'usad-m', label('Proyecto real · usaautodrivers.com, con datos de prueba')),
 }
 
 
 # ================================================================ INICIO
+# ---------------------------------------------------------------- formulario de contacto
+# El desplegable de sectores y lo que se puede pedir en cada uno sale del catálogo (sectores y mas_sectores)
+# y de los pasos de los PDF por nicho (_src/pdf_nichos.json). Se mete en la portada como JSON.
+NICHOS_PDF = json.loads(read(SRC, 'pdf_nichos.json'))
+F_START = [('Servicio completo', 'La web, el software y las piezas de tu sector, por fases.'),
+           ('Digitalizar lo que hoy haces a mano', 'Libretas, Excel y WhatsApp, pasados a un sistema.')]
+F_WEB = ['Landing esencial', 'Landing profesional', 'Web con reservas', 'Pago de la señal online', 'Páginas para Google', 'Diseño a medida']
+F_PIEZAS = ['Tarjetas de visita NFC', 'Placa de reseñas', 'Carta o cartel con QR']
+F_OTRO = ['Software a medida', 'App']
+
+
+def form_data():
+    def soft(items):
+        seen, out = set(), []
+        for n, ok in items:
+            if n.lower().startswith('landing') or n.lower() in seen:
+                continue
+            seen.add(n.lower())
+            out.append([n, 1 if ok else 0])
+        return out
+    sec = []
+    for key, path, short, _para, _pdf in SECT:
+        s = CAT['sectores'][key]
+        sec.append({'id': path, 'n': short, 'g': 0,
+                    'start': [[F_START[0][0], F_START[0][1]]] + [[pk['nombre'], '%s %d productos.' % (pk['texto'], len(pk['incluye']))] for pk in s['packs']],
+                    'soft': soft((p['nombre'], p['estado'] == 'Ya funciona') for p in s['productos'])})
+    mas = []
+    for m in CAT['mas_sectores']:
+        # Si hay PDF del nicho, sus pasos (más completos) sustituyen a los de mas_sectores
+        items = [(x['nombre'], x['ya_funciona']) for x in NICHOS_PDF.get(m['sector']) or m['pasos']]
+        mas.append({'id': slug(m['sector']), 'n': m['sector'], 'g': 1, 'soft': soft(items)})
+    mas.sort(key=lambda x: slug(x['n']))
+    data = {'sectores': sec + mas + [{'id': 'otro', 'n': 'Otro sector', 'g': 2, 'soft': [[n, 0] for n in F_OTRO]}],
+            'start': [list(x) for x in F_START], 'web': F_WEB, 'piezas': F_PIEZAS}
+    ids = [x['id'] for x in data['sectores']]
+    assert len(ids) == len(set(ids)), 'id de sector repetido'
+    return data
+
+
+def form_select(data):
+    def opts(g):
+        return ''.join('<option value="%s">%s</option>' % (x['id'], e(x['n'])) for x in data['sectores'] if x['g'] == g)
+    return ('<option value="" disabled selected>Elige tu sector…</option>'
+            '<optgroup label="Con catálogo completo">%s</optgroup><optgroup label="Más sectores">%s</optgroup>%s') % (opts(0), opts(1), opts(2))
+
+
 def build_home():
     c = CAT
     stage = PART['stage']
@@ -405,6 +483,9 @@ def build_home():
     contacto = PART['contacto']
     old = '<p class="contact-alt">¿Prefieres escribirnos directamente? <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>'
     assert old in contacto
+    fdata = form_data()
+    contacto = contacto.replace('<!--F_SECTORES-->', form_select(fdata)).replace(
+        '<!--F_DATA-->', '<script type="application/json" id="f-data">%s</script>' % json.dumps(fdata, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     contacto = contacto.replace(old, '<p class="contact-alt">¿Prefieres escribirnos directamente? <a href="%s" target="_blank" rel="noopener">WhatsApp %s%s</a> o <a href="mailto:%s" id="f-mailto">%s</a></p>' % (WA, WA_TXT, NEW_TAB, MAIL, MAIL))
 
     def cap(name, title, ejemplo, href):
@@ -475,17 +556,6 @@ def build_home():
     </div>
   </section>
 
-  <section class="band" id="proyectos" aria-labelledby="h-proj">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="h-proj">Proyectos reales<span class="dot"></span></h2>
-        <p class="lead">Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.</p>
-      </div>
-      <div class="caps-2">
-''' + ''.join('        <a class="pcard" href="/proyectos/#%s">%s<div class="pcard-t"><h3 translate="no">%s</h3><p>%s</p></div></a>\n' % (p['id'], win(p['shots'][0]), e(p['nombre']), e(p['tipo'])) for p in PROJ) + '''      </div>
-      <div class="row-cta"><a class="btn btn-light" href="/proyectos/">Ver los proyectos</a>''' + pdf_btn(PDF_PROJ) + '''</div>
-    </div>
-  </section>
 
   <section class="band" id="piezas" aria-labelledby="h-piezas">
     <div class="wrap">
@@ -501,7 +571,7 @@ def build_home():
 ''' + PART['favent'] + '\n' + PART['proceso'] + '\n' + PART['faq'] + '\n' + contacto
     return page('index.html', 'Favent Solutions: digitalizamos tu empresa',
                 'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.',
-                'inicio', body, home=True)
+                'inicio', body, home=True, ld=ORG, wa_from='')
 
 
 # ================================================================ WEBS
@@ -593,7 +663,7 @@ def build_sector(key, path, short, para, pdf):
       </div>''' % (e(pk['nombre']), e(pk['texto']), ''.join(product(by[n]) for n in pk['incluye']))
     assert used == set(by), (key, set(by) - used)
     has_ok = any(p['estado'] == 'Ya funciona' for p in s['productos'])
-    ok_txt = 'Ya está hecho en un proyecto real de transporte de vehículos.' if key == 'vehiculos' else 'Ya está hecho en la app de Favent.'
+    ok_txt = 'Ya está hecho en el software de USA Auto Drivers, un proyecto real.' if key == 'vehiculos' else 'Ya está hecho en la app de Favent.'
     legend = '<ul class="legend">' + ('<li>%s%s</li>' % (tag('Ya funciona', True), ok_txt) if has_ok else '') + '<li>%s%s</li></ul>' % (
         tag('A medida'), 'Lo construimos para tu negocio.' if has_ok else 'Todos los productos de este sector se construyen para tu negocio.')
     extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>%s</div>' % (
@@ -629,8 +699,8 @@ def build_sector(key, path, short, para, pdf):
        e(s['por_donde_empezar']), EXAMPLE[key], e(para), legend, packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
     if pdf:
         body += downloads([(pdf, '%s: un producto por página' % short)])
-    body += cta_band()
-    return page(path + '/index.html', '%s: %s | Favent Solutions' % (short, s['titular'][0].lower() + s['titular'][1:]),
+    body += cta_band(sector=path)
+    return page(path + '/index.html', 'Software para %s | Favent Solutions' % para,
                 '%s %d productos.' % (s['subtitulo'], len(s['productos'])), 'sectores', body)
 
 
@@ -679,6 +749,10 @@ PROJ = [
     {'id': 'favent', 'nombre': 'favent.app', 'url': 'https://www.favent.app', 'dominio': 'favent.app', 'tipo': 'Landing de producto',
      'texto': 'La web de Favent, nuestro producto propio. Fondo en movimiento, pantallas del producto que se pueden tocar, planes claros y un formulario de solicitud conectado a la app.',
      'piezas': [4], 'shots': ['favent-d', 'favent-m', 'favent-producto', 'favent-funciona', 'favent-planes']},
+    {'id': 'usa-auto-drivers', 'nombre': 'USA Auto Drivers', 'url': 'https://usaautodrivers.com', 'dominio': 'usaautodrivers.com', 'tipo': 'Software de transporte de vehículos',
+     'texto': 'Software a medida para una empresa de transporte de vehículos. El cliente pide el traslado, la oficina lo asigna y lo sigue en el mapa, el conductor recoge y entrega el coche con fotos y firma desde su app, y la factura sale sola con los viajes del periodo. Las capturas llevan datos de prueba.',
+     'piezas': [], 'sector': ('transporte-de-vehiculos', 'transporte de vehículos'),
+     'shots': ['usad-d', 'usad-m', 'usad-detalle', 'usad-conductor', 'usad-factura']},
 ]
 
 
@@ -688,19 +762,22 @@ def build_proyectos():
     for i, p in enumerate(PROJ):
         link = '<a href="%s" target="_blank" rel="noopener">%s%s</a>' % (p['url'], p['dominio'], NEW_TAB) if p['url'] else ''
         u = ['<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'][0].lower() + w[n]['nombre'][1:])) for n in p['piezas']]
-        uses = u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1]
+        if u:
+            uses = 'Piezas de web que usa: ' + (u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1])
+        else:
+            uses = 'Lo que hace, producto a producto: <a href="/%s/">software para %s</a>' % p['sector']
         s = p['shots']
         arts += '''
       <article class="proj" id="%s">
         <div class="proj-h">
           <div class="proj-id"><h2 translate="no">%s</h2>%s%s</div>
-          <div class="proj-d"><p>%s</p><p class="uses">Piezas de web que usa: %s.</p></div>
+          <div class="proj-d"><p>%s</p><p class="uses">%s.</p></div>
         </div>
         <div class="proj-g">%s%s</div>
         <div class="proj-x">%s</div>
       </article>''' % (p['id'], e(p['nombre']), tag('Proyecto real', True), link, e(p['texto']), uses,
                        win(s[0], lazy=i > 0), mob(s[1], lazy=i > 0), ''.join(win(x) for x in s[2:]))
-    body = phero([('Proyectos', None)], 'Proyectos reales', 'Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.')
+    body = phero([('Proyectos', None)], 'Proyectos reales', 'Cuatro webs publicadas y un software a medida. Las capturas son de los proyectos reales, no de maquetas.')
     body += '''
   <section class="band first" aria-label="Proyectos reales">
     <div class="wrap">%s
@@ -711,7 +788,7 @@ def build_proyectos():
     body += downloads([PDF_PROJ])
     body += cta_band('¿El siguiente es el tuyo?', 'Cuéntanos tu negocio y te decimos por dónde empezaríamos.')
     return page('proyectos/index.html', 'Proyectos reales | Favent Solutions',
-                'Webs publicadas por Favent Solutions: Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, con capturas de escritorio y de móvil.',
+                'Proyectos de Favent Solutions: las webs de Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, y el software de USA Auto Drivers, con capturas reales.',
                 'proyectos', body)
 
 
@@ -744,16 +821,72 @@ def build_piezas():
     body += '\n' + pz + '\n' + PART['statement'] + '\n' + PART['digitalizacion']
     body += downloads([PDF_PIEZAS])
     body += cta_band('Hablemos de tus piezas', 'Dinos qué negocio tienes y dónde irían las piezas. Te respondemos con una propuesta.')
-    return page('piezas/index.html', 'Piezas con QR y NFC en madera, metal, aluminio y PVC | Favent Solutions',
+    return page('piezas/index.html', 'Piezas con QR y NFC | Favent Solutions',
                 'Tarjetas de visita NFC, placas de reseñas y cartas con QR, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC.',
                 'piezas', body)
 
 
 # ================================================================ SITEMAP
+def legal_page(rel, title, h1, lead, sections):
+    body = phero(None, h1, lead)
+    body += '''
+  <section class="band first" aria-label="%s">
+    <div class="wrap legal">%s
+      <p class="legal-upd">Última actualización: %s.</p>
+    </div>
+  </section>
+''' % (e(h1), ''.join('\n      <h2>%s</h2>%s' % (e(t), ''.join('<p>%s</p>' % x for x in ps)) for t, ps in sections), HOY_TXT)
+    return page(rel, title + ' | Favent Solutions', lead, '', body)
+
+
+HOY_TXT = '6 de diciembre de 2026'
+
+
+def build_legal():
+    L = {k: e(v) for k, v in LEGAL.items()}
+    who = '%s, con NIF %s y domicilio en %s%s' % (L['titular'], L['nif'], L['domicilio'], ('. ' + L['registro']) if L['registro'] else '')
+    mail = '<a href="mailto:%s">%s</a>' % (MAIL, MAIL)
+    u1 = legal_page('aviso-legal/index.html', 'Aviso legal', 'Aviso legal', 'Quién está detrás de esta web y las condiciones para usarla.', [
+        ('Titular de la web', ['En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), te informamos de que esta web, www.faventsolutions.com, pertenece a %s.' % who,
+                               'Contacto: %s y WhatsApp %s.' % (mail, WA_TXT)]),
+        ('Uso de la web', ['La web da información sobre nuestros servicios de digitalización: webs, software y piezas con QR y NFC. Usarla implica aceptar estas condiciones.',
+                           'Las pantallas dibujadas y los datos que aparecen en ellas son de ejemplo y van marcados como tales. Las capturas de proyectos reales se enseñan con permiso de sus titulares.']),
+        ('Propiedad intelectual', ['Los textos, el diseño, el logotipo y el código de esta web son de Favent Solutions o se usan con licencia. Las marcas y capturas de los proyectos pertenecen a sus titulares. Las fotos de referencia son de Pexels y Unsplash, con su licencia.',
+                                   'No se permite copiar ni reutilizar el contenido sin autorización por escrito.']),
+        ('Enlaces', ['Esta web enlaza con otras (por ejemplo, las de nuestros proyectos y WhatsApp). No somos responsables de su contenido ni de sus condiciones.']),
+        ('Ley aplicable', ['Estas condiciones se rigen por la ley española.'])])
+    u2 = legal_page('privacidad/index.html', 'Privacidad y cookies', 'Privacidad y cookies', 'Qué datos recogemos, para qué y cómo puedes ejercer tus derechos. Esta web no usa cookies.', [
+        ('Responsable', ['El responsable del tratamiento de tus datos es %s. Puedes escribirnos a %s.' % (who, mail)]),
+        ('Qué datos tratamos y para qué', ['Cuando nos envías el formulario de contacto tratamos tu nombre, tu email y, si los das, tu empresa, tu teléfono, tu sector, lo que te interesa y tu comentario. Los usamos solo para responderte y prepararte una propuesta.',
+                                          'Si nos escribes por WhatsApp o por email, tratamos los datos que nos mandes, con la misma finalidad.']),
+        ('Base legal', ['Tratamos estos datos porque nos los pides tú para recibir información o una propuesta (medidas precontractuales, art. 6.1.b del RGPD) y con tu consentimiento al enviarlos (art. 6.1.a).']),
+        ('Cuánto tiempo los guardamos', ['Mientras dure la conversación y, si llegamos a trabajar juntos, durante la relación y los plazos que exija la ley. Si no, los borramos como máximo un año después del último contacto.']),
+        ('Quién más los ve', ['No vendemos ni cedemos tus datos. El formulario se envía con Web3Forms, que nos lo hace llegar por email; la web está alojada en GitHub Pages. Ambos actúan como encargados del tratamiento.' + (' Para contar visitas usamos GoatCounter, que no usa cookies ni guarda datos que te identifiquen.' if GOATCOUNTER else ''),
+                              'Algunos de estos servicios están fuera de la Unión Europea y trabajan con las garantías que prevé el RGPD.']),
+        ('Tus derechos', ['Puedes pedir acceder a tus datos, corregirlos, borrarlos, limitar u oponerte a su uso y llevártelos, escribiendo a %s. Si crees que no los tratamos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).' % mail]),
+        ('Cookies', ['Esta web no usa cookies: ni de publicidad, ni de análisis, ni propias. Por eso no te pedimos que las aceptes.' + (' Las visitas se cuentan con GoatCounter, sin cookies.' if GOATCOUNTER else '')])])
+    return [u1, u2]
+
+
+def build_404():
+    body = phero(None, 'No encontramos esta página', 'Puede que la dirección haya cambiado. Desde aquí llegas a todo lo que hacemos.',
+                 '\n      <div class="row-cta"><a class="btn btn-sig" href="/">Ir al inicio</a><a class="btn btn-ghost" href="/sectores/">Ver los sectores</a><a class="btn btn-ghost" href="/webs/">Ver las webs</a></div>')
+    page('404.html', 'Página no encontrada | Favent Solutions', 'Esta página no existe o ha cambiado de dirección.', '', body, noindex=True)
+
+
+MANIFEST = {'name': 'Favent Solutions', 'short_name': 'Favent Solutions', 'start_url': '/', 'display': 'browser',
+            'background_color': '#0F1114', 'theme_color': '#0F1114', 'lang': 'es',
+            'icons': [{'src': '/img/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/img/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+
+
 def main():
+    build_404()
+    write('site.webmanifest', json.dumps(MANIFEST, ensure_ascii=False, indent=1) + '\n')
     urls = [build_home(), build_webs(), build_sectores()]
     urls += [build_sector(*s) for s in SECT]
     urls += [build_proyectos(), build_piezas(), build_pdfs()]
+    if LEGAL_OK:
+        urls += build_legal()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)

@@ -205,7 +205,7 @@ def head(title, right=''):
 
 
 def legend(key, has_ok):
-    ok_txt = 'Hecho en un proyecto real de transporte de vehículos' if key == 'vehiculos' else 'Hecho en la app de Favent'
+    ok_txt = 'Hecho en el software de USA Auto Drivers' if key == 'vehiculos' else 'Hecho en la app de Favent'
     return '<ul class="lg">%s<li>%s%s</li></ul>' % (
         '<li>%s%s</li>' % (B.tag('Ya funciona', True), ok_txt) if has_ok else '', B.tag('A medida'), 'Lo construimos para tu negocio')
 
@@ -286,15 +286,18 @@ def mas(fname):
 def proyectos(fname):
     w = {p['n']: p for p in B.CAT['webs']}
     d = Doc(fname, 'Proyectos')
-    d.cover('Proyectos', 'Proyectos reales', 'Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.',
-            'Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app')
+    d.cover('Proyectos', 'Proyectos reales', 'Cuatro webs publicadas y un software a medida. Las capturas son de los proyectos reales, no de maquetas.',
+            'Sextante Capital, North Luxury Transfers, Zafiro Boat, favent.app y USA Auto Drivers')
     for p in B.PROJ:
         u = [w[n]['nombre'][0].lower() + w[n]['nombre'][1:] for n in p['piezas']]
-        uses = u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1]
+        if u:
+            uses = 'Piezas de web que usa: ' + (u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1])
+        else:
+            uses = 'Lo que hace, producto a producto: software para ' + p['sector'][1]
         lab = B.label('Proyecto real' + (' · ' + p['dominio'] if p['dominio'] else ''))
         s = p['shots']
         d.add('<div class="pr web"><div><p class="pjk">%s</p><h2 class="pjn" translate="no">%s</h2><p class="pw">%s</p>'
-              '<p class="pju">Piezas de web que usa: %s.</p></div><div>%s</div></div>'
+              '<p class="pju">%s.</p></div><div>%s</div></div>'
               % (e(p['tipo']), e(p['nombre']), e(p['texto']), e(uses), B.duo(s[0], s[1], lab)))
         x = s[2:]
         d.add('<figure class="cap pjf"><div class="pjx n%d">%s</div><figcaption>%s<span translate="no">%s</span></figcaption></figure>'
