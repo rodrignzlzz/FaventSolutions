@@ -70,7 +70,10 @@ SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
 # Los PDF de pdf/ los genera _src/pdfs.py con este mismo catálogo.
 PDF_WEBS = ('Favent-Solutions-Webs.pdf', 'Webs: las nueve piezas, con capturas de proyectos reales')
 PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Más sectores: 30 sectores, paso a paso')
-PDFS = [PDF_WEBS] + [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
+PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas, con sus capturas')
+PDF_PIEZAS = ('Favent-Solutions-Piezas.pdf', 'Piezas: tarjetas NFC, placas de reseñas y cartas con QR')
+PDFS_SECT = [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
+PDFS = [PDF_WEBS] + PDFS_SECT + [PDF_PROJ, PDF_PIEZAS]
 
 NAV = [('webs', '/webs/', 'Webs'), ('sectores', '/sectores/', 'Sectores'), ('proyectos', '/proyectos/', 'Proyectos'), ('piezas', '/piezas/', 'Piezas')]
 
@@ -279,9 +282,13 @@ def pdf_row(fname, name):
             % (e(name), pages, ('%.1f' % mb).replace('.', ','), fname, e(name), fname, I_DOWN, e(name)))
 
 
+def pdf_btn(pdf):
+    return '<a class="btn btn-ghost" href="/pdf/%s" target="_blank" rel="noopener">Ver el PDF%s</a>' % (pdf[0], NEW_TAB)
+
+
 def downloads(rows, hid='h-dl', title='Para llevar', more=True):
     return '''
-  <section class="band" aria-labelledby="%s">
+  <section class="band" id="pdf" aria-labelledby="%s">
     <div class="wrap">
       <div class="head">
         <h2 class="h2" id="%s">%s<span class="dot"></span></h2>
@@ -435,6 +442,7 @@ def build_home():
       <div class="row-cta">
         <a class="btn btn-light" href="/webs/">Ver las nueve piezas</a>
         <a class="btn btn-ghost" href="/webs/#reservas">Ver una web de reservas real</a>
+        ''' + pdf_btn(PDF_WEBS) + '''
       </div>
     </div>
   </section>
@@ -446,7 +454,7 @@ def build_home():
         <p class="lead">Cada sector tiene sus problemas de siempre. Para cada uno, el producto que lo resuelve y lo que cambia en tiempo, control y ventas.</p>
       </div>
       ''' + sector_rows() + '''
-      <a class="more" href="/sectores/#mas">Ver los ''' + str(len(c['mas_sectores'])) + ''' sectores restantes</a>
+      <div class="mores"><a class="more" href="/sectores/#mas">Ver los ''' + str(len(c['mas_sectores'])) + ''' sectores restantes</a><a class="more" href="/sectores/#pdf">Ver los catálogos en PDF</a></div>
     </div>
   </section>
 
@@ -458,7 +466,7 @@ def build_home():
       </div>
       <div class="caps-2">
 ''' + ''.join('        <a class="pcard" href="/proyectos/#%s">%s<div class="pcard-t"><h3 translate="no">%s</h3><p>%s</p></div></a>\n' % (p['id'], win(p['shots'][0]), e(p['nombre']), e(p['tipo'])) for p in PROJ) + '''      </div>
-      <div class="row-cta"><a class="btn btn-light" href="/proyectos/">Ver los proyectos</a></div>
+      <div class="row-cta"><a class="btn btn-light" href="/proyectos/">Ver los proyectos</a>''' + pdf_btn(PDF_PROJ) + '''</div>
     </div>
   </section>
 
@@ -469,7 +477,7 @@ def build_home():
         <p class="lead">Tarjetas, placas y cartas con QR y NFC, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC. Es lo primero que tu cliente ve y toca de tu negocio digital.</p>
       </div>
       ''' + shots.replace('class="ex shots-ex"', 'class="ex shots-ex" style="margin-bottom:0"') + '''
-      <div class="row-cta"><a class="btn btn-light" href="/piezas/">Ver las piezas</a></div>
+      <div class="row-cta"><a class="btn btn-light" href="/piezas/">Ver las piezas</a>''' + pdf_btn(PDF_PIEZAS) + '''</div>
     </div>
   </section>
 
@@ -645,7 +653,7 @@ def build_sectores():
     </div>
   </section>
 ''' % (sector_rows(), len(mas), tag('Ya funciona', True), rows)
-    body += downloads(PDFS[1:], more=False)
+    body += downloads(PDFS_SECT)
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
                 'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más con su camino paso a paso.' % len(mas),
@@ -674,7 +682,7 @@ def build_proyectos():
     arts = ''
     for i, p in enumerate(PROJ):
         link = '<a href="%s" target="_blank" rel="noopener">%s%s</a>' % (p['url'], p['dominio'], NEW_TAB) if p['url'] else ''
-        u = ['<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'].lower())) for n in p['piezas']]
+        u = ['<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'][0].lower() + w[n]['nombre'][1:])) for n in p['piezas']]
         uses = u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1]
         s = p['shots']
         arts += '''
@@ -695,6 +703,7 @@ def build_proyectos():
   </section>
 
 ''' % arts.replace('<article class="proj"', '<article class="proj" style="border-top:0;padding-top:0"', 1)
+    body += downloads([PDF_PROJ])
     body += cta_band('¿El siguiente es el tuyo?', 'Cuéntanos tu negocio y te decimos por dónde empezaríamos.')
     return page('proyectos/index.html', 'Proyectos reales | Favent Solutions',
                 'Webs publicadas por Favent Solutions: Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, con capturas de escritorio y de móvil.',
@@ -714,7 +723,7 @@ def build_pdfs():
 ''' % ''.join(pdf_row(f, n) for f, n in PDFS)
     body += cta_band()
     return page('pdf/index.html', 'Catálogos en PDF | Favent Solutions',
-                'Los catálogos de Favent Solutions en PDF: webs, náutica, restaurantes, alojamientos, transporte de vehículos y más sectores. Para ver o descargar.',
+                'Los catálogos de Favent Solutions en PDF: webs, náutica, restaurantes, alojamientos, transporte de vehículos, más sectores, proyectos y piezas. Para ver o descargar.',
                 '', body)
 
 
@@ -727,6 +736,7 @@ def build_piezas():
     body = phero([('Piezas', None)], 'Piezas físicas con acabado premium',
                  'Es lo primero que tu cliente ve y toca de tu negocio digital. Por eso diseñamos cada pieza como parte de tu marca y la fabricamos en madera, metal, aluminio o PVC, en lugar de pegar un QR genérico en la pared.')
     body += '\n' + pz + '\n' + PART['statement'] + '\n' + PART['digitalizacion']
+    body += downloads([PDF_PIEZAS])
     body += cta_band('Hablemos de tus piezas', 'Dinos qué negocio tienes y dónde irían las piezas. Te respondemos con una propuesta.')
     return page('piezas/index.html', 'Piezas con QR y NFC en madera, metal, aluminio y PVC | Favent Solutions',
                 'Tarjetas de visita NFC, placas de reseñas y cartas con QR, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC.',

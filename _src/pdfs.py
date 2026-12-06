@@ -109,6 +109,42 @@ html,body{margin:0;padding:0;background:#090A0C;-webkit-print-color-adjust:exact
 .ms li i{font:400 12px/1 var(--m);color:var(--ink-subtle);font-style:normal}
 .ms li.ok{color:var(--ink)}
 .ms li em{font-style:normal;font-size:13px;font-weight:500;color:var(--sig-soft);white-space:nowrap}
+/* proyectos */
+.pjk{margin:0 0 16px;font-size:17px;font-weight:500;color:var(--sig-soft)}
+.pjn{margin:0;font-size:52px;line-height:1.04;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.pju{margin:22px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink-subtle);max-width:30em}
+.pjf{margin:auto 0}
+.pjx{display:grid;gap:24px;align-items:start}
+.pjx.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pjx.n3{grid-template-columns:769px 343px}
+.pjx.n3 > :first-child{grid-row:span 2}
+/* piezas */
+.m4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px;flex:1;align-content:center}
+.m4 .piece{gap:20px;justify-items:stretch}
+.m4 .piece-dev{max-width:none}
+.m4 b{font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.pg > .ex{font-size:13px}
+.pzp{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:64px;align-items:center;flex:1;min-height:0}
+.pzp > div > p{margin:26px 0 0;font-size:22px;line-height:1.45;color:var(--ink-muted)}
+.pzp .list{margin:28px 0 0;gap:13px}
+.pzp .list li{font-size:19px;line-height:1.4;padding-left:26px;color:var(--ink)}
+.pzp .list li::before{top:.5em}
+.pzp .shelf{background:var(--canvas-deep)}
+.pzp.w .shelf{aspect-ratio:16/11}
+.pzp .ex{font-size:13px}
+.cmn{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.stt{margin:0;font-size:42px;line-height:1.18;letter-spacing:-.03em;font-weight:500;max-width:23em;text-wrap:balance}
+.pg .plain{margin-top:0;gap:0 36px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg .plain.p-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg .plain article{padding-top:26px;gap:12px}
+.pg .plain svg{width:28px;height:28px}
+.pg .plain h3{font-size:24px;line-height:1.2;letter-spacing:-.02em}
+.pg .plain p{font-size:18.5px;line-height:1.45;max-width:none}
+.pg .plain.big h3{font-size:28px}
+.pg .plain.big p{font-size:20px}
+.pg .shots{gap:24px}
+.pg .shots figcaption{font-size:16px}
+.pg .shots-ex{margin:18px 0 0;font-size:13px}
 '''
 
 ART = ('<svg class="cv-art" viewBox="0 0 560 560" fill="none" aria-hidden="true">'
@@ -139,12 +175,12 @@ class Doc:
 
     def html(self):
         body = ''.join(self.pages).replace(' loading="lazy"', '')
-        for name in sorted(set(re.findall(r'/img/cap/([a-z0-9-]+)\.webp', body))):
-            jpg = os.path.join(TMP, 'cap', name + '.jpg')
+        for name in sorted(set(re.findall(r'/img/((?:cap/)?[a-z0-9-]+)\.webp', body))):
+            jpg = os.path.join(TMP, 'img', *(name + '.jpg').split('/'))
             if not os.path.exists(jpg):
                 os.makedirs(os.path.dirname(jpg), exist_ok=True)
-                Image.open(os.path.join(B.ROOT, 'img', 'cap', name + '.webp')).convert('RGB').save(jpg, 'JPEG', quality=86, optimize=True)
-            body = body.replace('/img/cap/%s.webp' % name, '/_src/_print/cap/%s.jpg' % name)
+                Image.open(os.path.join(B.ROOT, 'img', *(name + '.webp').split('/'))).convert('RGB').save(jpg, 'JPEG', quality=86, optimize=True)
+            body = body.replace('/img/%s.webp' % name, '/_src/_print/img/%s.jpg' % name)
         return ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>%s</title>'
                 '<link rel="stylesheet" href="/assets/site.css"><style>%s</style></head><body>%s</body></html>'
                 % (e(self.section + ' | Favent Solutions'), CSS, body))
@@ -233,6 +269,121 @@ def mas(fname):
     return d
 
 
+def proyectos(fname):
+    w = {p['n']: p for p in B.CAT['webs']}
+    d = Doc(fname, 'Proyectos')
+    d.cover('Proyectos', 'Proyectos reales', 'Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.',
+            'Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app')
+    for p in B.PROJ:
+        u = [w[n]['nombre'][0].lower() + w[n]['nombre'][1:] for n in p['piezas']]
+        uses = u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1]
+        lab = B.label('Proyecto real' + (' · ' + p['dominio'] if p['dominio'] else ''))
+        s = p['shots']
+        d.add('<div class="pr web"><div><p class="pjk">%s</p><h2 class="pjn" translate="no">%s</h2><p class="pw">%s</p>'
+              '<p class="pju">Piezas de web que usa: %s.</p></div><div>%s</div></div>'
+              % (e(p['tipo']), e(p['nombre']), e(p['texto']), e(uses), B.duo(s[0], s[1], lab)))
+        x = s[2:]
+        d.add('<figure class="cap pjf"><div class="pjx n%d">%s</div><figcaption>%s<span translate="no">%s</span></figcaption></figure>'
+              % (len(x), ''.join(B.win(n) for n in x), B.tag('Proyecto real', True), e(p['nombre'])))
+    d.contact('¿El siguiente es el tuyo?', 'Cuéntanos tu negocio y te decimos por dónde empezaríamos.')
+    return d
+
+
+STAR = '<path fill="currentColor" d="M12 2.6 14.9 8.5l6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>'
+
+
+def _rnd(seed):
+    """El mismo generador que assets/site.js, para que los QR dibujados sean los de la web."""
+    s = [seed]
+    def nxt():
+        s[0] = (s[0] * 9301 + 49297) % 233280
+        return s[0] / 233280.0
+    return nxt
+
+
+def qr(seed):
+    """QR decorativo de las piezas (función qr de assets/site.js)."""
+    n, rnd, out = 25, _rnd(seed), ''
+    for y in range(n):
+        for x in range(n):
+            if (x < 8 and y < 8) or (x > n - 9 and y < 8) or (x < 8 and y > n - 9):
+                continue
+            if rnd() > .52:
+                out += '<rect x="%d" y="%d" width="1" height="1"/>' % (x, y)
+    def finder(x, y):
+        return ('<rect x="%d" y="%d" width="7" height="7" fill="#1E2226"/><rect x="%d" y="%d" width="5" height="5" fill="#fff"/>'
+                '<rect x="%d" y="%d" width="3" height="3" fill="#1E2226"/>' % (x, y, x + 1, y + 1, x + 2, y + 2))
+    return ('<rect width="25" height="25" fill="#fff"/><g fill="#1E2226">' + out + '</g>' + finder(0, 0) + finder(n - 7, 0) + finder(0, n - 7)
+            + '<rect x="16" y="16" width="5" height="5" fill="#1E2226"/><rect x="17" y="17" width="3" height="3" fill="#fff"/>'
+              '<rect x="18" y="18" width="1" height="1" fill="#1E2226"/>')
+
+
+def plaque_qr():
+    """QR decorativo de la placa del inicio (assets/site.js)."""
+    n, rnd, o = 25, _rnd(41), []
+    def cell(x, y):
+        o.append('<rect x="%d" y="%d" width="1.03" height="1.03"/>' % (x, y))
+    for y in range(n):
+        for x in range(n):
+            if (x < 8 and y < 8) or (x > n - 9 and y < 8) or (x < 8 and y > n - 9):
+                continue
+            if 14 < x < 22 and 14 < y < 22:
+                if 15 < x < 21 and 15 < y < 21 and (x in (16, 20) or y in (16, 20) or (x == 18 and y == 18)):
+                    cell(x, y)
+                continue
+            if rnd() > .52:
+                cell(x, y)
+    for fx, fy in ((0, 0), (n - 7, 0), (0, n - 7)):
+        for y in range(7):
+            for x in range(7):
+                if x in (0, 6) or y in (0, 6) or (1 < x < 5 and 1 < y < 5):
+                    cell(fx + x, fy + y)
+    return ''.join(o)
+
+
+def piezas(fname):
+    pz = B.PART['piezas'].replace('src="img/', 'src="/img/').replace('<use href="#star"/>', STAR)
+    empty = '<svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>'
+    for i in range(pz.count(empty)):  # mismas semillas que en la web: 7, 38, 69, 100
+        pz = pz.replace(empty, empty[:-6] + qr(7 + i * 31) + '</svg>', 1)
+    figs = re.findall(r'<div class="pz-fig">.*?<span class="ex">Ilustración de ejemplo</span>\s*</div>', pz, re.S)
+    txts = re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', pz, re.S)
+    lst = re.search(r'<ul class="list">.*?</ul>', pz, re.S).group(0)
+    shots = re.search(r'<ul class="shots">.*?</ul>', pz, re.S).group(0)
+    common = re.search(r'<div class="plain p-4">.*?</div>', pz, re.S).group(0)
+    assert len(figs) == 3 and len(txts) == 7, (len(figs), len(txts))
+    dg = B.PART['digitalizacion']
+    dg_t = re.search(r'<h2[^>]*>(.*?)<span', dg, re.S).group(1)
+    dg_l = re.search(r'<p class="lead">(.*?)</p>', dg, re.S).group(1)
+    dg_b = re.search(r'<div class="plain">.*?</div>', dg, re.S).group(0).replace('class="plain"', 'class="plain big"')
+    stt = re.search(r'<p class="sr">(.*?)</p>', B.PART['statement'], re.S).group(1)
+
+    d = Doc(fname, 'Piezas')
+    d.cover('Piezas', 'Piezas físicas con acabado premium',
+            'Es lo primero que tu cliente ve y toca de tu negocio digital. Por eso diseñamos cada pieza como parte de tu marca y la fabricamos en madera, metal, aluminio o PVC.',
+            'Tarjetas NFC, placas de reseñas y cartas con QR')
+    # la placa, en los cuatro materiales
+    plaque = ('<div class="piece" data-mat="%s"><div class="piece-dev"><div class="pq"><span class="pq-brand">tu marca</span>'
+              '<svg class="pq-qr" viewBox="0 0 25 25" shape-rendering="crispEdges">' + plaque_qr() + '</svg>'
+              '<span class="pq-cta">' + B.I_NFC + 'Acerca el móvil o escanea</span></div><div class="pq-base"></div></div><b>%s</b></div>')
+    d.add(head('La misma pieza, en cuatro materiales', '<p>Madera, metal, aluminio o PVC, con tu logotipo, tus colores y tu tipografía. Ves el diseño antes de que fabriquemos nada.</p>')
+          + '<div class="m4">%s</div><span class="ex">Ilustración de ejemplo</span>'
+          % ''.join(plaque % m for m in (('madera', 'Madera'), ('metal', 'Metal'), ('aluminio', 'Aluminio'), ('pvc', 'PVC'))))
+    # una pieza por página
+    for i, (t, p) in enumerate(txts[:3]):
+        d.add('<div class="pzp%s"><div><h2 class="pjn">%s<span class="dot"></span></h2><p>%s</p>%s</div>%s</div>'
+              % (' w' if i == 0 else '', t, p, lst if i == 0 else '', figs[i]))
+    # lo que tienen en común
+    d.add('<div class="cmn"><p class="stt">%s</p>%s</div>' % (stt, common))
+    # fotos de referencia
+    d.add(head('Fotos de referencia', '<p>Cuatro fotos de banco de imágenes, para hacerse una idea del acabado. Las tuyas llevarán tu marca.</p>')
+          + shots + '<p class="ex shots-ex">Fotos de referencia, de Pexels y Unsplash.</p>')
+    # digitalizar
+    d.add(head(dg_t, '<p>%s</p>' % dg_l) + dg_b)
+    d.contact('Hablemos de tus piezas', 'Dinos qué negocio tienes y dónde irían las piezas. Te respondemos con una propuesta.')
+    return d
+
+
 DOCS = [  # (clave, documento)
     ('webs', lambda: webs('Favent-Solutions-Webs.pdf')),
     ('nautica', lambda: sector('nautica', 'Náutica', 'náutica', 'Favent-Solutions-Nautica.pdf')),
@@ -240,6 +391,8 @@ DOCS = [  # (clave, documento)
     ('alojamientos', lambda: sector('alojamientos', 'Alojamientos', 'alojamientos', 'Favent-Solutions-Alojamientos.pdf')),
     ('vehiculos', lambda: sector('vehiculos', 'Transporte de vehículos', 'transporte de vehículos', 'Favent-Solutions-Transporte-de-vehiculos.pdf')),
     ('mas', lambda: mas('Favent-Solutions-Mas-sectores.pdf')),
+    ('proyectos', lambda: proyectos('Favent-Solutions-Proyectos.pdf')),
+    ('piezas', lambda: piezas('Favent-Solutions-Piezas.pdf')),
 ]
 
 

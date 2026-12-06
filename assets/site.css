@@ -765,6 +765,7 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 .dl-n span{font:400 var(--t-cap)/1.2 var(--m);color:var(--ink-subtle)}
 .dls .btn svg{width:16px;height:16px}
 .dls + .more{margin-top:20px}
+.mores{display:flex;flex-wrap:wrap;gap:0 32px}
 
 /* ===== Cierre con contacto ===== */
 .cta-in{display:grid;gap:20px;justify-items:start}
