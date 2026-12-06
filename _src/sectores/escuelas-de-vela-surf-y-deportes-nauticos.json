@@ -1,0 +1,217 @@
+{
+  "sector": "Escuelas de vela, surf y deportes náuticos",
+  "titular": "Clases llenas y material listo en la orilla",
+  "subtitulo": "Para escuelas de vela, surf, windsurf, kitesurf, paddle surf, wing foil y piragüismo.",
+  "para": "escuelas de vela, surf y deportes náuticos",
+  "problemas": [
+    {
+      "titulo": "Clases",
+      "texto": "Horarios por WhatsApp y grupos que cambian cada día"
+    },
+    {
+      "titulo": "Viento",
+      "texto": "Cambia el parte y hay que mover las clases una a una"
+    },
+    {
+      "titulo": "Material",
+      "texto": "Tablas, velas y neoprenos repartidos a ojo en la orilla"
+    },
+    {
+      "titulo": "Bonos",
+      "texto": "Clases sueltas y bonos apuntados en una libreta"
+    }
+  ],
+  "por_donde_empezar": "Las clases en agenda por instructor con el pago al reservar: cada alumno elige su clase y paga, y el instructor ve su grupo en el móvil.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing con reservas",
+      "estado": "A medida",
+      "antes": "Solo te encuentra quien pasa por la playa",
+      "mejora": "Te eligen y reservan antes de venir",
+      "que_cambia": "Cursos, clases sueltas, niveles y precios en una web propia que reserva, en varios idiomas.",
+      "tiempo": "Menos mensajes para preguntar niveles, horarios y precios.",
+      "control": "Tu escuela, tu playa y tus monitores, como tú los cuentas.",
+      "ventas": "Quien busca clases de surf o de vela en la zona te encuentra.",
+      "detalle": [
+        "Cursos y clases con nivel, edad y precio",
+        "Qué traer y dónde está la escuela",
+        "En español, inglés y los idiomas que elijas"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Clases en agenda por instructor",
+      "estado": "Ya funciona",
+      "antes": "Los grupos del día, en una pizarra de la caseta",
+      "mejora": "Cada instructor, con su clase y su lista",
+      "que_cambia": "Cada clase tiene su hora, su nivel, sus plazas y su instructor, y se llena desde la web.",
+      "tiempo": "El reparto del día está hecho antes de abrir.",
+      "control": "Ningún grupo pasa del máximo de alumnos por instructor.",
+      "ventas": "Abres otra clase cuando ves un instructor libre.",
+      "detalle": [
+        "Clases por nivel, día y hora",
+        "Plazas libres a la vista en la web",
+        "Cada instructor ve su grupo en el móvil"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Pago al reservar",
+      "estado": "A medida",
+      "antes": "Plazas guardadas a quien luego no viene",
+      "mejora": "Quien reserva la clase, la paga",
+      "que_cambia": "El alumno paga la señal o la clase entera con tarjeta al reservar.",
+      "tiempo": "En la orilla solo das la clase, sin cobrar ni dar cambio.",
+      "control": "Menos efectivo en la caseta.",
+      "ventas": "Las plazas de cada clase, pagadas antes de empezar.",
+      "detalle": [
+        "Con tarjeta, Apple Pay o Google Pay",
+        "Señal o clase entera, lo decides tú",
+        "Enlace de pago para quien reserva por mensaje"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Alquiler de material por tallas",
+      "estado": "Ya funciona",
+      "antes": "«¿Qué talla de neopreno usas?», cada mañana",
+      "mejora": "El material preparado antes de que lleguen",
+      "que_cambia": "El alumno indica talla, peso y nivel al reservar y sale la lista de material de cada clase.",
+      "tiempo": "Preparas tablas, velas y neoprenos la tarde anterior.",
+      "control": "Sabes qué material está fuera y qué queda libre.",
+      "ventas": "Alquilas también material suelto a quien ya tiene nivel.",
+      "detalle": [
+        "Neopreno, tabla, vela o cometa por persona",
+        "Material por horas para quien sale por libre",
+        "Lista de material de cada clase"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Bonos de clases",
+      "estado": "A medida",
+      "antes": "Las clases de cada bono, apuntadas a boli",
+      "mejora": "Cada alumno sabe cuántas clases le quedan",
+      "que_cambia": "Bonos de varias clases que se descuentan solos al reservar cada una.",
+      "tiempo": "Sin contar a mano las clases que le quedan a cada uno.",
+      "control": "Ves qué bonos están a medias y cuáles caducan.",
+      "ventas": "El bono se paga entero y el alumno vuelve.",
+      "detalle": [
+        "Bonos de clases con su caducidad",
+        "Se descuenta una clase al reservar",
+        "El alumno ve lo que lleva y lo que le queda"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Ficha y titulaciones del alumno",
+      "estado": "A medida",
+      "antes": "Fichas en papel rellenadas de pie en la caseta",
+      "mejora": "El nivel de cada alumno, antes de que llegue",
+      "que_cambia": "Nivel, titulaciones, si sabe nadar y el descargo firmado, desde el móvil del alumno.",
+      "tiempo": "La mañana empieza en el agua, no con papeles.",
+      "control": "Cada alumno va al grupo de su nivel.",
+      "ventas": "Quien repite no vuelve a rellenar nada.",
+      "detalle": [
+        "Nivel y titulaciones de vela o de surf",
+        "Si sabe nadar, alergias y contacto",
+        "Descargo firmado en la pantalla"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Aviso por viento y mar",
+      "estado": "A medida",
+      "antes": "Cambia el parte y toca llamar a todos",
+      "mejora": "Un aviso y cada alumno elige otro día",
+      "que_cambia": "Anulas o mueves una clase por viento o por mar y cada alumno recibe el aviso y sus opciones.",
+      "tiempo": "Un aviso para toda la clase, sin llamadas.",
+      "control": "Sabes quién se pasa a otro día y quién no.",
+      "ventas": "La clase se mueve de fecha en vez de perderse.",
+      "detalle": [
+        "Aviso a todos los apuntados a la clase",
+        "Elegir otro día desde el mismo mensaje",
+        "El instructor ve el cambio en su agenda"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Cursillos de verano por semanas",
+      "estado": "A medida",
+      "antes": "Inscripciones del cursillo de verano en papel",
+      "mejora": "Las familias apuntan a sus hijos por semanas",
+      "que_cambia": "Turnos de verano por semanas, con plazas, autorizaciones y pago, desde el móvil de la familia.",
+      "tiempo": "Sin pasar hojas de inscripción a una tabla.",
+      "control": "Sabes quién recoge a cada niño y qué autorizaciones tiene.",
+      "ventas": "Las familias repiten semana y vuelven el verano siguiente.",
+      "detalle": [
+        "Turnos por semanas y por edades",
+        "Autorizaciones firmadas por la familia",
+        "Avisos a las familias en su móvil"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Venta en hoteles",
+      "estado": "A medida",
+      "antes": "Folletos en recepción y ninguna reserva",
+      "mejora": "Las recepciones venden tus clases",
+      "que_cambia": "Un QR con tus clases en cada recepción; la comisión de quien recomienda se reparte sola.",
+      "tiempo": "Sin liquidar comisiones a mano.",
+      "control": "Sabes qué hotel te manda alumnos y cuántos.",
+      "ventas": "Clases de prueba que llegan desde el hotel.",
+      "detalle": [
+        "QR o tarjeta NFC para cada recepción",
+        "Comisión pactada con quien recomienda",
+        "Las plazas salen del mismo cupo de la clase"
+      ]
+    },
+    {
+      "n": 10,
+      "nombre": "Informes de la escuela",
+      "estado": "A medida",
+      "antes": "La temporada se cierra sin saber qué funcionó",
+      "mejora": "Sabes qué clase y qué horario rinden",
+      "que_cambia": "Ventas, plazas ocupadas y alumnos por clase, por instructor y por mes.",
+      "tiempo": "El resumen del mes sale solo.",
+      "control": "Ves qué clases van llenas y cuáles a medias.",
+      "ventas": "Refuerzas los cursos y horarios que más se piden.",
+      "detalle": [
+        "Ventas por clase y por instructor",
+        "Ocupación por día y por hora",
+        "Material alquilado y bonos vendidos"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Abrir reservas",
+      "texto": "Te encuentran, reservan y pagan.",
+      "incluye": [
+        "Landing con reservas",
+        "Clases en agenda por instructor",
+        "Pago al reservar"
+      ]
+    },
+    {
+      "nombre": "El día en el agua",
+      "texto": "Material, fichas y avisos listos.",
+      "incluye": [
+        "Alquiler de material por tallas",
+        "Ficha y titulaciones del alumno",
+        "Aviso por viento y mar"
+      ]
+    },
+    {
+      "nombre": "Escuela todo el año",
+      "texto": "Bonos, cursillos, hoteles y cuentas.",
+      "incluye": [
+        "Bonos de clases",
+        "Cursillos de verano por semanas",
+        "Venta en hoteles",
+        "Informes de la escuela"
+      ]
+    }
+  ]
+}

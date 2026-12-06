@@ -1,6 +1,6 @@
 {
  "_nota": "Pasos de los PDF por nicho del 6 dic 2026 (más completos que los de mas_sectores). Los usa el formulario de contacto en lugar de los pasos de mas_sectores de ese sector.",
- "Escuelas de buceo, vela y surf": [
+ "Centros de buceo": [
   {
    "nombre": "Landing",
    "ya_funciona": false
@@ -102,6 +102,10 @@
    "ya_funciona": true
   },
   {
+   "nombre": "Reserva por horas",
+   "ya_funciona": true
+  },
+  {
    "nombre": "Pago de la señal",
    "ya_funciona": true
   },
@@ -138,7 +142,7 @@
    "ya_funciona": true
   }
  ],
- "Beach clubs": [
+ "Beach clubs y coctelerías": [
   {
    "nombre": "Landing con reserva de camas",
    "ya_funciona": false
@@ -146,6 +150,10 @@
   {
    "nombre": "Camas con señal",
    "ya_funciona": true
+  },
+  {
+   "nombre": "Mesas de noche por turnos",
+   "ya_funciona": false
   },
   {
    "nombre": "Carta digital",

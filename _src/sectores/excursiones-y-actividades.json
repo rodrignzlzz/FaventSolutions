@@ -1,13 +1,25 @@
 {
   "sector": "Excursiones y actividades",
   "titular": "Cada salida llena, cobrada y con su guía",
-  "subtitulo": "Para kayak, senderismo, coasteering, rutas en jeep o a caballo y cualquier actividad con guía.",
+  "subtitulo": "Para kayak, senderismo, coasteering, jeep o caballo, y alquiler de kayaks, tablas y material de playa.",
   "para": "excursiones y actividades",
   "problemas": [
-    {"titulo": "Plazas", "texto": "Contadas a mano entre WhatsApp, teléfono y hoteles"},
-    {"titulo": "Ausencias", "texto": "Grupos que reservan y no aparecen en el punto de encuentro"},
-    {"titulo": "Guías", "texto": "Cambian cada semana y el cuadrante va por mensajes"},
-    {"titulo": "Mal tiempo", "texto": "Se anula por viento y hay que avisar uno por uno"}
+    {
+      "titulo": "Plazas",
+      "texto": "Contadas a mano entre WhatsApp, teléfono y hoteles"
+    },
+    {
+      "titulo": "Ausencias",
+      "texto": "Grupos que reservan y no aparecen en el punto de encuentro"
+    },
+    {
+      "titulo": "Guías",
+      "texto": "Cambian cada semana y el cuadrante va por mensajes"
+    },
+    {
+      "titulo": "Mal tiempo",
+      "texto": "Se anula por viento y hay que avisar uno por uno"
+    }
   ],
   "por_donde_empezar": "Las plazas por salida con el pago de la señal: cada actividad tiene su cupo, la web deja de vender cuando se llena y quien reserva ya ha pagado.",
   "productos": [
@@ -45,6 +57,22 @@
     },
     {
       "n": 3,
+      "nombre": "Reserva por horas",
+      "estado": "Ya funciona",
+      "antes": "Kayaks y tablas alquilados en una libreta",
+      "mejora": "Cada kayak y cada tabla, con su hora de vuelta",
+      "que_cambia": "El cliente alquila kayak, tabla de paddle o material de playa por horas y solo ve lo libre.",
+      "tiempo": "Entregas y recoges el material escaneando un QR.",
+      "control": "Imposible alquilar el mismo kayak dos veces.",
+      "ventas": "Quien alquila por libre puede pasarse a una salida guiada.",
+      "detalle": [
+        "Kayaks, tablas, hidropedales y hamacas por horas",
+        "Entrega y devolución del material con QR",
+        "Cartel con QR en la playa para reservar"
+      ]
+    },
+    {
+      "n": 4,
       "nombre": "Pago de la señal",
       "estado": "Ya funciona",
       "antes": "Reservan seis y aparecen dos",
@@ -60,7 +88,7 @@
       ]
     },
     {
-      "n": 4,
+      "n": 5,
       "nombre": "Punto de encuentro y avisos",
       "estado": "Ya funciona",
       "antes": "Clientes perdidos buscando el aparcamiento",
@@ -76,7 +104,7 @@
       ]
     },
     {
-      "n": 5,
+      "n": 6,
       "nombre": "Entrada con QR",
       "estado": "Ya funciona",
       "antes": "Pasar lista con un papel mojado",
@@ -92,7 +120,7 @@
       ]
     },
     {
-      "n": 6,
+      "n": 7,
       "nombre": "Descargo firmado",
       "estado": "A medida",
       "antes": "Hojas de descargo firmadas sobre un capó",
@@ -108,7 +136,7 @@
       ]
     },
     {
-      "n": 7,
+      "n": 8,
       "nombre": "Guías en la agenda",
       "estado": "A medida",
       "antes": "El cuadrante de guías, en un grupo de WhatsApp",
@@ -124,7 +152,7 @@
       ]
     },
     {
-      "n": 8,
+      "n": 9,
       "nombre": "Aviso por mal tiempo",
       "estado": "A medida",
       "antes": "Sopla viento y toca llamar uno por uno",
@@ -140,7 +168,7 @@
       ]
     },
     {
-      "n": 9,
+      "n": 10,
       "nombre": "Fotos para el cliente",
       "estado": "A medida",
       "antes": "Las fotos del día se quedan en el móvil del guía",
@@ -156,7 +184,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "nombre": "Venta en hoteles",
       "estado": "Ya funciona",
       "antes": "Folletos en recepción que nadie repone",
@@ -172,7 +200,7 @@
       ]
     },
     {
-      "n": 11,
+      "n": 12,
       "nombre": "Informes por actividad",
       "estado": "Ya funciona",
       "antes": "No sabes qué excursión te deja dinero",
@@ -191,18 +219,33 @@
   "packs": [
     {
       "nombre": "Llenar las salidas",
-      "texto": "Te reservan y pagan desde la web.",
-      "incluye": ["Landing en varios idiomas", "Plazas por salida", "Pago de la señal"]
+      "texto": "Reservan salidas y material, y pagan.",
+      "incluye": [
+        "Landing en varios idiomas",
+        "Plazas por salida",
+        "Reserva por horas",
+        "Pago de la señal"
+      ]
     },
     {
       "nombre": "El día de la salida",
       "texto": "Avisos, entradas y guías en el móvil.",
-      "incluye": ["Punto de encuentro y avisos", "Entrada con QR", "Descargo firmado", "Guías en la agenda"]
+      "incluye": [
+        "Punto de encuentro y avisos",
+        "Entrada con QR",
+        "Descargo firmado",
+        "Guías en la agenda"
+      ]
     },
     {
       "nombre": "Temporada completa",
       "texto": "Mal tiempo, fotos, hoteles y cuentas.",
-      "incluye": ["Aviso por mal tiempo", "Fotos para el cliente", "Venta en hoteles", "Informes por actividad"]
+      "incluye": [
+        "Aviso por mal tiempo",
+        "Fotos para el cliente",
+        "Venta en hoteles",
+        "Informes por actividad"
+      ]
     }
   ]
 }

@@ -1,0 +1,200 @@
+{
+  "sector": "Actividades extraescolares y cursillos de verano",
+  "titular": "Inscripciones y pagos, sin papeles",
+  "subtitulo": "Para extraescolares, escuelas deportivas, academias y cursillos de verano de piragüismo, vela o deporte.",
+  "para": "actividades extraescolares y cursillos de verano",
+  "problemas": [
+    {
+      "titulo": "Inscripciones",
+      "texto": "Hojas en papel, fotos por WhatsApp y grupos hechos a mano"
+    },
+    {
+      "titulo": "Pagos",
+      "texto": "Plazos en efectivo o transferencia, y no se sabe quién debe"
+    },
+    {
+      "titulo": "Familias",
+      "texto": "Un grupo de WhatsApp por clase, y los avisos se pierden"
+    },
+    {
+      "titulo": "Asistencia",
+      "texto": "Listas en papel, y la recogida de cada niño, de memoria"
+    }
+  ],
+  "por_donde_empezar": "La inscripción online por grupos con el pago por plazos: las plazas se llenan solas y cada familia sabe qué ha pagado y qué le queda.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing",
+      "estado": "A medida",
+      "antes": "Las familias preguntan lo mismo por teléfono",
+      "mejora": "Cursos, horarios y precios, a la vista",
+      "que_cambia": "Actividades, edades, horarios, turnos de verano y precios, en una web con inscripción.",
+      "tiempo": "Menos llamadas en plena campaña de matrícula.",
+      "control": "La información es la misma para todas las familias.",
+      "ventas": "Las familias que buscan cursillos en tu zona te encuentran.",
+      "detalle": [
+        "Actividades, edades, horarios y precios",
+        "Turnos de verano, semana a semana",
+        "Botón de inscripción y de WhatsApp"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Inscripción online por grupos",
+      "estado": "A medida",
+      "antes": "Hojas de inscripción en papel y grupos a mano",
+      "mejora": "Cada familia elige grupo y la plaza queda cogida",
+      "que_cambia": "El formulario enseña los grupos con plazas libres y apunta al alumno en el suyo.",
+      "tiempo": "Nadie pasa hojas de inscripción a una tabla.",
+      "control": "Ningún grupo con más alumnos de los que caben.",
+      "ventas": "Se inscriben a cualquier hora, también en domingo.",
+      "detalle": [
+        "Grupos por edad, nivel, horario o semana",
+        "Plazas libres a la vista y lista de espera",
+        "Varios hermanos en una sola inscripción"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Autorizaciones firmadas en el móvil",
+      "estado": "A medida",
+      "antes": "Papeles en la mochila que nunca vuelven firmados",
+      "mejora": "Todo firmado antes del primer día",
+      "que_cambia": "La familia rellena la ficha del alumno y firma autorizaciones y normas desde el móvil.",
+      "tiempo": "El primer día no se pierde recogiendo papeles.",
+      "control": "Sabes qué alumno tiene cada autorización firmada.",
+      "ventas": "Una inscripción cuidada da confianza a las familias.",
+      "detalle": [
+        "Ficha del alumno y contactos de la familia",
+        "Autorización de fotos, salidas y recogida",
+        "Normas del centro aceptadas con firma"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Pago por plazos",
+      "estado": "A medida",
+      "antes": "Sobres con dinero y transferencias sin nombre",
+      "mejora": "La matrícula y las cuotas se cobran solas",
+      "que_cambia": "La familia paga la matrícula con tarjeta al inscribirse y el resto en los plazos que fijes.",
+      "tiempo": "Sin perseguir recibos ni cuadrar transferencias.",
+      "control": "Ves qué familia está al día y cuál tiene un plazo pendiente.",
+      "ventas": "Pagar en varias veces facilita apuntarse al verano entero.",
+      "detalle": [
+        "Matrícula al inscribirse, con tarjeta",
+        "Plazos en las fechas que decides tú",
+        "Recordatorio antes de cada plazo"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Avisos a las familias",
+      "estado": "Ya funciona",
+      "antes": "Un grupo de WhatsApp por clase, y nadie lee nada",
+      "mejora": "El aviso llega a quien toca, y solo a quien toca",
+      "que_cambia": "Mensajes por grupo o a todo el centro: cambios de horario, excursiones y material.",
+      "tiempo": "Un cambio de aula se comunica en un mensaje.",
+      "control": "El aviso sale del centro, no de un chat de padres.",
+      "ventas": "Las familias bien informadas repiten el curso siguiente.",
+      "detalle": [
+        "Avisos por grupo, por turno o a todos",
+        "Recordatorio de excursión, material o festivo",
+        "Llegan al móvil de la familia"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Lista de asistencia",
+      "estado": "A medida",
+      "antes": "Pasar lista en papel y pasarla luego a limpio",
+      "mejora": "Pasas lista en el móvil en un momento",
+      "que_cambia": "El monitor o el profesor marca quién ha venido, y coordinación lo ve al instante.",
+      "tiempo": "La lista del día ya viene con los alumnos del grupo.",
+      "control": "Sabes quién falta hoy y quién lleva días sin venir.",
+      "ventas": "Avisas a la familia el mismo día: se nota el cuidado.",
+      "detalle": [
+        "Lista de cada grupo en el móvil",
+        "Aviso a la familia si el alumno no llega",
+        "Historial de asistencia por alumno"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Recogida con QR",
+      "estado": "A medida",
+      "antes": "«¿Y usted quién es?» a la hora de la salida",
+      "mejora": "Cada niño se va con quien debe",
+      "que_cambia": "La persona autorizada enseña su QR; el monitor lo escanea y queda quién recogió al niño.",
+      "tiempo": "La salida va fluida, sin comprobar nombres en una hoja.",
+      "control": "Queda registrado quién recoge a cada niño y cuándo.",
+      "ventas": "Las familias ven que la salida está bien controlada.",
+      "detalle": [
+        "QR para cada persona autorizada",
+        "Se escanea con el móvil del monitor",
+        "Hora de entrada y de recogida, guardadas"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Usuarios del equipo",
+      "estado": "A medida",
+      "antes": "Las listas, en el ordenador de secretaría",
+      "mejora": "Cada profesor y monitor ve su grupo",
+      "que_cambia": "Profesores, monitores, coordinación y secretaría entran con su usuario y ven lo suyo.",
+      "tiempo": "El monitor no llama a secretaría para pedir la lista.",
+      "control": "Pagos y datos de las familias, solo para secretaría.",
+      "ventas": "Sumas monitores en verano sin perder el control.",
+      "detalle": [
+        "Secretaría, coordinación, profesor y monitor",
+        "Cada uno ve solo sus grupos",
+        "Alta de monitores de verano en un momento"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Informes por grupo y turno",
+      "estado": "A medida",
+      "antes": "Sin saber qué grupos se llenan y cuáles no",
+      "mejora": "Plazas, cobros y asistencia, de un vistazo",
+      "que_cambia": "Plazas ocupadas, cobrado y pendiente, y asistencia de cada grupo y cada turno.",
+      "tiempo": "El cierre del curso, sin sumar hojas.",
+      "control": "Ves los plazos pendientes antes de que se acumulen.",
+      "ventas": "Abres más grupos donde hay lista de espera.",
+      "detalle": [
+        "Plazas ocupadas y lista de espera",
+        "Cobrado y pendiente por grupo",
+        "Asistencia por grupo y por semana"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Matrícula abierta",
+      "texto": "Que te encuentren y se inscriban solos.",
+      "incluye": [
+        "Landing",
+        "Inscripción online por grupos",
+        "Pago por plazos"
+      ]
+    },
+    {
+      "nombre": "El curso en marcha",
+      "texto": "Papeles, avisos y lista, en el móvil.",
+      "incluye": [
+        "Autorizaciones firmadas en el móvil",
+        "Avisos a las familias",
+        "Lista de asistencia"
+      ]
+    },
+    {
+      "nombre": "Centro conectado",
+      "texto": "Recogida controlada, equipo y números.",
+      "incluye": [
+        "Recogida con QR",
+        "Usuarios del equipo",
+        "Informes por grupo y turno"
+      ]
+    }
+  ]
+}

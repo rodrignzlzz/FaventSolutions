@@ -1200,7 +1200,7 @@
   },
   {
    "sector": "Excursiones y actividades",
-   "problema": "Kayak, jeep, senderismo o coasteering con guías que cambian.",
+   "problema": "Kayak, jeep, senderismo o coasteering con guías que cambian, y material de alquiler.",
    "pasos": [
     {
      "nombre": "Landing con reservas",
@@ -1227,6 +1227,60 @@
   },
   {
    "sector": "Escuelas de buceo, vela y surf",
+   "problema": "Clases, instructores y material en hojas sueltas.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Clases en agenda por instructor",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Alquiler de material por tallas",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Bonos de clases",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Ficha y titulaciones del alumno",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda de actividades y de alquileres"
+  },
+  {
+   "sector": "Centros de buceo",
+   "problema": "Inmersiones, fichas y equipo en hojas sueltas.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de inmersiones",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pago de la señal",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Equipo por tallas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Cursos y bonos",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda de actividades y cobro de señal"
+  },
+  {
+   "sector": "Escuelas de vela, surf y deportes náuticos",
    "problema": "Clases, instructores y material en hojas sueltas.",
    "pasos": [
     {
@@ -1307,8 +1361,8 @@
    "nota": "Encaja con los clientes náuticos"
   },
   {
-   "sector": "Beach clubs",
-   "problema": "Camas, hamacas y pedidos en plena playa.",
+   "sector": "Beach clubs y coctelerías",
+   "problema": "Camas, mesas y pedidos en la playa o en la barra.",
    "pasos": [
     {
      "nombre": "Landing con reservas de camas",
@@ -1577,8 +1631,8 @@
    "nota": "Base: agenda de alquileres y red de ventas"
   },
   {
-   "sector": "Academias y campus de verano",
-   "problema": "Inscripciones y pagos en papel.",
+   "sector": "Actividades extraescolares y cursillos de verano",
+   "problema": "Inscripciones, pagos y avisos a las familias en papel.",
    "pasos": [
     {
      "nombre": "Landing",
@@ -1712,7 +1766,7 @@
    "nota": "Base: agenda por profesional"
   },
   {
-   "sector": "Comercio local y tiendas",
+   "sector": "Tiendas",
    "problema": "Clientes que no saben qué tienes hasta que entran.",
    "pasos": [
     {

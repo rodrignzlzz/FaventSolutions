@@ -1,15 +1,27 @@
 {
-  "sector": "Beach clubs",
-  "titular": "Camas, hamacas y pedidos, sin levantarse",
-  "subtitulo": "Para beach clubs, chiringuitos con hamacas, hoteles con zona de playa y clubes de piscina.",
-  "para": "beach clubs",
+  "sector": "Beach clubs y coctelerías",
+  "titular": "Camas, mesas y pedidos, sin levantarse",
+  "subtitulo": "Para beach clubs, chiringuitos con hamacas, coctelerías y bares de copas con reserva de mesa.",
+  "para": "beach clubs y coctelerías",
   "problemas": [
-    {"titulo": "Camas", "texto": "Reservadas por teléfono y vacías a mediodía"},
-    {"titulo": "Pedidos", "texto": "El cliente levanta la mano y nadie pasa por su hamaca"},
-    {"titulo": "Barra", "texto": "Comandas en papel que cruzan la arena hasta la cocina"},
-    {"titulo": "Puerta", "texto": "Lleno a mediodía y gente que se va sin saber si habrá sitio"}
+    {
+      "titulo": "Reservas",
+      "texto": "Camas y mesas reservadas por teléfono y vacías a la hora"
+    },
+    {
+      "titulo": "Pedidos",
+      "texto": "El cliente levanta la mano y nadie pasa por su sitio"
+    },
+    {
+      "titulo": "Barra",
+      "texto": "Comandas en papel que cruzan la arena o la sala"
+    },
+    {
+      "titulo": "Puerta",
+      "texto": "Lleno a la hora fuerte y se van sin saber si habrá sitio"
+    }
   ],
-  "por_donde_empezar": "Las camas con señal y el pedido desde la hamaca: el día empieza con las camas pagadas y cada pedido llega a la barra con su número de hamaca.",
+  "por_donde_empezar": "Las camas y mesas con señal y el pedido desde el QR de cada sitio: el día empieza con las reservas pagadas y cada pedido llega a la barra con su número.",
   "productos": [
     {
       "n": 1,
@@ -17,12 +29,12 @@
       "estado": "A medida",
       "antes": "Camas reservadas por mensajes, sin ver dónde",
       "mejora": "Eligen su cama en el plano y la reservan",
-      "que_cambia": "Fotos, carta, precios y un plano de camas y hamacas para reservar día y zona.",
+      "que_cambia": "Fotos, carta, precios y un plano de camas, hamacas y mesas para reservar día y zona.",
       "tiempo": "Menos mensajes para preguntar precio y si hay sitio.",
       "control": "Tú decides qué zonas se reservan y cuáles no.",
       "ventas": "Te reservan desde el hotel la noche anterior.",
       "detalle": [
-        "Plano con primera línea, camas y hamacas",
+        "Plano con primera línea, camas, hamacas y mesas",
         "Precio y consumo mínimo de cada zona",
         "En español e inglés, pensada para Google"
       ]
@@ -33,7 +45,7 @@
       "estado": "Ya funciona",
       "antes": "La cama balinesa reservada que nadie ocupa",
       "mejora": "Cama reservada, cama pagada",
-      "que_cambia": "La señal se paga con tarjeta al reservar y se descuenta de lo que consuman.",
+      "que_cambia": "La señal se paga con tarjeta al reservar cama o mesa y se descuenta de lo que consuman.",
       "tiempo": "Sin llamar a media mañana para saber si vienen.",
       "control": "Sabes qué camas están pagadas antes de abrir.",
       "ventas": "La primera línea deja de quedarse vacía.",
@@ -45,38 +57,54 @@
     },
     {
       "n": 3,
-      "nombre": "Carta digital",
+      "nombre": "Mesas de noche por turnos",
       "estado": "A medida",
-      "antes": "Cartas llenas de arena y de crema solar",
-      "mejora": "La carta, en el QR de cada hamaca",
-      "que_cambia": "Comida, cócteles y botellas con fotos y alérgenos, en el móvil y en varios idiomas.",
-      "tiempo": "Cambias un precio o quitas un plato al momento.",
-      "control": "Lo agotado desaparece de la carta.",
-      "ventas": "El cóctel con foto se pide más fácil.",
+      "antes": "Mesas reservadas de palabra y la barra llena",
+      "mejora": "Cada mesa con su turno y su hora de llegada",
+      "que_cambia": "Las mesas de la coctelería se reservan por turnos, con la hora límite para llegar.",
+      "tiempo": "Sin cuadrar a mano quién se sienta a qué hora.",
+      "control": "Sabes qué mesas se liberan y cuándo.",
+      "ventas": "Más turnos de copas en la misma mesa.",
       "detalle": [
-        "Platos y cócteles con foto y alérgenos",
-        "Carta de día y carta de tarde",
-        "Sin reimprimir ni plastificar"
+        "Turnos de mesa que decides tú",
+        "Hora límite y aviso si no llegan",
+        "Mesas altas, sofás y terraza en el plano"
       ]
     },
     {
       "n": 4,
+      "nombre": "Carta digital",
+      "estado": "A medida",
+      "antes": "Cartas llenas de arena y de crema solar",
+      "mejora": "La carta, en el QR de cada hamaca",
+      "que_cambia": "Cócteles, comida y botellas con fotos y alérgenos, en el móvil y en varios idiomas.",
+      "tiempo": "Cambias un precio o quitas un plato al momento.",
+      "control": "Lo agotado desaparece de la carta.",
+      "ventas": "El cóctel con foto se pide más fácil.",
+      "detalle": [
+        "Cócteles y platos con foto y alérgenos",
+        "Carta de día y carta de copas por la noche",
+        "Sin reimprimir ni plastificar"
+      ]
+    },
+    {
+      "n": 5,
       "nombre": "Pedido desde la hamaca",
       "estado": "A medida",
       "antes": "Con la mano levantada, esperando al camarero",
       "mejora": "Piden sin moverse de la sombra",
-      "que_cambia": "Un QR en cada hamaca y cada cama: el pedido llega a la barra con su número.",
+      "que_cambia": "Un QR en cada hamaca, cama o mesa: el pedido llega a la barra con su número.",
       "tiempo": "Los camareros llevan bandejas, no toman nota.",
       "control": "Cada pedido sabe a qué hamaca va.",
       "ventas": "La segunda ronda se pide sin esperar a nadie.",
       "detalle": [
-        "QR o NFC en cada hamaca y cada cama",
+        "QR o NFC en cada hamaca, cama y mesa",
         "Placas de madera, metal, aluminio o PVC",
         "Botón para llamar al camarero"
       ]
     },
     {
-      "n": 5,
+      "n": 6,
       "nombre": "Comandas a barra y cocina",
       "estado": "A medida",
       "antes": "Papeles volando entre la playa y la cocina",
@@ -92,7 +120,7 @@
       ]
     },
     {
-      "n": 6,
+      "n": 7,
       "nombre": "Pago desde la hamaca",
       "estado": "A medida",
       "antes": "El datáfono, de un lado a otro de la playa",
@@ -108,7 +136,7 @@
       ]
     },
     {
-      "n": 7,
+      "n": 8,
       "nombre": "Lista de espera",
       "estado": "A medida",
       "antes": "«Vuelve en un rato, a ver si queda algo»",
@@ -124,10 +152,10 @@
       ]
     },
     {
-      "n": 8,
+      "n": 9,
       "nombre": "Grupos y eventos",
       "estado": "A medida",
-      "antes": "Despedidas y cumpleaños cerrados por WhatsApp",
+      "antes": "Despedidas y reservados cerrados por WhatsApp",
       "mejora": "Grupos con todo cerrado antes de llegar",
       "que_cambia": "Solicitud de grupo con zona, menú o botellas y señal; todo confirmado por escrito.",
       "tiempo": "Sin cadenas de mensajes para cerrar un grupo.",
@@ -140,7 +168,7 @@
       ]
     },
     {
-      "n": 9,
+      "n": 10,
       "nombre": "Tarjeta de cliente",
       "estado": "A medida",
       "antes": "El cliente de cada verano, tratado como nuevo",
@@ -156,7 +184,7 @@
       ]
     },
     {
-      "n": 10,
+      "n": 11,
       "nombre": "Informes de ventas",
       "estado": "A medida",
       "antes": "Agosto se cierra sin saber qué zona rindió",
@@ -168,25 +196,39 @@
       "detalle": [
         "Consumo por zona y por hamaca",
         "Ventas por hora y por día de la semana",
-        "Lo más pedido de barra y de cocina"
+        "Lo más pedido de la barra, cócteles incluidos"
       ]
     }
   ],
   "packs": [
     {
-      "nombre": "Reservar la cama",
-      "texto": "Plano, reserva y señal desde la web.",
-      "incluye": ["Landing con reserva de camas", "Camas con señal"]
+      "nombre": "Reservar cama o mesa",
+      "texto": "Plano, turnos y señal desde la web.",
+      "incluye": [
+        "Landing con reserva de camas",
+        "Camas con señal",
+        "Mesas de noche por turnos"
+      ]
     },
     {
       "nombre": "Servicio en la hamaca",
       "texto": "Carta, pedido, comanda y pago en el móvil.",
-      "incluye": ["Carta digital", "Pedido desde la hamaca", "Comandas a barra y cocina", "Pago desde la hamaca"]
+      "incluye": [
+        "Carta digital",
+        "Pedido desde la hamaca",
+        "Comandas a barra y cocina",
+        "Pago desde la hamaca"
+      ]
     },
     {
       "nombre": "Club lleno todo el verano",
       "texto": "Espera, grupos, clientes fijos y cuentas.",
-      "incluye": ["Lista de espera", "Grupos y eventos", "Tarjeta de cliente", "Informes de ventas"]
+      "incluye": [
+        "Lista de espera",
+        "Grupos y eventos",
+        "Tarjeta de cliente",
+        "Informes de ventas"
+      ]
     }
   ]
 }

@@ -61,10 +61,14 @@ CAT = json.loads(read(SRC, 'catalogo.json'))
 # para recuperar uno, quitarlo de aquí (y, si es alojamientos o vehiculos, volver a ponerlo en SECT).
 RETIRADOS = {'alojamientos', 'vehiculos', 'ciclismo', 'rent-a-car-y-alquiler-de-motos', 'puertos-deportivos-y-varaderos',
              'gestoras-de-alquiler-vacacional', 'golf', 'clinicas-dentales-fisio-y-psicologia', 'veterinarias', 'inmobiliarias',
-             'coworkings-y-salas'}
+             'coworkings-y-salas',
+             # segunda criba (6 dic 2026); kayaks pasa a «Excursiones y actividades» y buceo, vela y surf se divide en dos
+             'bodegas-almazaras-y-agroturismos', 'fincas-de-bodas-y-eventos', 'autoescuelas', 'guias-turisticos-y-free-tours',
+             'lavanderias-y-tintorerias', 'alquiler-de-kayaks-paddle-y-material-de-playa', 'escuelas-de-buceo-vela-y-surf'}
+_n = len(CAT['sectores']) + len(CAT['mas_sectores'])
 CAT['sectores'] = {k: v for k, v in CAT['sectores'].items() if k not in RETIRADOS}
 CAT['mas_sectores'] = [m for m in CAT['mas_sectores'] if slug(m['sector']) not in RETIRADOS]
-assert len(CAT['sectores']) + len(CAT['mas_sectores']) == 34 - len(RETIRADOS), 'algún sector retirado no se ha encontrado'
+assert len(CAT['sectores']) + len(CAT['mas_sectores']) == _n - len(RETIRADOS) == 18, 'algún sector retirado no se ha encontrado'
 # Catálogo completo (problemas, productos y packs) de los sectores de «más sectores»: _src/sectores/<sector>.json,
 # con el mismo esquema que CAT['sectores']. Lo comprueba _src/valida_sectores.py. El sector que aún no lo tenga
 # sale con su camino en cinco pasos.
@@ -831,7 +835,7 @@ def build_sectores():
     body += downloads([PDF_MAS], title='En resumen')
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
-                'Software para %d sectores: náutica, restaurantes, excursiones, escuelas de buceo y vela, beach clubs, peluquerías y más. Cada uno con su página y su PDF.' % total,
+                'Software para %d sectores: náutica, restaurantes, excursiones, buceo, vela y surf, beach clubs, peluquerías y más. Cada uno con su página y su PDF.' % total,
                 'sectores', body)
 
 
