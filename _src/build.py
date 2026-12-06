@@ -101,7 +101,7 @@ VITRINA = [
      '<div class="o-plate"><i class="scr"></i><i class="scr"></i><i class="scr"></i><i class="scr"></i>'
      '<span class="o-brand">tu marca</span>' + _Q + '<span class="o-cta">Escanea y reserva</span><i class="vp-sheen"></i></div>'),
     ('QR y NFC', 'Bloque de madera',
-     '<div class="o-block"><i class="bt"></i><i class="bs"></i><div class="bf"><span class="o-brand">tu marca</span>' + _Q +
+     '<div class="o-block"><i class="bt"></i><div class="bf"><span class="o-brand">tu marca</span>' + _Q +
      '<span class="o-cta">' + I_NFC + 'Acerca el móvil</span></div></div>'),
     ('QR en mármol', 'Mármol con base de hierro',
      '<div class="o-marble"><div class="ms"><span class="o-brand">tu marca</span>' + _Q + '<span class="o-cta">La carta, aquí</span></div>'
@@ -127,6 +127,7 @@ def vitrina():
               <span class="vit-i"><b>01</b> / %02d</span>
               <ol class="vit-names" aria-live="polite">%s</ol>
               <div class="vit-dots" role="group" aria-label="Piezas">%s</div>
+              <button class="motion-btn" type="button" aria-label="Pausar" aria-pressed="false"><svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1"/><rect x="8.5" y="2" width="3" height="10" rx="1"/></svg><svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.2v9.6a.6.6 0 0 0 .9.5l7.4-4.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z"/></svg></button>
             </div>
             <span class="ex">Ilustraciones de ejemplo</span>''' % (pz, n, names, dots)
 
@@ -432,14 +433,14 @@ def counts(s):
     return '%d productos: %d ya funcionan y %d a medida' % (n, ok, n - ok)
 
 
-def scard(name, sl, pdf, pg=None, anchor=False):
-    """Tarjeta de sector: foto, nombre y su PDF (ver o descargar). Con ratón, los dos botones salen al pasar por encima."""
+def scard(name, sl, pdf, pg=None, anchor=False, sub=''):
+    """Tarjeta de sector a todo el ancho: foto, nombre, para quién es y su PDF (ver o descargar), siempre a la vista."""
     n = e(name)
     return ('<li class="scard"%s><img src="/img/sec/%s.webp" width="640" height="480" alt="" loading="lazy" decoding="async">'
-            '<div class="scard-b"><h3>%s</h3>%s</div><div class="scard-act">'
-            '<a class="ib" href="/pdf/%s" target="_blank" rel="noopener" title="Ver el PDF">%s<span class="sr">Ver el PDF de %s (se abre en otra pestaña)</span></a>'
-            '<a class="ib" href="/pdf/%s" download title="Descargar el PDF">%s<span class="sr">Descargar el PDF de %s</span></a></div></li>\n'
-            % (' id="%s"' % sl if anchor else '', sl, n,
+            '<div class="scard-b"><h3>%s</h3>%s%s</div><div class="scard-act">'
+            '<a class="btn btn-light btn-sm" href="/pdf/%s" target="_blank" rel="noopener">%sVer el PDF<span class="sr"> de %s (se abre en otra pestaña)</span></a>'
+            '<a class="btn btn-ghost btn-sm" href="/pdf/%s" download>%sDescargar<span class="sr"> el PDF de %s</span></a></div></li>\n'
+            % (' id="%s"' % sl if anchor else '', sl, n, '<p>%s</p>' % e(sub) if sub else '',
                '<a class="scard-pg" href="%s">Ver la página<span class="sr"> de %s</span></a>' % (pg, n) if pg else '',
                pdf, I_EYE, n, pdf, I_DOWN, n))
 
@@ -449,18 +450,19 @@ FOTOS_SEC = '<p class="ex" style="margin-top:14px">Fotos de referencia, de Unspl
 
 def mas_card(m):
     sl = slug(m['sector'])
-    return scard(m['sector'], sl, 'sectores/Favent-Solutions-%s.pdf' % sl, '/sectores/%s/' % sl, anchor=True)
+    return scard(m['sector'], sl, 'sectores/Favent-Solutions-%s.pdf' % sl, '/sectores/%s/' % sl, anchor=True,
+                 sub=FULL[sl]['subtitulo'] if sl in FULL else '')
 
 
 def sector_cards():
     """Las cuatro del inicio: los sectores de SECT y, hasta cuatro, los primeros de los demás."""
-    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + ''.join(
+    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path, sub=CAT['sectores'][k]['subtitulo']) for k, path, short, _, pdf in SECT) + ''.join(
         mas_card(m).replace(' id="%s"' % slug(m['sector']), '') for m in CAT['mas_sectores'][:max(0, 4 - len(SECT))]) + '</ul>'
 
 
 def all_cards():
     """Todos los sectores en una sola rejilla, al mismo nivel: los de SECT arriba y después el resto."""
-    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + ''.join(
+    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path, sub=CAT['sectores'][k]['subtitulo']) for k, path, short, _, pdf in SECT) + ''.join(
         mas_card(m) for m in CAT['mas_sectores']) + '</ul>'
 
 
@@ -564,7 +566,6 @@ def form_select(data):
 
 def build_home():
     c = CAT
-    stage = PART['stage']
     piezas = PART['piezas']
     shots = piezas[piezas.index('<ul class="shots">'):piezas.index('</p>', piezas.index('shots-ex')) + 4].replace('src="img/', 'src="/img/')
     contacto = PART['contacto']
@@ -581,28 +582,21 @@ def build_home():
     w = c['webs']
     body = '''
   <section class="hero hero-v" aria-labelledby="h-hero">
-    <div class="hv-track" id="vit" style="--n:''' + str(len(VITRINA)) + '''">
-      <div class="hv-stick">
-        <div class="wrap hero-grid">
-          <div class="hero-in">
-            <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
-            <p class="lead">QR y NFC en madera, metal, mármol, aluminio y PVC, conectados a tu web, a tus reservas y a tu software.</p>
-            <div class="hero-cta">
-              <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
-              <a class="btn btn-ghost" href="/webs/">Ver webs</a>
-            </div>
-          </div>
-          <div class="vit">
-''' + vitrina() + '''
-          </div>
-          <div class="hv-sp2" aria-hidden="true"></div>
+    <div class="wrap hero-grid" id="vit">
+      <div class="hero-in">
+        <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
+        <p class="lead">QR y NFC en madera, metal, mármol, aluminio y PVC, conectados a tu web, a tus reservas y a tu software.</p>
+        <div class="hero-cta">
+          <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
+          <a class="btn btn-ghost" href="/webs/">Ver webs</a>
         </div>
       </div>
-      <div class="hv-sp" aria-hidden="true"></div>
+      <div class="vit">
+''' + vitrina() + '''
+      </div>
     </div>
   </section>
 
-''' + stage + '''
   <section class="band" id="webs" aria-labelledby="h-webs">
     <div class="wrap">
       <div class="head">

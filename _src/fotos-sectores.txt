@@ -3,7 +3,7 @@
 # Original: https://images.unsplash.com/<id>
 # Las de los sectores retirados (ver RETIRADOS en build.py) se quedan apuntadas por si vuelven.
 nautica  photo-1675371961693-6cc785bfde7a
-restaurantes  photo-1578195759404-deb08e9615a3
+restaurantes  photo-1601556425608-98babdaa1bc7
 alojamientos  photo-1631049307264-da0ec9d70304
 transporte-de-vehiculos  photo-1742940796395-b2a614941353
 rent-a-car-y-alquiler-de-motos  photo-1503434396599-58ba8a18d932
