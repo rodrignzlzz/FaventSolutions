@@ -1,0 +1,1985 @@
+{
+ "webs": [
+  {
+   "n": 1,
+   "nombre": "Landing esencial",
+   "ejemplo": "Proyecto real · sextantecapital.com",
+   "antes": "Te buscan en Google y no te encuentran",
+   "mejora": "Que te encuentren y te escriban",
+   "que_cambia": "Una página clara: qué haces, para quién y cómo contactarte. La opción más económica para empezar.",
+   "tiempo": "Dejas de explicar lo mismo en cada llamada.",
+   "control": "Tu imagen, cuidada en móvil y ordenador.",
+   "ventas": "Quien te busca llega a ti, no a otro."
+  },
+  {
+   "n": 2,
+   "nombre": "Landing profesional",
+   "ejemplo": "Proyecto real · North Luxury Transfers",
+   "antes": "Precios y trayectos explicados por teléfono",
+   "mejora": "Una web que vende antes de que hables",
+   "que_cambia": "Vídeo, precios cerrados, fotos y botón de reservar y de WhatsApp siempre a mano. En tres idiomas.",
+   "tiempo": "El cliente llega sabiendo el precio.",
+   "control": "Precios y condiciones iguales para todos.",
+   "ventas": "Clientes de fuera que te entienden en su idioma."
+  },
+  {
+   "n": 3,
+   "nombre": "Páginas para Google",
+   "ejemplo": "Proyecto real · North Luxury Transfers",
+   "antes": "Una sola página para todo",
+   "mejora": "Una página por servicio, para salir en cada búsqueda",
+   "que_cambia": "Cada trayecto, servicio o destino con su propia página, título y precio.",
+   "tiempo": "Cada página responde a una búsqueda concreta.",
+   "control": "Sabes qué página trae cada cliente.",
+   "ventas": "Más búsquedas en las que apareces."
+  },
+  {
+   "n": 4,
+   "nombre": "Landing de producto",
+   "ejemplo": "Proyecto real · favent.app",
+   "antes": "Explicar tu producto con mensajes",
+   "mejora": "Tu producto, funcionando en la web",
+   "que_cambia": "Fondo en movimiento, pantallas interactivas, planes claros y formulario conectado a tu app.",
+   "tiempo": "El cliente entiende el producto en un minuto.",
+   "control": "Cada solicitud llega ordenada a tu app.",
+   "ventas": "Más solicitudes de quien ya sabe lo que compra."
+  },
+  {
+   "n": 5,
+   "nombre": "Diseño a medida",
+   "ejemplo": "Conceptos de diseño · negocios ficticios",
+   "antes": "Una web que se parece a todas",
+   "mejora": "Una portada que se recuerda",
+   "que_cambia": "Tus colores, tu tipografía y tu forma de hablar. Con la reserva en la primera pantalla.",
+   "tiempo": "Lo importante, a la vista sin buscar.",
+   "control": "Una marca coherente en web, QR y redes.",
+   "ventas": "Te distingues de la competencia de al lado."
+  },
+  {
+   "n": 6,
+   "nombre": "Web con reservas",
+   "ejemplo": "Proyecto real · zafiroboat.com",
+   "antes": "Contestas «¿hay sitio?» a todas horas",
+   "mejora": "Que te reserven sin llamarte",
+   "que_cambia": "Cada excursión con su página y su botón de reservar online, en tres idiomas.",
+   "tiempo": "Sin ida y vuelta de mensajes para cerrar una fecha.",
+   "control": "Reglas de reserva y cancelación claras.",
+   "ventas": "Te reservan a cualquier hora, también a las 23:00."
+  },
+  {
+   "n": 7,
+   "nombre": "Reserva en un minuto",
+   "ejemplo": "Demo · negocio ficticio",
+   "antes": "Cerrar una reserva con diez mensajes",
+   "mejora": "Elegir, reservar y pagar, desde el móvil",
+   "que_cambia": "El cliente ve solo lo que está libre, elige día, hora y personas, y recibe su QR.",
+   "tiempo": "Una reserva cerrada en un minuto.",
+   "control": "Imposible vender dos veces la misma hora.",
+   "ventas": "Menos clientes que se van a mitad de la conversación."
+  },
+  {
+   "n": 8,
+   "nombre": "Pago de la señal",
+   "ejemplo": "Demo · negocio ficticio",
+   "antes": "Reservan, no vienen y pierdes la salida",
+   "mejora": "Cobras al reservar",
+   "que_cambia": "Señal del 50 % o del 100 % con tarjeta. El resto, en el lugar.",
+   "tiempo": "Sin perseguir pagos ni transferencias.",
+   "control": "Se acabaron las reservas fantasma.",
+   "ventas": "Cada reserva es una venta pagada."
+  },
+  {
+   "n": 9,
+   "nombre": "Agenda que se llena sola",
+   "ejemplo": "Demo · negocio ficticio",
+   "antes": "La web por un lado y la libreta por otro",
+   "mejora": "Cada reserva de la web, ya en tu agenda",
+   "que_cambia": "Con el pago y las personas, junto a lo que apuntas tú a mano.",
+   "tiempo": "Nada que copiar de un sitio a otro.",
+   "control": "Una sola agenda para todo el equipo.",
+   "ventas": "Ves los huecos libres y los llenas."
+  }
+ ],
+ "sectores": {
+  "nautica": {
+   "nombre": "Náutica",
+   "titular": "Tu flota entera, en el móvil",
+   "subtitulo": "Para chárter, barcos privados, veleros, lanchas y excursiones en el mar.",
+   "problemas": [
+    {
+     "titulo": "Reservas",
+     "texto": "En libreta o en WhatsApp, y cada uno con su versión"
+    },
+    {
+     "titulo": "Web",
+     "texto": "Una web bonita que no reserva, o que no sabe qué está libre"
+    },
+    {
+     "titulo": "Clientes",
+     "texto": "Que no se presentan y dejan la salida vacía"
+    },
+    {
+     "titulo": "Cuentas",
+     "texto": "Nadie sabe cuánto deja cada barco al final del verano"
+    }
+   ],
+   "por_donde_empezar": "Una landing con reservas conectada a la agenda: lo que entra por la web y lo que apuntas tú se ve en todas partes al momento.",
+   "productos": [
+    {
+     "n": 1,
+     "nombre": "Landing",
+     "estado": "A medida",
+     "antes": "Te buscan en Google y salen otros",
+     "mejora": "Que te encuentren y te elijan a ti",
+     "que_cambia": "Tus barcos, salidas y precios en una web propia, en español e inglés.",
+     "tiempo": "Contestas menos preguntas: todo está en la web.",
+     "control": "Tu imagen, tus fotos y tus precios, como tú quieres.",
+     "ventas": "Quien te busca en Google te escribe directamente.",
+     "detalle": [
+      "Fotos, barcos, salidas y precios",
+      "Español e inglés, preparada para Google",
+      "Botón de WhatsApp y formulario"
+     ]
+    },
+    {
+     "n": 2,
+     "nombre": "Web de reservas sincronizada",
+     "estado": "A medida",
+     "antes": "Contestas «¿hay sitio?» a todas horas",
+     "mejora": "Reservas mientras navegas o duermes",
+     "que_cambia": "La web enseña solo lo libre y cada reserva entra sola en tu agenda.",
+     "tiempo": "Sin ida y vuelta de mensajes para cerrar una fecha.",
+     "control": "Imposible vender dos veces la misma salida.",
+     "ventas": "Te reservan a cualquier hora, también a las 23:00.",
+     "detalle": [
+      "El cliente elige barco, día y hora",
+      "Lo que apuntas en la agenda desaparece de la web",
+      "Lo que reservan en la web aparece en la agenda"
+     ]
+    },
+    {
+     "n": 3,
+     "nombre": "Agenda en vivo",
+     "estado": "Ya funciona",
+     "antes": "Cada uno con su libreta",
+     "mejora": "Todo el equipo, la misma agenda",
+     "que_cambia": "Teléfono, web y mostrador en un solo calendario, un color por barco.",
+     "tiempo": "Nadie pregunta «¿está libre el sábado?».",
+     "control": "Sin papeles ni pizarras que se quedan viejas.",
+     "ventas": "Ves los huecos libres y los llenas.",
+     "detalle": [
+      "Día, semana y mes, un color por barco",
+      "Reservas de teléfono, web o mostrador en un sitio",
+      "Se sincroniza con Google Calendar"
+     ]
+    },
+    {
+     "n": 4,
+     "nombre": "Más usuarios",
+     "estado": "Ya funciona",
+     "antes": "Todo pasa por tu móvil",
+     "mejora": "Cada uno con su acceso",
+     "que_cambia": "Patrones, oficina y encargados entran con su usuario y ven lo suyo.",
+     "tiempo": "El equipo resuelve sin llamarte.",
+     "control": "Cobros y datos sensibles, solo para ti.",
+     "ventas": "Más gente vendiendo con las mismas reglas.",
+     "detalle": [
+      "Administrador, encargado y usuario",
+      "Cada uno ve lo que le toca",
+      "Verificación en dos pasos"
+     ]
+    },
+    {
+     "n": 5,
+     "nombre": "Cobro online de la señal",
+     "estado": "Ya funciona",
+     "antes": "Reservan, no vienen y el barco sale vacío",
+     "mejora": "Cobras antes de zarpar",
+     "que_cambia": "El cliente paga la señal con tarjeta al reservar: 50 % o 100 %.",
+     "tiempo": "Sin perseguir pagos ni transferencias.",
+     "control": "Se acabaron las reservas fantasma.",
+     "ventas": "Cada salida reservada es una salida pagada.",
+     "detalle": [
+      "Tarjeta, Apple Pay y Google Pay",
+      "Señal del 50 % o del 100 %, la eliges tú",
+      "Enlace de pago para mandar por mensaje"
+     ]
+    },
+    {
+     "n": 6,
+     "nombre": "Avisos automáticos",
+     "estado": "Ya funciona",
+     "antes": "Clientes que no encuentran el muelle",
+     "mejora": "Llegan a tiempo y al sitio correcto",
+     "que_cambia": "Confirmación, punto de encuentro y recordatorio salen solos.",
+     "tiempo": "Ninguna llamada para explicar dónde es.",
+     "control": "Menos clientes perdidos o que llegan tarde.",
+     "ventas": "Buena experiencia desde antes de subir a bordo.",
+     "detalle": [
+      "Confirmación con punto de encuentro",
+      "Recordatorio la víspera",
+      "Avisos al móvil de todo el equipo"
+     ]
+    },
+    {
+     "n": 7,
+     "nombre": "Check-in con QR",
+     "estado": "Ya funciona",
+     "antes": "Listas en papel al embarcar",
+     "mejora": "Escanear y zarpar",
+     "que_cambia": "Cada cliente trae su QR; el patrón lo escanea y queda registrado.",
+     "tiempo": "Embarque en segundos, sin listas en papel.",
+     "control": "Sabes quién vino y quién no.",
+     "ventas": "Cada salida queda cerrada y cobrada.",
+     "detalle": [
+      "Cada cliente lleva su QR en el email",
+      "Canje con la cámara o con el código",
+      "Marca quién no se presentó"
+     ]
+    },
+    {
+     "n": 8,
+     "nombre": "Informes por barco",
+     "estado": "Ya funciona",
+     "antes": "Cuentas a ojo al final de temporada",
+     "mejora": "Sabes qué barco te da dinero",
+     "que_cambia": "Ventas, ocupación y reservas de cada barco, mes a mes.",
+     "tiempo": "El extracto para la gestoría, en un clic.",
+     "control": "Decides con datos, no a ojo.",
+     "ventas": "Pones salidas y precios donde más rinden.",
+     "detalle": [
+      "Ventas y reservas por barco y servicio",
+      "Ocupación de cada barco",
+      "Extracto para la gestoría"
+     ]
+    },
+    {
+     "n": 9,
+     "nombre": "Venta directa con QR o NFC",
+     "estado": "Ya funciona",
+     "antes": "Quien pasea por el puerto se va sin reservar",
+     "mejora": "Vende en el muelle, sin intermediarios",
+     "que_cambia": "Un QR o una tarjeta NFC con tus barcos: reservan y pagan al momento.",
+     "tiempo": "La venta se cierra en el móvil del cliente.",
+     "control": "Toda la señal es tuya, sin comisión.",
+     "ventas": "Quien pasea por el puerto se convierte en cliente.",
+     "detalle": [
+      "QR o tarjeta NFC con solo tus barcos",
+      "El cliente reserva y paga al momento",
+      "Sin comisión: toda la señal es tuya"
+     ]
+    },
+    {
+     "n": 10,
+     "nombre": "Red de ventas",
+     "estado": "Ya funciona",
+     "antes": "Comisiones apuntadas a mano",
+     "mejora": "Hoteles y colegas venden por ti",
+     "que_cambia": "Pactas una comisión, ellos recomiendan tus salidas y se reparte sola.",
+     "tiempo": "Sin cuentas a mano a fin de mes.",
+     "control": "Cada comisión, ligada a su reserva y su QR.",
+     "ventas": "Más puntos de venta sin contratar a nadie.",
+     "detalle": [
+      "Comisión pactada entre las dos empresas",
+      "Se reparte sola al canjear el QR",
+      "Chat y propuestas a medida"
+     ]
+    },
+    {
+     "n": 11,
+     "nombre": "Asistente de voz",
+     "estado": "Ya funciona",
+     "antes": "Las manos ocupadas y el móvil sonando",
+     "mejora": "Le hablas y la app lo hace",
+     "que_cambia": "«¿Qué tengo hoy?», «bloquea el sábado»: con la voz, desde el barco.",
+     "tiempo": "Sin teclear con las manos ocupadas.",
+     "control": "Lo importante del día, resumido.",
+     "ventas": "Respondes antes y no pierdes reservas.",
+     "detalle": [
+      "«¿Qué tengo hoy?» y te resume el día",
+      "Apunta reservas y bloqueos",
+      "Canjea códigos y marca no presentados"
+     ]
+    },
+    {
+     "n": 12,
+     "nombre": "Pasajeros y condiciones",
+     "estado": "A medida",
+     "antes": "Papeles y firmas en el muelle",
+     "mejora": "Todo firmado antes de salir",
+     "que_cambia": "Cada pasajero deja sus datos y acepta las condiciones en el móvil.",
+     "tiempo": "El embarque no se para por papeles.",
+     "control": "Lista de a bordo y condiciones en regla.",
+     "ventas": "Imagen profesional desde la reserva.",
+     "detalle": [
+      "Cada pasajero deja sus datos al reservar",
+      "Condiciones aceptadas en el móvil",
+      "Lista lista para el patrón"
+     ]
+    },
+    {
+     "n": 13,
+     "nombre": "Extras al reservar",
+     "estado": "A medida",
+     "antes": "El catering, pedido a última hora",
+     "mejora": "Cada salida, un ticket mayor",
+     "que_cambia": "Catering, paddle o bebida se eligen y se pagan al reservar.",
+     "tiempo": "La tripulación sabe qué preparar.",
+     "control": "Nada se olvida en el muelle.",
+     "ventas": "Vendes extras que antes no se pedían.",
+     "detalle": [
+      "Extras con precio en la reserva",
+      "Se cobran con la señal",
+      "La tripulación sabe qué preparar"
+     ]
+    },
+    {
+     "n": 14,
+     "nombre": "Seguimiento de barcos",
+     "estado": "A medida",
+     "antes": "Llamar al patrón para saber dónde está",
+     "mejora": "Ves tu flota desde la oficina",
+     "que_cambia": "Mapa en vivo de cada barco, con su salida y su vuelta a puerto.",
+     "tiempo": "Sin llamar al patrón para saber dónde está.",
+     "control": "Historial de rutas de cada día.",
+     "ventas": "Preparas la siguiente salida con margen.",
+     "detalle": [
+      "Mapa en vivo de la flota",
+      "Aviso de salida y de vuelta a puerto",
+      "Historial de rutas por día"
+     ]
+    },
+    {
+     "n": 15,
+     "nombre": "Mantenimiento por horas",
+     "estado": "A medida",
+     "antes": "La avería llega en pleno agosto",
+     "mejora": "Ninguna revisión se escapa",
+     "que_cambia": "Horas de motor y revisiones con aviso; el barco en taller no se reserva.",
+     "tiempo": "Planificas el taller en temporada baja.",
+     "control": "Menos averías en plena temporada.",
+     "ventas": "Barcos disponibles cuando más se venden.",
+     "detalle": [
+      "Horas de motor de cada barco",
+      "Aviso antes de cada revisión",
+      "El barco en taller no se puede reservar"
+     ]
+    }
+   ],
+   "packs": [
+    {
+     "nombre": "Empezar",
+     "texto": "Que te encuentren y te reserven.",
+     "incluye": [
+      "Landing",
+      "Web de reservas sincronizada",
+      "Agenda en vivo"
+     ]
+    },
+    {
+     "nombre": "Vender y cobrar",
+     "texto": "La operación entera en el móvil.",
+     "incluye": [
+      "Más usuarios",
+      "Cobro online de la señal",
+      "Avisos automáticos",
+      "Check-in con QR",
+      "Informes por barco"
+     ]
+    },
+    {
+     "nombre": "Todo conectado",
+     "texto": "Más canales y control total.",
+     "incluye": [
+      "Venta directa con QR o NFC",
+      "Red de ventas",
+      "Asistente de voz",
+      "Pasajeros y condiciones",
+      "Extras al reservar",
+      "Seguimiento de barcos",
+      "Mantenimiento por horas"
+     ]
+    }
+   ]
+  },
+  "restaurantes": {
+   "nombre": "Restaurantes",
+   "titular": "Tu carta, tu sala y tus pedidos, en el móvil",
+   "subtitulo": "Para restaurantes, terrazas, chiringuitos y beach clubs.",
+   "problemas": [
+    {
+     "titulo": "Web",
+     "texto": "Sin web, o con una que no reserva"
+    },
+    {
+     "titulo": "Carta",
+     "texto": "En papel o en un PDF que nadie actualiza"
+    },
+    {
+     "titulo": "Sala",
+     "texto": "Terraza llena y nadie libre para tomar nota"
+    },
+    {
+     "titulo": "Puerta",
+     "texto": "Cola en la puerta y gente que se va sin cenar"
+    }
+   ],
+   "por_donde_empezar": "La landing con reservas y la carta digital: en pocos días te reservan solos y tu carta está en dos idiomas.",
+   "productos": [
+    {
+     "n": 1,
+     "nombre": "Landing",
+     "estado": "A medida",
+     "antes": "Te buscan en Google y salen otros",
+     "mejora": "Que te encuentren y te reserven a ti",
+     "que_cambia": "Fotos, carta destacada, horario y cómo llegar, en una web propia.",
+     "tiempo": "Menos llamadas para preguntar el horario.",
+     "control": "Tu imagen, tus fotos, tus platos.",
+     "ventas": "Más clientes que llegan desde Google y Maps.",
+     "detalle": [
+      "Fotos, carta destacada, horario y cómo llegar",
+      "Español e inglés, preparada para Google",
+      "Botón de WhatsApp y de llamar"
+     ]
+    },
+    {
+     "n": 2,
+     "nombre": "Landing con reservas",
+     "estado": "A medida",
+     "antes": "El teléfono suena en pleno servicio",
+     "mejora": "Mesas reservadas sin coger el teléfono",
+     "que_cambia": "Día, hora y personas desde la web; tú decides turnos y mesas.",
+     "tiempo": "El teléfono deja de sonar en pleno servicio.",
+     "control": "Sin libretas ni reservas duplicadas.",
+     "ventas": "Te reservan también cuando estás cerrado.",
+     "detalle": [
+      "Día, hora y personas",
+      "Turnos y mesas que tú decides",
+      "Confirmación y recordatorio por email"
+     ]
+    },
+    {
+     "n": 3,
+     "nombre": "Carta digital",
+     "estado": "A medida",
+     "antes": "Cartas impresas y precios tachados",
+     "mejora": "Tu carta, siempre al día",
+     "que_cambia": "En el móvil, en dos idiomas, con fotos y alérgenos.",
+     "tiempo": "Cambias un plato y se ve al momento.",
+     "control": "Alérgenos claros en cada plato.",
+     "ventas": "Con foto, el plato entra por los ojos.",
+     "detalle": [
+      "Fotos, alérgenos y precios",
+      "Cambias un plato y se ve al momento",
+      "Sin reimprimir nada"
+     ]
+    },
+    {
+     "n": 4,
+     "nombre": "Pedido desde la mesa (QR o NFC)",
+     "estado": "A medida",
+     "antes": "Cola en la barra para pedir",
+     "mejora": "Piden cuando quieren, no cuando llega el camarero",
+     "que_cambia": "Un QR o NFC en cada mesa: el pedido llega con su número.",
+     "tiempo": "La sala atiende en vez de tomar nota.",
+     "control": "Sin errores al apuntar.",
+     "ventas": "Segundas rondas sin esperar.",
+     "detalle": [
+      "Un QR o NFC en cada mesa",
+      "El pedido llega con el número de mesa",
+      "Llamar al camarero con un toque"
+     ]
+    },
+    {
+     "n": 5,
+     "nombre": "Comandas en cocina y barra",
+     "estado": "A medida",
+     "antes": "Comandas en papel corriendo a cocina",
+     "mejora": "Cada pedido, directo a quien lo prepara",
+     "que_cambia": "Cocina ve los platos, barra las bebidas y «listo» avisa a sala.",
+     "tiempo": "Nadie corre a la cocina con un papel.",
+     "control": "Ves cuánto lleva cada comanda.",
+     "ventas": "Más mesas atendidas en cada servicio.",
+     "detalle": [
+      "Cocina ve los platos; barra, las bebidas",
+      "Tiempo de cada comanda",
+      "«Listo» avisa a sala"
+     ]
+    },
+    {
+     "n": 6,
+     "nombre": "Pedidos a domicilio",
+     "estado": "A medida",
+     "antes": "La plataforma se queda parte de cada pedido",
+     "mejora": "Tu propio reparto, sin plataforma",
+     "que_cambia": "Pedido y pago online, a domicilio o para recoger.",
+     "tiempo": "Los pedidos entran ya pagados.",
+     "control": "Los datos de tus clientes son tuyos.",
+     "ventas": "Cada pedido te deja más margen.",
+     "detalle": [
+      "Pedido y pago online",
+      "También para recoger en el local",
+      "El cliente ve en qué punto está"
+     ]
+    },
+    {
+     "n": 7,
+     "nombre": "Lista de espera",
+     "estado": "A medida",
+     "antes": "Gente esperando de pie en la puerta",
+     "mejora": "Sin colas en la puerta",
+     "que_cambia": "Se apuntan con un QR y les avisa: «tu mesa en unos 45 minutos».",
+     "tiempo": "La puerta deja de ser un caos.",
+     "control": "Orden de llegada claro para todos.",
+     "ventas": "Nadie se va a otro sitio; miran la carta mientras esperan.",
+     "detalle": [
+      "Se apuntan con un QR y se van a dar una vuelta",
+      "«Tu mesa en unos 45 minutos», al móvil",
+      "Miran la carta y piden mientras esperan"
+     ]
+    },
+    {
+     "n": 8,
+     "nombre": "Pago en la mesa",
+     "estado": "A medida",
+     "antes": "Esperar la cuenta y el datáfono",
+     "mejora": "Pagan en un minuto, también a partes",
+     "que_cambia": "La cuenta en el QR de la mesa, dividida entre varios si quieren.",
+     "tiempo": "Sin ir y venir con el datáfono.",
+     "control": "Cada pago cuadra con su mesa.",
+     "ventas": "Mesa libre antes para el siguiente turno.",
+     "detalle": [
+      "La cuenta en el QR de la mesa",
+      "Dividir entre varios",
+      "Mesa libre antes"
+     ]
+    },
+    {
+     "n": 9,
+     "nombre": "Grupos con señal",
+     "estado": "A medida",
+     "antes": "La mesa de 12 que no se presenta",
+     "mejora": "Los grupos reservan y se presentan",
+     "que_cambia": "Señal para grupos y fechas fuertes, con el menú cerrado antes.",
+     "tiempo": "Menú y número cerrados antes de llegar.",
+     "control": "Se acabaron las mesas largas vacías.",
+     "ventas": "Fechas fuertes aseguradas.",
+     "detalle": [
+      "Señal para grupos y fechas fuertes",
+      "Menú de grupo cerrado de antemano",
+      "Recordatorio la víspera"
+     ]
+    },
+    {
+     "n": 10,
+     "nombre": "Tarjeta de cliente",
+     "estado": "A medida",
+     "antes": "Tarjetas de cartón que nadie guarda",
+     "mejora": "Que vuelvan",
+     "que_cambia": "Sellos o puntos en el móvil y premios que eliges tú.",
+     "tiempo": "Sin tarjetas de cartón que se pierden.",
+     "control": "Sabes quién repite.",
+     "ventas": "Más visitas de tus clientes de siempre.",
+     "detalle": [
+      "Sellos o puntos en el móvil",
+      "Premios que eliges tú",
+      "Sabes quién repite"
+     ]
+    },
+    {
+     "n": 11,
+     "nombre": "Hamacas y camas (beach clubs)",
+     "estado": "A medida",
+     "antes": "En la hamaca, esperando a que pase alguien",
+     "mejora": "Piden desde la hamaca y les llega",
+     "que_cambia": "QR en cada hamaca y cama, y camas reservadas con señal.",
+     "tiempo": "Camareros entregando, no tomando nota.",
+     "control": "La barra sabe a qué hamaca va.",
+     "ventas": "Más consumo por cliente en la playa.",
+     "detalle": [
+      "QR en cada hamaca y cama balinesa",
+      "Reserva de camas con señal",
+      "La barra ve qué hamaca es"
+     ]
+    },
+    {
+     "n": 12,
+     "nombre": "Informes de ventas",
+     "estado": "A medida",
+     "antes": "Sin saber qué plato deja dinero",
+     "mejora": "Sabes qué se vende y cuándo",
+     "que_cambia": "Platos más vendidos, horas fuertes y ventas por canal.",
+     "tiempo": "Los números del mes, sin hojas de cálculo.",
+     "control": "Ajustas compras y personal con datos.",
+     "ventas": "Potencias lo que más te deja.",
+     "detalle": [
+      "Platos más vendidos",
+      "Horas fuertes y días flojos",
+      "Ventas por canal: sala, web, domicilio"
+     ]
+    }
+   ],
+   "packs": [
+    {
+     "nombre": "Empezar",
+     "texto": "Que te encuentren y te reserven.",
+     "incluye": [
+      "Landing",
+      "Landing con reservas",
+      "Carta digital"
+     ]
+    },
+    {
+     "nombre": "Sala digital",
+     "texto": "Pedidos, cocina y pago en la mesa.",
+     "incluye": [
+      "Pedido desde la mesa (QR o NFC)",
+      "Comandas en cocina y barra",
+      "Pago en la mesa",
+      "Lista de espera"
+     ]
+    },
+    {
+     "nombre": "Todo conectado",
+     "texto": "Más ventas y clientes que vuelven.",
+     "incluye": [
+      "Pedidos a domicilio",
+      "Grupos con señal",
+      "Tarjeta de cliente",
+      "Hamacas y camas (beach clubs)",
+      "Informes de ventas"
+     ]
+    }
+   ]
+  },
+  "alojamientos": {
+   "nombre": "Alojamientos",
+   "titular": "Tu recepción, en el móvil del huésped",
+   "subtitulo": "Para hoteles, agroturismos, alquiler vacacional y apartamentos turísticos.",
+   "problemas": [
+    {
+     "titulo": "Reservas",
+     "texto": "Portales que se llevan una buena parte de cada noche"
+    },
+    {
+     "titulo": "Llegadas",
+     "texto": "Registro de viajeros y llaves a mano"
+    },
+    {
+     "titulo": "Huéspedes",
+     "texto": "Las mismas preguntas una y otra vez"
+    },
+    {
+     "titulo": "Limpieza",
+     "texto": "Salidas y llegadas coordinadas por mensajes"
+    }
+   ],
+   "por_donde_empezar": "El catálogo QR de excursiones ya funciona y te da comisión por cada reserva. Para reservar directo: landing con reservas.",
+   "productos": [
+    {
+     "n": 1,
+     "nombre": "Landing",
+     "estado": "A medida",
+     "antes": "Solo te encuentran en los portales",
+     "mejora": "Que te elijan sin pasar por un portal",
+     "que_cambia": "Fotos, habitaciones, servicios y entorno en tu propia web.",
+     "tiempo": "Menos preguntas repetidas.",
+     "control": "Tu imagen y tus fotos, como tú quieres.",
+     "ventas": "Huéspedes que te encuentran en Google.",
+     "detalle": [
+      "Fotos, habitaciones, servicios y entorno",
+      "Español e inglés, preparada para Google",
+      "Botón de WhatsApp y formulario"
+     ]
+    },
+    {
+     "n": 2,
+     "nombre": "Reservas directas",
+     "estado": "A medida",
+     "antes": "Cada reserva paga comisión al portal",
+     "mejora": "Reservas en tu web, sin comisión de portales",
+     "que_cambia": "Precio y disponibilidad por noche, con el calendario unido a Booking y Airbnb.",
+     "tiempo": "Un solo calendario para todos los canales.",
+     "control": "Sin overbooking entre portales.",
+     "ventas": "Cada reserva directa te deja más margen.",
+     "detalle": [
+      "Disponibilidad y precio por noche",
+      "Calendario unido con Booking y Airbnb",
+      "Cobro de la señal al reservar"
+     ]
+    },
+    {
+     "n": 3,
+     "nombre": "Check-in online",
+     "estado": "A medida",
+     "antes": "Fotocopias de pasaportes en recepción",
+     "mejora": "Los datos, antes de que lleguen",
+     "que_cambia": "El huésped rellena sus datos y documentos desde el móvil.",
+     "tiempo": "Recepción sin colas ni fotocopias.",
+     "control": "Listo para el parte obligatorio.",
+     "ventas": "Llegada rápida, mejor primera impresión.",
+     "detalle": [
+      "El huésped los rellena desde su móvil",
+      "Documentos de cada viajero",
+      "Listos para el parte obligatorio"
+     ]
+    },
+    {
+     "n": 4,
+     "nombre": "Llave digital",
+     "estado": "A medida",
+     "antes": "Esperar de madrugada para dar la llave",
+     "mejora": "Entran sin esperar a nadie",
+     "que_cambia": "Un código válido solo durante su estancia, enviado antes de llegar.",
+     "tiempo": "Nadie espera de madrugada con la llave.",
+     "control": "Sabes cuándo han entrado.",
+     "ventas": "Aceptas llegadas a cualquier hora.",
+     "detalle": [
+      "Código válido solo durante la estancia",
+      "Se manda solo antes de llegar",
+      "Sabes cuándo han entrado"
+     ]
+    },
+    {
+     "n": 5,
+     "nombre": "Guía digital",
+     "estado": "A medida",
+     "antes": "«¿Cuál es el wifi?», cien veces",
+     "mejora": "Todo lo que preguntan, en un QR",
+     "que_cambia": "Wifi, normas, cómo llegar y aparcar, en su idioma.",
+     "tiempo": "Menos mensajes de «¿cuál es el wifi?».",
+     "control": "Normas claras desde el primer día.",
+     "ventas": "Enlaza a excursiones que te dejan comisión.",
+     "detalle": [
+      "Todo lo que preguntan, en su idioma",
+      "Cómo llegar, aparcar y salir",
+      "Enlace a las excursiones"
+     ]
+    },
+    {
+     "n": 6,
+     "nombre": "Catálogo QR o NFC",
+     "estado": "Ya funciona",
+     "antes": "Recepción haciendo de agencia con folletos",
+     "mejora": "Reservan excursiones desde la habitación",
+     "que_cambia": "Barcos, actividades y traslados con fotos y precio, en un QR.",
+     "tiempo": "Recepción deja de hacer de agencia.",
+     "control": "Solo ofreces lo que se puede reservar.",
+     "ventas": "Un ingreso nuevo con cada reserva.",
+     "detalle": [
+      "Barcos, actividades y traslados con fotos y precios",
+      "Español e inglés",
+      "QR general y uno por habitación"
+     ]
+    },
+    {
+     "n": 7,
+     "nombre": "Comisión por reserva",
+     "estado": "Ya funciona",
+     "antes": "Recomiendas excursiones y no ganas nada",
+     "mejora": "Recomiendas y cobras, sin tocar dinero",
+     "que_cambia": "Comisión pactada con cada empresa, pagada sola al prestar el servicio.",
+     "tiempo": "Sin cobrar ni liquidar a mano.",
+     "control": "Cada comisión, ligada a su reserva.",
+     "ventas": "Ganas con lo que ya recomendabas gratis.",
+     "detalle": [
+      "Comisión pactada con cada empresa",
+      "Se paga sola cuando se presta el servicio",
+      "Ves lo que ganas cada mes"
+     ]
+    },
+    {
+     "n": 8,
+     "nombre": "Asistente del turista",
+     "estado": "Ya funciona",
+     "antes": "Preguntas a recepción a todas horas",
+     "mejora": "Responde a tus huéspedes a cualquier hora",
+     "que_cambia": "Preguntan escribiendo o hablando, y propone planes que se pueden reservar.",
+     "tiempo": "Recepción libre de preguntas repetidas.",
+     "control": "Solo recomienda lo que se puede reservar.",
+     "ventas": "Cada pregunta puede acabar en reserva.",
+     "detalle": [
+      "Preguntan escribiendo o hablando",
+      "«¿Qué hacemos con niños?» y propone planes",
+      "Solo recomienda lo que se puede reservar"
+     ]
+    },
+    {
+     "n": 9,
+     "nombre": "Pedidos y extras",
+     "estado": "A medida",
+     "antes": "Recepción corriendo con cada encargo",
+     "mejora": "Desayuno y extras, desde el móvil",
+     "que_cambia": "Pedidos a la habitación, late check-out y traslado, cobrados al momento.",
+     "tiempo": "Recepción ve todo en una lista.",
+     "control": "Cada extra queda cobrado.",
+     "ventas": "Vendes extras que antes no se pedían.",
+     "detalle": [
+      "Pedidos a la habitación con QR",
+      "Extras con precio, cobrados al momento",
+      "Recepción ve todo en una lista"
+     ]
+    },
+    {
+     "n": 10,
+     "nombre": "Partes de limpieza",
+     "estado": "A medida",
+     "antes": "«¿Está limpia la 4?» en cadena",
+     "mejora": "Limpiezas a tiempo entre salida y llegada",
+     "que_cambia": "Lista del día según salidas y llegadas; el equipo marca hecho con fotos.",
+     "tiempo": "Sin cadenas de mensajes.",
+     "control": "Foto de cada limpieza terminada.",
+     "ventas": "Habitaciones listas antes.",
+     "detalle": [
+      "Lista del día según salidas y llegadas",
+      "El equipo marca hecho con fotos",
+      "Aviso si falta reponer"
+     ]
+    },
+    {
+     "n": 11,
+     "nombre": "Mensajes automáticos",
+     "estado": "A medida",
+     "antes": "Escribir a mano a cada huésped",
+     "mejora": "Antes, durante y después, sin escribir",
+     "que_cambia": "Cómo llegar, «¿todo bien?» y despedida con enlace para volver.",
+     "tiempo": "Los mensajes salen solos.",
+     "control": "Ningún huésped sin información.",
+     "ventas": "Invitas a volver y a reservar directo.",
+     "detalle": [
+      "Cómo llegar y entrar, la víspera",
+      "«¿Todo bien?» el primer día",
+      "Despedida con enlace para volver"
+     ]
+    },
+    {
+     "n": 12,
+     "nombre": "Informes",
+     "estado": "Ya funciona",
+     "antes": "Sin saber qué te deja cada QR",
+     "mejora": "Lo que te deja tu catálogo, mes a mes",
+     "que_cambia": "Comisiones, reservas y visitas de cada QR.",
+     "tiempo": "Todo en una pantalla.",
+     "control": "Sabes qué QR funciona.",
+     "ventas": "Pones los QR donde más venden.",
+     "detalle": [
+      "Comisión generada y reservas",
+      "Visitas por cada QR",
+      "Por categoría y por empresa"
+     ]
+    }
+   ],
+   "packs": [
+    {
+     "nombre": "Empezar sin coste de tiempo",
+     "texto": "Pon tu QR y olvídate.",
+     "incluye": [
+      "Catálogo QR o NFC",
+      "Comisión por reserva",
+      "Asistente del turista",
+      "Informes"
+     ]
+    },
+    {
+     "nombre": "Reservar directo",
+     "texto": "Tu web, tus reservas, sin portales.",
+     "incluye": [
+      "Landing",
+      "Reservas directas",
+      "Check-in online",
+      "Llave digital"
+     ]
+    },
+    {
+     "nombre": "Recepción digital",
+     "texto": "Todo lo que pasa en la estancia.",
+     "incluye": [
+      "Guía digital",
+      "Pedidos y extras",
+      "Partes de limpieza",
+      "Mensajes automáticos"
+     ]
+    }
+   ]
+  },
+  "vehiculos": {
+   "nombre": "Transporte y traslado de vehículos",
+   "titular": "Cada coche que mueves, controlado de la recogida a la factura",
+   "subtitulo": "Para empresas de transporte de vehículos, traslados con conductor, concesionarios, rent a car que mueven coches entre oficinas e importadores.",
+   "problemas": [
+    {
+     "titulo": "Viajes",
+     "texto": "Coordinados por WhatsApp y hojas de cálculo, y cada uno con su versión"
+    },
+    {
+     "titulo": "Clientes",
+     "texto": "Llaman para preguntar dónde está su coche y a qué hora llega"
+    },
+    {
+     "titulo": "Daños",
+     "texto": "Un arañazo en la entrega y nadie puede probar cómo salió el coche"
+    },
+    {
+     "titulo": "Facturas y gastos",
+     "texto": "Se cuadran a mano a final de mes, con tickets en la guantera"
+    }
+   ],
+   "por_donde_empezar": "El seguimiento en vivo con la app del conductor: desde el primer viaje, la oficina sabe dónde está cada coche y cada entrega queda fotografiada y firmada.",
+   "productos": [
+    {
+     "n": 1,
+     "nombre": "Landing",
+     "estado": "A medida",
+     "antes": "Te buscan y no ven cómo trabajas",
+     "mejora": "Confianza para concesionarios y flotas",
+     "que_cambia": "Servicios, zonas y forma de trabajar en una web propia, en tres idiomas.",
+     "tiempo": "Menos explicaciones por teléfono.",
+     "control": "Imagen profesional ante grandes cuentas.",
+     "ventas": "Contactos que llegan con lo que necesitan.",
+     "detalle": [
+      "Servicios, zonas y cómo trabajáis",
+      "Español, inglés y portugués",
+      "Formulario de contacto y WhatsApp"
+     ]
+    },
+    {
+     "n": 2,
+     "nombre": "Solicitudes del cliente",
+     "estado": "Ya funciona",
+     "antes": "Pedidos por correo, WhatsApp y llamadas",
+     "mejora": "Tu cliente pide un traslado en cinco pasos",
+     "que_cambia": "Desde el móvil, con una cola para presupuestar y aceptar.",
+     "tiempo": "Sin llamadas ni correos sueltos.",
+     "control": "Cada solicitud con todos sus datos.",
+     "ventas": "Respondes antes que la competencia.",
+     "detalle": [
+      "Desde el móvil, sin llamarte",
+      "Cola de solicitudes: presupuestas y aceptas",
+      "Antes de asignar a nadie"
+     ]
+    },
+    {
+     "n": 3,
+     "nombre": "Seguimiento en tiempo real",
+     "estado": "Ya funciona",
+     "antes": "«¿Dónde está mi coche?»",
+     "mejora": "Sabes dónde está cada coche, y tu cliente también",
+     "que_cambia": "Mapa en vivo, avisos automáticos y retrasos con su motivo.",
+     "tiempo": "Se acaba el «¿dónde está mi coche?».",
+     "control": "Averías y retrasos llegan a la oficina al momento.",
+     "ventas": "Clientes que confían y repiten.",
+     "detalle": [
+      "Mapa en vivo con recorrido, kilómetros y hora de llegada",
+      "Avisos al cliente: asignado, recogido, en camino, entregado",
+      "Averías y retrasos llegan a la oficina con su motivo"
+     ]
+    },
+    {
+     "n": 4,
+     "nombre": "App del conductor",
+     "estado": "Ya funciona",
+     "antes": "Albaranes en papel y fotos sueltas",
+     "mejora": "Un botón por paso, sin papeles",
+     "que_cambia": "Fotos guiadas, firma y funciona sin cobertura.",
+     "tiempo": "La entrega se cierra en el sitio.",
+     "control": "Fotos y firma ante cualquier reclamación.",
+     "ventas": "Conductores con más viajes y menos papeleo.",
+     "detalle": [
+      "17 fotos guiadas en recogida y entrega",
+      "Firma de quien entrega y de quien recibe",
+      "Funciona sin cobertura y se sincroniza sola"
+     ]
+    },
+    {
+     "n": 5,
+     "nombre": "Facturación automática",
+     "estado": "Ya funciona",
+     "antes": "Fin de mes facturando a mano",
+     "mejora": "La factura sale sola del viaje",
+     "que_cambia": "Precio cerrado, gastos con foto y varias empresas emisoras.",
+     "tiempo": "Facturar deja de ser un día de trabajo.",
+     "control": "Nada se queda sin facturar.",
+     "ventas": "Cobras antes.",
+     "detalle": [
+      "Precio cerrado por viaje, acordado antes",
+      "Gastos del conductor con foto del justificante",
+      "Varias empresas emisoras y moneda por cliente"
+     ]
+    },
+    {
+     "n": 6,
+     "nombre": "App del cliente",
+     "estado": "Ya funciona",
+     "antes": "El cliente llama para todo",
+     "mejora": "Tu cliente sigue sus coches sin llamarte",
+     "que_cambia": "Mapa, fotos de entrega, servicios y facturas en su app.",
+     "tiempo": "La oficina sin llamadas de seguimiento.",
+     "control": "Todo documentado y a mano del cliente.",
+     "ventas": "Un servicio que te diferencia.",
+     "detalle": [
+      "Cada coche en el mapa",
+      "Fotos de recogida y entrega",
+      "Sus servicios y sus facturas"
+     ]
+    },
+    {
+     "n": 7,
+     "nombre": "Rutas y viajes de varias etapas",
+     "estado": "Ya funciona",
+     "antes": "Rutas presupuestadas con calculadora",
+     "mejora": "Del presupuesto al conductor, en un sitio",
+     "que_cambia": "Ruta, kilómetros y tiempo al momento; varias etapas y conductores.",
+     "tiempo": "Presupuestos en minutos.",
+     "control": "Precio y estado de cada etapa.",
+     "ventas": "Aceptas viajes complejos que otros rechazan.",
+     "detalle": [
+      "Ruta, kilómetros y tiempo al poner origen y destino",
+      "Un servicio con varios viajes y conductores",
+      "Precio y estado de cada etapa"
+     ]
+    },
+    {
+     "n": 8,
+     "nombre": "Control y auditoría",
+     "estado": "Ya funciona",
+     "antes": "Todos con la misma clave",
+     "mejora": "Cada uno ve lo suyo, todo queda registrado",
+     "que_cambia": "Permisos por empresa, delegación y papel, con historial de cambios.",
+     "tiempo": "Sin preguntar quién cambió qué.",
+     "control": "Trazabilidad para clientes exigentes.",
+     "ventas": "Abre la puerta a grandes cuentas.",
+     "detalle": [
+      "Cuentas por empresa, delegación y contacto",
+      "Permisos para oficina, conductor y cliente",
+      "Quién cambió qué y cuándo"
+     ]
+    },
+    {
+     "n": 9,
+     "nombre": "Integración DMS o TMS",
+     "estado": "Ya funciona",
+     "antes": "Copiar pedidos de un sistema a otro",
+     "mejora": "Conectado al sistema de tus grandes clientes",
+     "que_cambia": "Los pedidos entran solos y el estado vuelve a su programa.",
+     "tiempo": "Sin teclear dos veces.",
+     "control": "Sin errores al copiar pedidos.",
+     "ventas": "Más volumen con el mismo equipo.",
+     "detalle": [
+      "Los pedidos entran solos desde su programa",
+      "El estado del viaje vuelve a su sistema",
+      "Sin teclear dos veces"
+     ]
+    },
+    {
+     "n": 10,
+     "nombre": "Precio al momento en la web",
+     "estado": "A medida",
+     "antes": "Presupuestos por teléfono, uno a uno",
+     "mejora": "El cliente ve el precio antes de pedir",
+     "que_cambia": "Calculado por kilómetros y tipo de vehículo, con tus tarifas.",
+     "tiempo": "Sin presupuestos a mano.",
+     "control": "Tus mínimos, siempre aplicados.",
+     "ventas": "Más solicitudes cerradas al momento.",
+     "detalle": [
+      "Calculado por kilómetros y tipo de vehículo",
+      "Tus tarifas, tus mínimos",
+      "Pasa directo a solicitud"
+     ]
+    },
+    {
+     "n": 11,
+     "nombre": "Cuadrante de conductores",
+     "estado": "A medida",
+     "antes": "Cuadrar conductores en una pizarra",
+     "mejora": "El conductor adecuado, a la primera",
+     "que_cambia": "Disponibilidad por día y el más cercano a cada recogida.",
+     "tiempo": "Asignar deja de ser un puzle.",
+     "control": "Ningún conductor en dos sitios.",
+     "ventas": "Menos kilómetros en vacío.",
+     "detalle": [
+      "Disponibilidad de cada conductor por día",
+      "Propone al más cercano a la recogida",
+      "Menos kilómetros en vacío"
+     ]
+    },
+    {
+     "n": 12,
+     "nombre": "Flota propia y mantenimiento",
+     "estado": "A medida",
+     "antes": "La ITV caducada se descubre tarde",
+     "mejora": "Tu flota al día, sin sustos",
+     "que_cambia": "ITV, seguros y revisiones con aviso, y GPS en los vehículos propios.",
+     "tiempo": "Avisos antes de cada vencimiento.",
+     "control": "Ningún vehículo parado por un papel caducado.",
+     "ventas": "Vehículos disponibles cuando hay trabajo.",
+     "detalle": [
+      "ITV, seguros y revisiones por fecha y kilómetros",
+      "Localizador GPS en los vehículos propios",
+      "Aviso antes de cada vencimiento"
+     ]
+    },
+    {
+     "n": 13,
+     "nombre": "Rentabilidad",
+     "estado": "A medida",
+     "antes": "Sin saber qué cliente te deja dinero",
+     "mejora": "Sabes qué te deja dinero",
+     "que_cambia": "Margen por cliente, ruta y conductor, mes a mes.",
+     "tiempo": "El informe sale solo.",
+     "control": "Gastos frente a facturado, claros.",
+     "ventas": "Subes precio o dejas lo que no rinde.",
+     "detalle": [
+      "Margen por cliente, ruta y conductor",
+      "Gastos frente a facturado",
+      "Informe mensual"
+     ]
+    }
+   ],
+   "packs": [
+    {
+     "nombre": "Empezar",
+     "texto": "La oficina sabe dónde está cada coche.",
+     "incluye": [
+      "Seguimiento en tiempo real",
+      "App del conductor"
+     ]
+    },
+    {
+     "nombre": "Operación completa",
+     "texto": "Del pedido a la factura sin papeles.",
+     "incluye": [
+      "Solicitudes del cliente",
+      "Facturación automática",
+      "App del cliente",
+      "Rutas y viajes de varias etapas",
+      "Control y auditoría"
+     ]
+    },
+    {
+     "nombre": "Para crecer",
+     "texto": "Más volumen con el mismo equipo.",
+     "incluye": [
+      "Landing",
+      "Integración DMS o TMS",
+      "Precio al momento en la web",
+      "Cuadrante de conductores",
+      "Flota propia y mantenimiento",
+      "Rentabilidad"
+     ]
+    }
+   ]
+  }
+ },
+ "mas_sectores": [
+  {
+   "sector": "Rent a car y alquiler de motos",
+   "problema": "Flota, contratos y fianzas en papel.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Agenda de alquileres por matrícula",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pago online y fianza en tarjeta",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Entrega y recogida con fotos y firma",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Localizador GPS y aviso si sale de zona",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda de alquileres y app del conductor"
+  },
+  {
+   "sector": "Excursiones y actividades",
+   "problema": "Kayak, jeep, senderismo o coasteering con guías que cambian.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Agenda de actividades con guías",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Entradas con QR y cobro de señal",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Informes por actividad",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Casi todo funciona ya en Favent"
+  },
+  {
+   "sector": "Escuelas de buceo, vela y surf",
+   "problema": "Clases, instructores y material en hojas sueltas.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Clases en agenda por instructor",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Alquiler de material por tallas",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Bonos de clases",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Ficha y titulaciones del alumno",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda de actividades y de alquileres"
+  },
+  {
+   "sector": "Ciclismo",
+   "problema": "Bicis de carretera, tours y grupos que llegan cada primavera.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de bici por talla y fechas",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Tours guiados en agenda",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Entrega y recogida en el hotel",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Mallorca es destino de ciclismo de todo el año"
+  },
+  {
+   "sector": "Puertos deportivos y varaderos",
+   "problema": "Amarres, trabajos y barcos en tierra por teléfono.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de amarres online",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Llegada del barco con QR",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Partes de trabajos con fotos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Ocupación e informes",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Encaja con los clientes náuticos"
+  },
+  {
+   "sector": "Beach clubs",
+   "problema": "Camas, hamacas y pedidos en plena playa.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas de camas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Señal para camas y grupos",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pedido desde la hamaca",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Lista de espera",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Informes de ventas",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: cobro de señal y QR por punto"
+  },
+  {
+   "sector": "Traslados y conductores privados",
+   "problema": "Recogidas de aeropuerto por mensajes y llamadas.",
+   "pasos": [
+    {
+     "nombre": "Landing con precio al momento",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Solicitud y pago online",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Seguimiento del coche y aviso al cliente",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Fotos y firma en la entrega",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Base: un proyecto real de transporte de vehículos"
+  },
+  {
+   "sector": "Bodegas, almazaras y agroturismos",
+   "problema": "Visitas y catas que se apuntan a mano.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reservas de visitas y catas con pago",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Tienda online",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Club de clientes",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: reservas y red de ventas de Favent"
+  },
+  {
+   "sector": "Fincas de bodas y eventos",
+   "problema": "Fechas, presupuestos y pagos en correos sueltos.",
+   "pasos": [
+    {
+     "nombre": "Landing con fechas libres",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Propuesta y presupuesto online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pagos por plazos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Lista de invitados",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Equipos del evento en una agenda",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: propuestas personalizadas de Favent"
+  },
+  {
+   "sector": "Peluquerías, estética y spas",
+   "problema": "Citas por teléfono y huecos que se pierden.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Citas online por profesional",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Señal y recordatorio contra el no presentado",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Ficha del cliente",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Bonos y tarjeta de cliente",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda, señal y recordatorios"
+  },
+  {
+   "sector": "Gimnasios, pádel y estudios",
+   "problema": "Pistas y clases que se reservan por WhatsApp.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de pistas y clases",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago y bonos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Lista de espera de clases",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Ocupación por hora",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda y cobro de Favent"
+  },
+  {
+   "sector": "Gestoras de alquiler vacacional",
+   "problema": "Muchas casas, muchos propietarios y muchas limpiezas.",
+   "pasos": [
+    {
+     "nombre": "Landing para propietarios",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Calendario de todas las casas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Check-in online y llave digital",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Partes de limpieza y mantenimiento",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Informe mensual al propietario",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Mucho volumen en Mallorca"
+  },
+  {
+   "sector": "Limpieza, piscinas y jardines",
+   "problema": "Rutas del equipo y partes en papel.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Agenda de rutas del equipo",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Partes con fotos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Aviso al cliente al terminar",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Factura mensual automática",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: app del conductor (fotos y firma)"
+  },
+  {
+   "sector": "Talleres mecánicos y náuticos",
+   "problema": "Llamadas para saber si está listo.",
+   "pasos": [
+    {
+     "nombre": "Landing con cita previa",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Presupuesto aprobado en el móvil",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Fotos del trabajo",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Aviso de «listo para recoger»",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Historial por matrícula o barco",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Encargo pequeño: buen primer proyecto a medida"
+  },
+  {
+   "sector": "Golf",
+   "problema": "Salidas al tee por teléfono.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de salidas (tee times)",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Alquiler de buggies y palos",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Base: agenda de alquileres y red de ventas"
+  },
+  {
+   "sector": "Academias y campus de verano",
+   "problema": "Inscripciones y pagos en papel.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Inscripción online por grupos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago por plazos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Avisos a las familias",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Lista de asistencia",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: avisos y cobro de Favent"
+  },
+  {
+   "sector": "Clínicas dentales, fisio y psicología",
+   "problema": "Citas por teléfono y huecos vacíos por olvidos.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Citas online por profesional",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Señal y recordatorio contra el no presentado",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Ficha del paciente",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Agenda del equipo",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Base: agenda, señal y recordatorios"
+  },
+  {
+   "sector": "Veterinarias",
+   "problema": "Vacunas que se olvidan y llamadas para pedir cita.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Citas online",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Aviso de vacunas y revisiones",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Ficha de cada mascota",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago al reservar",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Clientes fieles durante años"
+  },
+  {
+   "sector": "Inmobiliarias",
+   "problema": "Visitas que se cuadran con diez mensajes.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Una página por vivienda con QR en el escaparate",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Visitas reservadas online",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Ficha de cada comprador",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Aviso al propietario de cada visita",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "El QR del escaparate trabaja de noche"
+  },
+  {
+   "sector": "Autoescuelas",
+   "problema": "Prácticas, profesores y coches en una pizarra.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Prácticas reservadas por profesor",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Bonos de clases",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Avance de cada alumno",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda por profesional"
+  },
+  {
+   "sector": "Comercio local y tiendas",
+   "problema": "Clientes que no saben qué tienes hasta que entran.",
+   "pasos": [
+    {
+     "nombre": "Landing con catálogo",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Encargo y recogida en tienda",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "QR en el escaparate",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Tarjeta de cliente",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Avisos de novedades",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Encargo pequeño y rápido de enseñar"
+  },
+  {
+   "sector": "Panaderías, pastelerías y obradores",
+   "problema": "Encargos de tartas por teléfono y en papel.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Encargos con fecha y hora de recogida",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago por adelantado",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Lista de producción del día",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pedidos de empresas y hoteles",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: cobro por adelantado"
+  },
+  {
+   "sector": "Catering y organizadores de eventos",
+   "problema": "Presupuestos y cambios por correo.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Propuesta y presupuesto online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pagos por plazos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Equipo del evento en agenda",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Lista de invitados y menús",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: propuestas personalizadas"
+  },
+  {
+   "sector": "Alquiler de kayaks, paddle y material de playa",
+   "problema": "Colas en la playa y material sin control.",
+   "pasos": [
+    {
+     "nombre": "Landing con reservas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva por horas",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Señal al reservar",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Entrega y devolución con QR",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Casi todo funciona ya en Favent"
+  },
+  {
+   "sector": "Yoga, retiros y bienestar",
+   "problema": "Plazas de clases y retiros por mensajes.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Clases y retiros con plazas",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pago y bonos",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Lista de espera",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Avisos a los alumnos",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Base: plazas por salida"
+  },
+  {
+   "sector": "Guías turísticos y free tours",
+   "problema": "Grupos que se apuntan en un papel en la plaza.",
+   "pasos": [
+    {
+     "nombre": "Landing en varios idiomas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Plazas por salida",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Entrada con QR",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Venta en hoteles con comisión",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Informes por guía",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Casi todo funciona ya en Favent"
+  },
+  {
+   "sector": "Lavanderías y tintorerías",
+   "problema": "«¿Está ya lo mío?» por teléfono.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Recogida y entrega a domicilio",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Aviso de «listo para recoger»",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Clientes de empresa: hoteles y apartamentos",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Mucho trabajo con hoteles en temporada"
+  },
+  {
+   "sector": "Coworkings y salas",
+   "problema": "Salas que se reservan en un Excel compartido.",
+   "pasos": [
+    {
+     "nombre": "Landing",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de salas por horas",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Pago online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Acceso con QR o NFC",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Facturas mensuales",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: agenda de alquileres"
+  },
+  {
+   "sector": "Floristerías",
+   "problema": "Pedidos de entrega y bodas apuntados a mano.",
+   "pasos": [
+    {
+     "nombre": "Landing con catálogo",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pedido con entrega a fecha",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago online",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Ruta de entregas",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Presupuesto para bodas y eventos",
+     "ya_funciona": true
+    }
+   ],
+   "nota": "Encaja con las fincas de bodas"
+  },
+  {
+   "sector": "Fotógrafos y estudios",
+   "problema": "Sesiones, señales y fotos por WeTransfer.",
+   "pasos": [
+    {
+     "nombre": "Landing con portfolio",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Reserva de sesión",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Señal al reservar",
+     "ya_funciona": true
+    },
+    {
+     "nombre": "Galería privada para el cliente",
+     "ya_funciona": false
+    },
+    {
+     "nombre": "Pago del resto al entregar",
+     "ya_funciona": false
+    }
+   ],
+   "nota": "Base: reservas con señal"
+  }
+ ]
+}

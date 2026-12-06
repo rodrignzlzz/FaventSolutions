@@ -1,0 +1,728 @@
+# -*- coding: utf-8 -*-
+"""Genera las páginas de faventsolutions.com a partir de _src/catalogo.json y _src/partes/.
+
+Uso (desde la raíz del repositorio):  python _src/build.py
+
+Los textos del catálogo no se reescriben aquí: salen de catalogo.json.
+Estilos y script: assets/site.css y assets/site.js (se enlazan con un sello de versión).
+"""
+import hashlib, html, io, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, '_src')
+SITE = 'https://www.faventsolutions.com'
+WA = 'https://wa.me/34633952154'
+WA_TXT = '+34 633 952 154'
+MAIL = 'info@favent.es'
+HOY = '2026-12-06'
+
+
+def read(*p):
+    return io.open(os.path.join(*p), encoding='utf-8').read()
+
+
+def write(rel, text):
+    path = os.path.join(ROOT, *rel.split('/'))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def ver(rel):
+    return hashlib.sha1(io.open(os.path.join(ROOT, *rel.split('/')), 'rb').read()).hexdigest()[:8]
+
+
+def slug(s):
+    s = s.lower()
+    for a, b in zip('áéíóúñü', 'aeiounu'):
+        s = s.replace(a, b)
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+CAT = json.loads(read(SRC, 'catalogo.json'))
+PART = {n[:-5]: read(SRC, 'partes', n) for n in os.listdir(os.path.join(SRC, 'partes')) if n.endswith('.html')}
+
+# ---------------------------------------------------------------- iconos
+I_GO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
+I_PLUS = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>'
+I_DOWN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 16.5h12"/></svg>'
+I_WA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8a7.2 7.2 0 0 0-6.2 10.9L3 17l3.4-.8A7.2 7.2 0 1 0 10 2.8z"/></svg>'
+I_NFC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a8.5 8.5 0 0 1 0 12"/><path d="M15 3.5a12 12 0 0 1 0 17"/></svg>'
+MARK = ('<svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#15181C" stroke="#C9A76B" stroke-opacity=".7" stroke-width="1.5"/>'
+        '<rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#C9A76B"/>'
+        '<path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#EEEBE5" stroke-width="2.4" stroke-linecap="round"/>'
+        '<path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#EEEBE5" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg>')
+LOGO = '<span class="sl" translate="no">' + MARK + '<span class="sl-w">favent<i></i><b>solutions</b></span></span>'
+NEW_TAB = '<span class="sr"> (se abre en otra pestaña)</span>'
+
+# ---------------------------------------------------------------- sectores
+SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
+    ('nautica', 'nautica', 'Náutica', 'náutica', 'Favent-Nautica-cliente.pdf'),
+    ('restaurantes', 'restaurantes', 'Restaurantes', 'restaurantes', 'Favent-Restaurantes-cliente.pdf'),
+    ('alojamientos', 'alojamientos', 'Alojamientos', 'alojamientos', 'Favent-Alojamientos-cliente.pdf'),
+    # Sin PDF: el de vehículos nombra un proyecto que el dueño aún no ha confirmado que se pueda enseñar.
+    ('vehiculos', 'transporte-de-vehiculos', 'Transporte de vehículos', 'transporte de vehículos', None),
+]
+
+NAV = [('webs', '/webs/', 'Webs'), ('sectores', '/sectores/', 'Sectores'), ('proyectos', '/proyectos/', 'Proyectos'), ('piezas', '/piezas/', 'Piezas')]
+
+
+def cur(k, current):
+    return ' aria-current="page"' if k == current else ''
+
+
+def page(rel, title, desc, current, body, home=False):
+    css, js = ver('assets/site.css'), ver('assets/site.js')
+    url = SITE + '/' + (rel[:-10] if rel.endswith('index.html') else rel)
+    contact = '#contacto' if home else '/#contacto'
+    top = '#top' if home else '/'
+    nav = ''.join('    <a href="%s"%s>%s</a>\n' % (h, cur(k, current), t) for k, h, t in NAV)
+    mt = ''.join('  <a href="%s"%s>%s</a>\n' % (h, cur(k, current), t) for k, h, t in NAV[:3])
+    sect_links = ''.join('<li><a href="/%s/">%s</a></li>' % (s[1], s[2]) for s in SECT)
+    out = '''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#0F1114">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="es_ES">
+<link rel="canonical" href="{url}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="preload" href="/fonts/funnel-display-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/michroma-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v={css}">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6 14.9 8.5l6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></symbol>
+</svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="topnav" id="top">
+  <a class="logo" href="{top}" aria-label="Favent Solutions, inicio">{logo}</a>
+  <nav class="nav-links" aria-label="Páginas">
+    <span class="nl-hl" aria-hidden="true"></span>
+{nav}  </nav>
+  <div class="nav-end">
+    <a class="btn btn-sm btn-light" href="{contact}">Hablemos</a>
+  </div>
+</header>
+
+<main id="main">
+{body}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="ft-brand">
+        <a class="logo" href="{top}" aria-label="Favent Solutions, {toplabel}">{logo}</a>
+        <p>Digitalizamos tu empresa. Webs, software y piezas con QR y NFC en madera, metal, aluminio y PVC.</p>
+      </div>
+      <div>
+        <h2 class="ft-h">Webs</h2>
+        <ul><li><a href="/webs/">Landings</a></li><li><a href="/webs/#reservas">Webs con reservas</a></li><li><a href="/demo-reservas/">Demo de reservas</a></li><li><a href="/proyectos/">Proyectos reales</a></li></ul>
+      </div>
+      <div>
+        <h2 class="ft-h">Sectores</h2>
+        <ul>{sect_links}<li><a href="/sectores/#mas">Más sectores</a></li></ul>
+      </div>
+      <div>
+        <h2 class="ft-h">Empresa</h2>
+        <ul><li><a href="/piezas/">Piezas NFC y QR</a></li><li><a href="https://www.favent.app" target="_blank" rel="noopener" translate="no">Favent<span class="sr" translate="yes"> (se abre en otra pestaña)</span></a></li><li><a href="{contact}">Contacto</a></li><li><a href="{wa}" target="_blank" rel="noopener">WhatsApp {wa_txt}{new_tab}</a></li><li><a href="mailto:{mail}">{mail}</a></li></ul>
+      </div>
+    </div>
+    <div class="ft-bot"><span>© <span id="yr">2026</span> Favent Solutions</span><span>Hecho en casa, como todo lo que hacemos.</span></div>
+  </div>
+</footer>
+
+<nav class="mtab{mtoff}" aria-label="Páginas">
+  <span class="mtab-t" aria-hidden="true"></span>
+{mt}  <a href="{contact}">Contacto</a>
+</nav>
+
+<script src="/assets/site.js?v={js}"></script>
+</body>
+</html>
+'''.format(title=e(title), desc=e(desc), url=url, css=css, js=js, logo=LOGO, nav=nav, mt=mt, body=body.rstrip('\n'),
+           contact=contact, top=top, toplabel='volver arriba' if home else 'inicio', sect_links=sect_links,
+           wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '')
+    write(rel, out)
+    return url
+
+
+# ---------------------------------------------------------------- piezas comunes
+def tag(text, ok=False):
+    return '<span class="tag%s">%s</span>' % (' tag-ok' if ok else '', e(text))
+
+
+def label(ejemplo):
+    """«Proyecto real · sextantecapital.com» -> etiqueta + dato."""
+    a, _, b = ejemplo.partition(' · ')
+    a = a.replace('Conceptos de diseño', 'Concepto de diseño')
+    b = b.replace('negocios ficticios', 'negocio ficticio')
+    return tag(a, a.startswith('Proyecto real')) + ('<span class="u">%s</span>' % e(b) if b else '')
+
+
+ALT = {
+    'sextante-d': 'Portada de la web de Sextante Capital: «Estructuramos el capital que necesita tu próxima etapa»',
+    'sextante-m': 'Portada de Sextante Capital en el móvil',
+    'sextante-que-hacemos': 'Sección «Qué hacemos» de Sextante Capital, con cuatro servicios de financiación',
+    'sextante-calculadora': 'Calculadora de financiación de la web de Sextante Capital',
+    'northlux-d': 'Portada de North Luxury Transfers: «Tu chófer privado en Mallorca», con botones de reservar y de WhatsApp',
+    'northlux-m': 'Portada de North Luxury Transfers en el móvil',
+    'northlux-servicios': 'Sección de servicios de North Luxury Transfers',
+    'northlux-destinos': 'Sección de destinos de North Luxury Transfers, con el precio de cada trayecto',
+    'northlux-vehiculo': 'Sección del vehículo en la web de North Luxury Transfers',
+    'northlux-ruta-d': 'Página de un trayecto de North Luxury Transfers: del aeropuerto de Palma a Alcúdia',
+    'northlux-ruta-m': 'Página de un trayecto de North Luxury Transfers en el móvil',
+    'zafiro-d': 'Portada de Zafiro Boat, con los botones «Reservar» y «Ver excursiones»',
+    'zafiro-m': 'Portada de Zafiro Boat en el móvil',
+    'zafiro-barco-d': 'Página del barco en la web de Zafiro Boat',
+    'zafiro-barco-m': 'Página del barco de Zafiro Boat en el móvil',
+    'zafiro-sec-barco': 'Sección del barco en la web de Zafiro Boat, con eslora y capacidad',
+    'zafiro-sec-excursiones': 'Sección «Elija su excursión» de Zafiro Boat, con tres excursiones',
+    'zafiro-sunset-d': 'Página de la excursión Sunset de Zafiro Boat, con duración, capacidad y precio',
+    'zafiro-sunset-m': 'Página de la excursión Sunset de Zafiro Boat en el móvil',
+    'favent-d': 'Portada de favent.app: «Connecting businesses»',
+    'favent-m': 'Portada de favent.app en el móvil',
+    'favent-producto': 'Pantallas del producto en la web de favent.app',
+    'favent-funciona': 'Sección «Del acuerdo al cobro, en cuatro pasos» de favent.app',
+    'favent-planes': 'Sección de planes de favent.app',
+    'c-marea-d': 'Concepto de portada para Marea Alta, un restaurante ficticio, con la reserva en la primera pantalla',
+    'c-marea-m': 'Concepto de portada de Marea Alta en el móvil',
+    'c-pedal-d': 'Concepto de portada para Pedal Norte, un alquiler de bicis ficticio',
+    'c-pedal-m': 'Concepto de portada de Pedal Norte en el móvil',
+    'demo-home-d': 'Demo de Lumen Boats: portada con las excursiones y su precio',
+    'demo-home-m': 'Demo de Lumen Boats en el móvil: portada con las excursiones',
+    'demo-sheet-d': 'Demo de Lumen Boats: elección de día, hora y personas, con el resumen del pago',
+    'demo-sheet-m': 'Demo de Lumen Boats en el móvil: elección de día, hora y personas',
+    'demo-done-d': 'Demo de Lumen Boats: reserva confirmada con su código QR',
+    'demo-done-m': 'Demo de Lumen Boats en el móvil: reserva confirmada con su código QR',
+    'demo-biz-d': 'Demo de Lumen Boats: la agenda del negocio con la reserva de la web ya apuntada',
+    'demo-biz-m': 'Demo de Lumen Boats en el móvil: la agenda del negocio',
+}
+
+
+def img(name, lazy=True):
+    w, h = (520, 1125) if name.endswith('-m') else (1200, 750)
+    return '<img src="/img/cap/%s.webp" width="%d" height="%d" alt="%s"%s decoding="async">' % (name, w, h, e(ALT[name]), ' loading="lazy"' if lazy else '')
+
+
+def win(name, lazy=True):
+    return '<div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div>%s</div>' % img(name, lazy)
+
+
+def mob(name, lazy=True):
+    return '<div class="cap-m">%s</div>' % img(name, lazy)
+
+
+def duo(d, m, caption, lazy=True):
+    return '<figure class="cap"><div class="duo">%s%s</div><figcaption>%s</figcaption></figure>' % (win(d, lazy), mob(m, lazy), caption)
+
+
+def cta_band(title='Hablemos de tu negocio', text='Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.'):
+    return '''
+  <section class="band" aria-labelledby="h-cta">
+    <div class="wrap cta-in">
+      <h2 class="h2" id="h-cta">%s<span class="dot"></span></h2>
+      <p class="lead">%s</p>
+      <div class="hero-cta">
+        <a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>
+        <a class="btn btn-ghost" href="mailto:%s">%s</a>
+      </div>
+    </div>
+  </section>
+''' % (e(title), e(text), WA, I_WA, NEW_TAB, MAIL, MAIL)
+
+
+def phero(crumbs, h1, lead, extra=''):
+    c = ''
+    if crumbs:
+        c = '<nav class="crumb" aria-label="Estás en"><a href="/">Inicio</a>' + ''.join(
+            '<span aria-hidden="true">/</span>' + ('<a href="%s">%s</a>' % (h, e(t)) if h else '<span>%s</span>' % e(t)) for t, h in crumbs) + '</nav>'
+    return '''
+  <section class="phero" aria-labelledby="h-page">
+    <div class="wrap">
+      %s
+      <h1 class="h1-p" id="h-page">%s<span class="dot"></span></h1>
+      <p class="lead">%s</p>%s
+    </div>
+  </section>
+''' % (c, e(h1), e(lead), extra)
+
+
+def tcv(p, vertical=False):
+    return ('<dl class="tcv%s"><div><dt>Tiempo</dt><dd>%s</dd></div><div><dt>Control</dt><dd>%s</dd></div><div><dt>Ventas</dt><dd>%s</dd></div></dl>'
+            % (' tcv-v' if vertical else '', e(p['tiempo']), e(p['control']), e(p['ventas'])))
+
+
+def pdf_row(fname, name):
+    size = os.path.getsize(os.path.join(ROOT, 'pdf', fname)) / 1048576.0
+    return '<li><a href="/pdf/%s">%s<span>PDF, %s MB</span>%s</a></li>' % (fname, e(name), ('%.1f' % size).replace('.', ','), I_DOWN)
+
+
+def downloads(rows, hid='h-dl', title='Para llevar'):
+    return '''
+  <section class="band" aria-labelledby="%s">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="%s">%s<span class="dot"></span></h2>
+        <p class="lead">El mismo contenido en PDF, para enseñarlo o enviarlo. Los PDF llevan la marca de Favent, nuestro producto.</p>
+      </div>
+      <ul class="dls">%s</ul>
+    </div>
+  </section>
+''' % (hid, hid, e(title), ''.join(pdf_row(f, n) for f, n in rows))
+
+
+def counts(s):
+    n = len(s['productos'])
+    ok = sum(1 for p in s['productos'] if p['estado'] == 'Ya funciona')
+    if ok == 0:
+        return '%d productos, todos a medida' % n
+    return '%d productos: %d ya funcionan y %d a medida' % (n, ok, n - ok)
+
+
+def sector_rows():
+    out = ''
+    for key, path, short, _, _ in SECT:
+        s = CAT['sectores'][key]
+        out += ('<a class="srow" href="/%s/"><h3>%s</h3><div><p>%s</p><small>%s</small></div><span class="go">%s</span></a>\n'
+                % (path, e(short), e(s['titular']), e(counts(s)), I_GO))
+    return '<div class="srows">\n' + out + '</div>'
+
+
+# ---------------------------------------------------------------- pantallas dibujadas (ejemplos de sector)
+def phone(brand, tabs, items, btn):
+    t = ''.join('<i%s>%s</i>' % (' class="on"' if i == 0 else '', e(x)) for i, x in enumerate(tabs))
+    it = ''.join('<div class="ca-it"><b>%s</b><em>%s</em><span>%s</span></div>' % (e(a), e(b).replace(' €', '&nbsp;€'), e(c)) for a, b, c in items)
+    return ('<div class="dev" aria-hidden="true"><div class="pho"><div class="pho-scr"><span class="pho-isl"></span>'
+            '<div class="ca-top"><b translate="no">%s</b><span class="ca-lang"><i class="on">ES</i><i>EN</i><i>DE</i></span></div>'
+            '<div class="ca-tabs">%s</div><div class="ca-list">%s</div><div class="ca-btn">%s</div></div></div></div>' % (e(brand), t, it, e(btn)))
+
+
+def panel(url, title, date, kpis, rows):
+    k = ''.join('<div><span>%s</span><b>%s</b></div>' % (e(a), e(b)) for a, b in kpis)
+    r = ''.join('<div class="pn-r%s"><em>%s</em><b>%s</b><span>%s</span><u>%s</u></div>' % (' pn-new' if new else '', e(a), e(b), e(c), e(d)) for a, b, c, d, new in rows)
+    return ('<div class="dev" aria-hidden="true"><div class="brw"><div class="brw-bar"><i></i><i></i><i></i><span>%s</span></div>'
+            '<div class="pn"><div class="pn-side"><s></s><i class="on"></i><i></i><i></i><i></i></div><div class="pn-main">'
+            '<div class="pn-h"><b>%s</b><span>%s</span></div><div class="pn-k">%s</div><div class="pn-l">%s</div></div></div></div></div>' % (e(url), e(title), e(date), k, r))
+
+
+def drawn(panel_html, phone_html, what):
+    return ('<figure class="cap"><div class="exs">%s%s</div><figcaption>%s<span class="u">%s</span></figcaption></figure>'
+            % (panel_html, phone_html, tag('Vista de ejemplo'), e(what)))
+
+
+EXAMPLE = {
+    'nautica': duo('demo-biz-d', 'demo-sheet-m', tag('Demo') + '<span class="u">negocio ficticio</span><a class="more" style="margin:0;min-height:0" href="/demo-reservas/">Probar la demo</a>'),
+    'restaurantes': drawn(
+        panel('panel.tumarca.com', 'Reservas de hoy', 'Sáb 13', [('Reservas', '18'), ('Comensales', '64'), ('Carta vista', '212')],
+              [('13:00', 'Marta R.', '2, mesa 3', 'Confirmada', False), ('13:30', 'Jon A.', '5, mesa 9', 'Confirmada', False),
+               ('14:30', 'Lucía P.', '6, mesa 12', 'Confirmada', False), ('14:00', 'Irene S.', '4, mesa 7', 'Nueva', True)]),
+        phone('Cala Serena', ['Arroces', 'Entrantes', 'Postres'],
+              [('Arroz de gamba roja', '24,00 €', 'Para dos personas'), ('Arroz negro con alioli', '19,50 €', 'Sepia y calamar'),
+               ('Paella de verduras', '16,00 €', 'De temporada'), ('Fideuá de marisco', '21,00 €', 'Con alioli suave')], 'Reservar mesa'),
+        'un restaurante ficticio'),
+    'alojamientos': drawn(
+        panel('panel.tumarca.com', 'Reservas del mes', 'Julio', [('Reservas', '42'), ('Huéspedes', '96'), ('Comisión', '318 €')],
+              [('Lun 14', 'Paseo en barco', '2 personas', 'Pagada', False), ('Mar 15', 'Ruta en bici', '4 personas', 'Pagada', False),
+               ('Jue 17', 'Cata en bodega', '2 personas', 'Pagada', False), ('Vie 18', 'Traslado al aeropuerto', '3 personas', 'Nueva', True)]),
+        phone('Finca Son Brisa', ['Excursiones', 'Comer', 'Traslados'],
+              [('Paseo en barco al atardecer', '65,00 €', '2 h 30 min, desde el puerto'), ('Ruta en bici por la sierra', '45,00 €', 'Con guía, medio día'),
+               ('Cata en una bodega', '30,00 €', 'Cinco vinos de la isla'), ('Mercado y cocina', '55,00 €', 'Por la mañana')], 'Reservar'),
+        'un alojamiento ficticio'),
+    'vehiculos': drawn(
+        panel('panel.tumarca.com', 'Viajes de hoy', 'Mar 15', [('En ruta', '6'), ('Entregados', '9'), ('Retrasos', '1')],
+              [('08:10', 'Palma a Alcúdia', '1234 KLM', 'Entregado', False), ('09:30', 'Manacor a Palma', '5678 BCD', 'En camino', False),
+               ('11:00', 'Inca a Sóller', '9012 FGH', 'Recogido', False), ('12:15', 'Palma a Calvià', 'Solicitud', 'Nueva', True)]),
+        phone('Entrega', ['Recogida', 'En ruta', 'Entrega'],
+              [('Fotos de recogida', '12', 'Exterior, interior y cuadro'), ('Kilómetros', '48.210', 'Al recoger'),
+               ('Nivel de combustible', '3/4', 'Al recoger'), ('Firma del cliente', 'Lista', 'Con nombre y hora')], 'Enviar acta'),
+        'una empresa ficticia'),
+}
+
+
+# ================================================================ INICIO
+def build_home():
+    c = CAT
+    stage = PART['stage']
+    piezas = PART['piezas']
+    shots = piezas[piezas.index('<ul class="shots">'):piezas.index('</p>', piezas.index('shots-ex')) + 4].replace('src="img/', 'src="/img/')
+    contacto = PART['contacto']
+    old = '<p class="contact-alt">¿Prefieres escribirnos directamente? <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>'
+    assert old in contacto
+    contacto = contacto.replace(old, '<p class="contact-alt">¿Prefieres escribirnos directamente? <a href="%s" target="_blank" rel="noopener">WhatsApp %s%s</a> o <a href="mailto:%s" id="f-mailto">%s</a></p>' % (WA, WA_TXT, NEW_TAB, MAIL, MAIL))
+
+    def cap(name, title, ejemplo, href):
+        return '<figure class="cap"><a href="%s" aria-label="%s">%s</a><figcaption><b style="font-weight:500;color:var(--ink)">%s</b>%s</figcaption></figure>' % (href, e(title), win(name), e(title), label(ejemplo))
+
+    w = c['webs']
+    body = '''
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-in">
+        <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
+        <p class="lead">QR y NFC en madera, metal, aluminio y PVC, conectados a tu web, a tus reservas y a tu software.</p>
+        <div class="hero-cta">
+          <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
+          <a class="btn btn-ghost" href="/webs/">Ver webs</a>
+        </div>
+      </div>
+      <div class="piece" id="piece" data-mat="metal">
+        <div class="piece-dev" aria-hidden="true">
+          <div class="pq">
+            <span class="pq-brand">tu marca</span>
+            <svg class="pq-qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+            <span class="pq-cta">''' + I_NFC + '''Acerca el móvil o escanea</span>
+            <i class="pq-sheen"></i>
+          </div>
+          <div class="pq-base"></div>
+        </div>
+        <div class="mats" role="group" aria-label="Material de la pieza">
+          <button type="button" data-m="madera" aria-pressed="false"><i style="--c:#A97C53"></i>Madera</button>
+          <button type="button" data-m="metal" aria-pressed="true"><i style="--c:#C9A76B"></i>Metal</button>
+          <button type="button" data-m="aluminio" aria-pressed="false"><i style="--c:#C5C8CC"></i>Aluminio</button>
+          <button type="button" data-m="pvc" aria-pressed="false"><i style="--c:#F1EFE9"></i>PVC</button>
+        </div>
+        <span class="ex">Ilustración de ejemplo</span>
+      </div>
+    </div>
+  </section>
+
+''' + stage + '''
+  <section class="band" id="webs" aria-labelledby="h-webs">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-webs">Webs que reservan, cobran y llenan tu agenda<span class="dot"></span></h2>
+        <p class="lead">Desde una landing esencial hasta una web con reservas y pago de la señal. Nueve piezas que se suman según lo que necesite tu negocio.</p>
+      </div>
+      <div class="caps-3">
+        ''' + cap('sextante-d', w[0]['nombre'], w[0]['ejemplo'], '/webs/#pieza-1') + '''
+        ''' + cap('zafiro-sec-excursiones', w[5]['nombre'], w[5]['ejemplo'], '/webs/#pieza-6') + '''
+        ''' + cap('demo-sheet-d', w[6]['nombre'], w[6]['ejemplo'], '/webs/#pieza-7') + '''
+      </div>
+      <div class="row-cta">
+        <a class="btn btn-light" href="/webs/">Ver las nueve piezas</a>
+        <a class="btn btn-ghost" href="/demo-reservas/">Probar la demo de reservas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="sectores" aria-labelledby="h-sect">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-sect">Software para tu sector<span class="dot"></span></h2>
+        <p class="lead">Cada sector tiene sus problemas de siempre. Para cada uno, el producto que lo resuelve y lo que cambia en tiempo, control y ventas.</p>
+      </div>
+      ''' + sector_rows() + '''
+      <a class="more" href="/sectores/#mas">Ver los ''' + str(len(c['mas_sectores'])) + ''' sectores restantes</a>
+    </div>
+  </section>
+
+  <section class="band" id="proyectos" aria-labelledby="h-proj">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-proj">Proyectos reales<span class="dot"></span></h2>
+        <p class="lead">Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.</p>
+      </div>
+      <div class="caps-2">
+''' + ''.join('        <a class="pcard" href="/proyectos/#%s">%s<div class="pcard-t"><h3 translate="no">%s</h3><p>%s</p></div></a>\n' % (p['id'], win(p['shots'][0]), e(p['nombre']), e(p['tipo'])) for p in PROJ) + '''      </div>
+      <div class="row-cta"><a class="btn btn-light" href="/proyectos/">Ver los proyectos</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="piezas" aria-labelledby="h-piezas">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-piezas">Piezas físicas con acabado premium<span class="dot"></span></h2>
+        <p class="lead">Tarjetas, placas y cartas con QR y NFC, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC. Es lo primero que tu cliente ve y toca de tu negocio digital.</p>
+      </div>
+      ''' + shots.replace('class="ex shots-ex"', 'class="ex shots-ex" style="margin-bottom:0"') + '''
+      <div class="row-cta"><a class="btn btn-light" href="/piezas/">Ver las piezas</a></div>
+    </div>
+  </section>
+
+''' + PART['favent'] + '\n' + PART['proceso'] + '\n' + PART['faq'] + '\n' + contacto
+    return page('index.html', 'Favent Solutions: digitalizamos tu empresa',
+                'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.',
+                'inicio', body, home=True)
+
+
+# ================================================================ WEBS
+def build_webs():
+    w = CAT['webs']
+    shots = {
+        1: [duo('sextante-d', 'sextante-m', label(w[0]['ejemplo']), lazy=False)],
+        2: [duo('northlux-d', 'northlux-m', label(w[1]['ejemplo']))],
+        3: [duo('northlux-ruta-d', 'northlux-ruta-m', label(w[2]['ejemplo']))],
+        4: [duo('favent-d', 'favent-m', label(w[3]['ejemplo']))],
+        5: [duo('c-marea-d', 'c-marea-m', label(w[4]['ejemplo']) + '<a class="more" style="margin:0;min-height:0" href="/conceptos/marea-alta/">Ver el concepto de Marea Alta</a>'),
+            duo('c-pedal-d', 'c-pedal-m', label(w[4]['ejemplo']) + '<a class="more" style="margin:0;min-height:0" href="/conceptos/pedal-norte/">Ver el concepto de Pedal Norte</a>')],
+        6: [duo('zafiro-sec-excursiones', 'zafiro-sunset-m', label(w[5]['ejemplo']))],
+        7: [duo('demo-sheet-d', 'demo-sheet-m', label(w[6]['ejemplo']))],
+        8: [duo('demo-done-d', 'demo-done-m', label(w[7]['ejemplo']))],
+        9: [duo('demo-biz-d', 'demo-biz-m', label(w[8]['ejemplo']))],
+    }
+
+    def piece(p):
+        return '''
+      <article class="wp" id="pieza-%d">
+        <div class="wp-copy">
+          <h3 class="wp-name"><span class="wp-n" aria-hidden="true">%02d</span>%s</h3>
+          <dl class="ba"><dt>Antes</dt><dd class="was">%s</dd><dt class="now-l">Ahora</dt><dd class="now">%s</dd></dl>
+          <p class="wp-what">%s</p>
+          %s
+        </div>
+        <div style="display:grid;gap:32px;min-width:0">%s</div>
+      </article>''' % (p['n'], p['n'], e(p['nombre']), e(p['antes']), e(p['mejora']), e(p['que_cambia']), tcv(p), ''.join(shots[p['n']]))
+
+    body = phero([('Webs', None)], 'Nueve piezas para tu web',
+                 'De la landing esencial a la web que reserva, cobra la señal y llena tu agenda. Cada pieza resuelve un problema concreto y se suma a las anteriores.',
+                 '\n      <div class="row-cta"><a class="btn btn-sig" href="/demo-reservas/">Probar la demo de reservas</a><a class="btn btn-ghost" href="/proyectos/">Ver proyectos reales</a></div>')
+    body += '''
+  <section class="band first" aria-labelledby="h-land">
+    <div class="wrap">
+      <h2 class="sub" id="h-land">Landings</h2>
+      <div style="margin-top:24px">%s
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="reservas" aria-labelledby="h-res">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-res">Webs con reservas<span class="dot"></span></h2>
+        <p class="lead">La web deja de ser un folleto: enseña lo que está libre, cobra la señal y apunta cada reserva en tu agenda.</p>
+      </div>
+      <div class="demo-row">
+        <div><h3>Pruébalo tú: una demo que funciona</h3><p>Lumen Boats es un negocio ficticio. Elige excursión, día y hora, paga la señal (no se cobra nada) y mira cómo entra la reserva en la agenda.</p></div>
+        <a class="btn btn-sig" href="/demo-reservas/">Abrir la demo</a>
+      </div>%s
+    </div>
+  </section>
+''' % (''.join(piece(p) for p in w[:5]), ''.join(piece(p) for p in w[5:]))
+    body += downloads([('Favent-Webs-cliente.pdf', 'Las nueve piezas de web, una por página'), ('Favent-Landings.pdf', 'Landings, explicadas'),
+                       ('Favent-Webs-con-reservas.pdf', 'Webs con reservas, explicadas')])
+    body += cta_band('Hablemos de tu web', 'Cuéntanos qué tienes hoy y qué te gustaría que hiciera tu web. Te respondemos con una propuesta.')
+    return page('webs/index.html', 'Webs y landings con reservas | Favent Solutions',
+                'Nueve piezas para tu web: de la landing esencial a la web con reservas, pago de la señal y agenda. Con proyectos reales y una demo que funciona.',
+                'webs', body)
+
+
+# ================================================================ SECTORES
+def product(p):
+    ok = p['estado'] == 'Ya funciona'
+    return '''
+          <details class="prod" id="%s">
+            <summary><span class="prod-n">%s</span><span class="prod-m">%s</span>%s%s</summary>
+            <div class="prod-b">
+              <div><p class="was-l"><b>Antes</b>%s</p><p>%s</p><ul class="list">%s</ul></div>
+              %s
+            </div>
+          </details>''' % (slug(p['nombre']), e(p['nombre']), e(p['mejora']), tag(p['estado'], ok), I_PLUS, e(p['antes']), e(p['que_cambia']),
+                           ''.join('<li>%s</li>' % e(d) for d in p['detalle']), tcv(p, True))
+
+
+def build_sector(key, path, short, para, pdf):
+    s = CAT['sectores'][key]
+    by = {p['nombre']: p for p in s['productos']}
+    used = set()
+    packs = ''
+    for pk in s['packs']:
+        used.update(pk['incluye'])
+        packs += '''
+      <div class="pack">
+        <div class="pack-h"><h3>%s</h3><p>%s</p></div>
+        <div class="prods">%s
+        </div>
+      </div>''' % (e(pk['nombre']), e(pk['texto']), ''.join(product(by[n]) for n in pk['incluye']))
+    assert used == set(by), (key, set(by) - used)
+    has_ok = any(p['estado'] == 'Ya funciona' for p in s['productos'])
+    ok_txt = 'Ya está hecho en un proyecto real de transporte de vehículos.' if key == 'vehiculos' else 'Ya está hecho en la app de Favent.'
+    legend = '<ul class="legend">' + ('<li>%s%s</li>' % (tag('Ya funciona', True), ok_txt) if has_ok else '') + '<li>%s%s</li></ul>' % (
+        tag('A medida'), 'Lo construimos para tu negocio.' if has_ok else 'Todos los productos de este sector se construyen para tu negocio.')
+    extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>%s</div>' % (
+        WA, I_WA, NEW_TAB, '<a class="btn btn-ghost" href="/pdf/%s">Descargar el PDF</a>' % pdf if pdf else '')
+    body = phero([('Sectores', '/sectores/'), (short, None)], s['titular'], s['subtitulo'], extra)
+    body += '''
+  <section class="band first" aria-labelledby="h-hoy">
+    <div class="wrap">
+      <h2 class="sub" id="h-hoy">Lo que pasa hoy</h2>
+      <div class="plain p-4" style="margin-top:24px">%s</div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="h-start">
+    <div class="wrap start">
+      <div>
+        <h2 class="sub" id="h-start">Por dónde empezar</h2>
+        <p class="start-x">%s</p>
+      </div>
+      %s
+    </div>
+  </section>
+
+  <section class="band" id="productos" aria-labelledby="h-prods">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-prods">Productos para %s<span class="dot"></span></h2>
+        <div style="display:grid;gap:16px"><p class="lead">Toca un producto para ver qué cambia en tu tiempo, en tu control y en tus ventas.</p>%s</div>
+      </div>%s
+    </div>
+  </section>
+''' % (''.join('<article><h3>%s</h3><p>%s</p></article>' % (e(x['titulo']), e(x['texto'])) for x in s['problemas']),
+       e(s['por_donde_empezar']), EXAMPLE[key], e(para), legend, packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
+    if pdf:
+        body += downloads([(pdf, '%s: un producto por página' % short)])
+    body += cta_band()
+    return page(path + '/index.html', '%s: %s | Favent Solutions' % (short, s['titular'][0].lower() + s['titular'][1:]),
+                '%s %s' % (s['subtitulo'], counts(s).capitalize() + '.'), 'sectores', body)
+
+
+def build_sectores():
+    mas = CAT['mas_sectores']
+    rows = ''
+    for m in mas:
+        ok = sum(1 for p in m['pasos'] if p['ya_funciona'])
+        t = tag('%d de %d ya funcionan' % (ok, len(m['pasos'])), True) if ok else tag('A medida')
+        steps = ''.join('<li%s><span>%d</span>%s%s</li>' % (' class="ok"' if p['ya_funciona'] else '', i + 1, e(p['nombre']), '<em>Ya funciona</em>' if p['ya_funciona'] else '')
+                        for i, p in enumerate(m['pasos']))
+        rows += '''
+        <details class="prod" id="%s">
+          <summary><span class="prod-n">%s</span><span class="prod-m">%s</span>%s%s</summary>
+          <ol class="way">%s</ol>
+        </details>''' % (slug(m['sector']), e(m['sector']), e(m['problema']), t, I_PLUS, steps)
+    body = phero([('Sectores', None)], 'Tu sector, paso a paso',
+                 'Cuatro sectores con su catálogo completo y %d más con su camino, de la landing a todo el negocio en el móvil.' % len(mas))
+    body += '''
+  <section class="band first" aria-labelledby="h-cuatro">
+    <div class="wrap">
+      <h2 class="sub" id="h-cuatro" style="margin-bottom:24px">Con catálogo completo</h2>
+      %s
+    </div>
+  </section>
+
+  <section class="band" id="mas" aria-labelledby="h-mas">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-mas">%d sectores más<span class="dot"></span></h2>
+        <div style="display:grid;gap:16px"><p class="lead">Todo negocio con clientes, reservas o equipo se puede digitalizar. Cada sector, con su camino en cinco pasos.</p>
+        <ul class="legend"><li>%sEse paso ya está hecho en la app de Favent.</li></ul></div>
+      </div>
+      <div class="prods">%s
+      </div>
+      <p class="note" style="margin-top:24px">¿No ves tu sector? Escríbenos igualmente: casi siempre se parte de una landing con reservas y una agenda.</p>
+    </div>
+  </section>
+''' % (sector_rows(), len(mas), tag('Ya funciona', True), rows)
+    body += cta_band()
+    return page('sectores/index.html', 'Software por sector | Favent Solutions',
+                'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más con su camino paso a paso.' % len(mas),
+                'sectores', body)
+
+
+# ================================================================ PROYECTOS
+PROJ = [
+    {'id': 'sextante-capital', 'nombre': 'Sextante Capital', 'url': 'https://sextantecapital.com', 'dominio': 'sextantecapital.com', 'tipo': 'Landing esencial',
+     'texto': 'Landing para una firma de financiación y estructuración de capital. Una página clara, en español e inglés, con una calculadora que orienta al cliente antes de la primera llamada.',
+     'piezas': [1], 'shots': ['sextante-d', 'sextante-m', 'sextante-que-hacemos', 'sextante-calculadora']},
+    {'id': 'north-luxury-transfers', 'nombre': 'North Luxury Transfers', 'url': None, 'dominio': None, 'tipo': 'Landing profesional y páginas para Google',
+     'texto': 'Web de un servicio de traslados privados en Mallorca. Vídeo en la portada, precio cerrado por destino, una página por trayecto y los botones de reservar y de WhatsApp siempre a mano. En español, inglés y alemán.',
+     'piezas': [2, 3], 'shots': ['northlux-d', 'northlux-m', 'northlux-servicios', 'northlux-destinos', 'northlux-ruta-d']},
+    {'id': 'zafiro-boat', 'nombre': 'Zafiro Boat', 'url': 'https://zafiroboat.com', 'dominio': 'zafiroboat.com', 'tipo': 'Web con reservas',
+     'texto': 'Web de un barco de excursiones en Port de Pollença. Cada excursión tiene su página, con duración, capacidad y precio, y su botón de reservar online. En español, inglés y alemán.',
+     'piezas': [6], 'shots': ['zafiro-d', 'zafiro-m', 'zafiro-sec-excursiones', 'zafiro-sunset-d', 'zafiro-sec-barco']},
+    {'id': 'favent', 'nombre': 'favent.app', 'url': 'https://www.favent.app', 'dominio': 'favent.app', 'tipo': 'Landing de producto',
+     'texto': 'La web de Favent, nuestro producto propio. Fondo en movimiento, pantallas del producto que se pueden tocar, planes claros y un formulario de solicitud conectado a la app.',
+     'piezas': [4], 'shots': ['favent-d', 'favent-m', 'favent-producto', 'favent-funciona', 'favent-planes']},
+]
+
+
+def build_proyectos():
+    w = {p['n']: p for p in CAT['webs']}
+    arts = ''
+    for i, p in enumerate(PROJ):
+        link = '<a href="%s" target="_blank" rel="noopener">%s%s</a>' % (p['url'], p['dominio'], NEW_TAB) if p['url'] else ''
+        uses = ' y '.join('<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'].lower())) for n in p['piezas'])
+        s = p['shots']
+        arts += '''
+      <article class="proj" id="%s">
+        <div class="proj-h">
+          <div class="proj-id"><h2 translate="no">%s</h2>%s%s</div>
+          <div class="proj-d"><p>%s</p><p class="uses">Piezas de web que usa: %s.</p></div>
+        </div>
+        <div class="proj-g">%s%s</div>
+        <div class="proj-x">%s</div>
+      </article>''' % (p['id'], e(p['nombre']), tag('Proyecto real', True), link, e(p['texto']), uses,
+                       win(s[0], lazy=i > 0), mob(s[1], lazy=i > 0), ''.join(win(x) for x in s[2:]))
+    wb = CAT['webs']
+    body = phero([('Proyectos', None)], 'Proyectos reales', 'Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.')
+    body += '''
+  <section class="band first" aria-label="Proyectos reales">
+    <div class="wrap">%s
+    </div>
+  </section>
+
+  <section class="band" id="conceptos" aria-labelledby="h-conc">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-conc">Conceptos y demo<span class="dot"></span></h2>
+        <p class="lead">Esto no son clientes: son dos portadas de negocios inventados, para enseñar hasta dónde llega el diseño a medida, y una demo de reservas que puedes probar.</p>
+      </div>
+      <div class="caps-3">
+        <figure class="cap"><a href="/conceptos/marea-alta/" aria-label="Ver el concepto de Marea Alta">%s</a><figcaption><b style="font-weight:500;color:var(--ink)" translate="no">Marea Alta</b>%s</figcaption></figure>
+        <figure class="cap"><a href="/conceptos/pedal-norte/" aria-label="Ver el concepto de Pedal Norte">%s</a><figcaption><b style="font-weight:500;color:var(--ink)" translate="no">Pedal Norte</b>%s</figcaption></figure>
+        <figure class="cap"><a href="/demo-reservas/" aria-label="Abrir la demo de reservas de Lumen Boats">%s</a><figcaption><b style="font-weight:500;color:var(--ink)" translate="no">Lumen Boats</b>%s</figcaption></figure>
+      </div>
+    </div>
+  </section>
+''' % (arts.replace('<article class="proj"', '<article class="proj" style="border-top:0;padding-top:0"', 1),
+       win('c-marea-d'), label(wb[4]['ejemplo']), win('c-pedal-d'), label(wb[4]['ejemplo']), win('demo-home-d'), label(wb[6]['ejemplo']))
+    body += cta_band('¿El siguiente es el tuyo?', 'Cuéntanos tu negocio y te decimos por dónde empezaríamos.')
+    return page('proyectos/index.html', 'Proyectos reales | Favent Solutions',
+                'Webs publicadas por Favent Solutions: Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, con capturas de escritorio y de móvil.',
+                'proyectos', body)
+
+
+# ================================================================ PIEZAS
+def build_piezas():
+    pz = PART['piezas'].replace('src="img/', 'src="/img/')
+    i, j = pz.index('<div class="head">'), pz.index('<ul class="shots">')
+    pz = pz[:i] + pz[j:]
+    pz = pz.replace('<section class="band" id="piezas" aria-labelledby="h-piezas">', '<section class="band first" id="piezas" aria-label="Las piezas">')
+    body = phero([('Piezas', None)], 'Piezas físicas con acabado premium',
+                 'Es lo primero que tu cliente ve y toca de tu negocio digital. Por eso diseñamos cada pieza como parte de tu marca y la fabricamos en madera, metal, aluminio o PVC, en lugar de pegar un QR genérico en la pared.')
+    body += '\n' + pz + '\n' + PART['statement'] + '\n' + PART['digitalizacion']
+    body += cta_band('Hablemos de tus piezas', 'Dinos qué negocio tienes y dónde irían las piezas. Te respondemos con una propuesta.')
+    return page('piezas/index.html', 'Piezas con QR y NFC en madera, metal, aluminio y PVC | Favent Solutions',
+                'Tarjetas de visita NFC, placas de reseñas y cartas con QR, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC.',
+                'piezas', body)
+
+
+# ================================================================ SITEMAP
+def main():
+    urls = [build_home(), build_webs(), build_sectores()]
+    urls += [build_sector(*s) for s in SECT]
+    urls += [build_proyectos(), build_piezas(), SITE + '/demo-reservas/']
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+        '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
+    write('sitemap.xml', sm)
+    print('ok:', len(urls), 'páginas')
+
+
+if __name__ == '__main__':
+    sys.stdout.reconfigure(encoding='utf-8')
+    main()

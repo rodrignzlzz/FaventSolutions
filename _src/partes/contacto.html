@@ -1,0 +1,34 @@
+  <section class="band" id="contacto" aria-labelledby="h-final">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h2" id="h-final">Hablemos de tu proyecto<span class="dot"></span></h2>
+        <p class="lead">Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.</p>
+        <p class="contact-alt">¿Prefieres escribirnos directamente? <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>
+      </div>
+      <form class="form" id="form" novalidate>
+        <div class="f-row">
+          <div class="f-field"><label for="f-name">Nombre</label><input id="f-name" name="nombre" autocomplete="name" required placeholder="Ana García…" aria-describedby="e-name"><p class="f-err" id="e-name" hidden></p></div>
+          <div class="f-field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="ana@empresa.com" aria-describedby="e-mail"><p class="f-err" id="e-mail" hidden></p></div>
+        </div>
+        <div class="f-field"><label for="f-co">Empresa <span class="f-opt">(opcional)</span></label><input id="f-co" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa…"></div>
+        <fieldset>
+          <legend class="f-leg">¿Qué necesitas?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="tipo" value="Digitalizar mi negocio"><span>Digitalizar mi negocio</span></label>
+            <label><input type="checkbox" name="tipo" value="Piezas NFC y QR"><span>Piezas NFC y QR</span></label>
+            <label><input type="checkbox" name="tipo" value="Web o tienda online"><span>Web o tienda online</span></label>
+            <label><input type="checkbox" name="tipo" value="Software a medida"><span>Software a medida</span></label>
+            <label><input type="checkbox" name="tipo" value="App"><span>App</span></label>
+            <label><input type="checkbox" name="tipo" value="Otro"><span>Otro</span></label>
+          </div>
+        </fieldset>
+        <div class="f-field"><label for="f-msg">Cuéntanos tu proyecto</label><textarea id="f-msg" name="mensaje" required placeholder="Qué quieres digitalizar, qué piezas necesitas, plazos…" aria-describedby="e-msg"></textarea><p class="f-err" id="e-msg" hidden></p></div>
+        <p class="sr" id="f-err" role="alert"></p>
+        <p class="f-ok" id="f-ok" role="status" hidden></p>
+        <div class="f-end">
+          <p class="f-note">Se abrirá tu programa de correo con el mensaje ya escrito. Solo usamos tus datos para responderte.</p>
+          <button class="btn btn-sig" type="submit">Continuar en tu correo</button>
+        </div>
+      </form>
+    </div>
+  </section>

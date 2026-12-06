@@ -4,646 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Favent Solutions: digitalizamos tu empresa</title>
-<meta name="description" content="Digitalizamos tu empresa. QR y NFC en madera, metal, aluminio y PVC: tarjetas, placas de reseñas y cartas diseñadas con tu marca y conectadas a tu web o a tu software.">
-<meta name="theme-color" content="#0B0F17">
+<meta name="description" content="Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.">
+<meta name="theme-color" content="#0F1114">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Favent Solutions: digitalizamos tu empresa">
-<meta property="og:description" content="QR y NFC en madera, metal, aluminio y PVC, con tu marca y conectados a tu web o a tu software.">
+<meta property="og:description" content="Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.faventsolutions.com/">
 <meta property="og:locale" content="es_ES">
 <link rel="canonical" href="https://www.faventsolutions.com/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
-<link rel="preload" href="fonts/funnel-display-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/michroma-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'Funnel Display';src:url('fonts/funnel-display-latin.woff2?v=1') format('woff2');font-weight:300 800;font-style:normal;font-display:swap}
-@font-face{font-family:'Geist Mono';src:url('fonts/geist-mono-latin.woff2?v=1') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Michroma';src:url('fonts/michroma-latin.woff2?v=1') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-
-/* ===== Sistema de diseño «Señal» =====
-   Color: carbón + un solo acento (azul señal). Forma: cuadrado redondeado (el módulo), no píldoras.
-   Profundidad: bordes finos; sombra solo en lo que flota (menú, barra del móvil, pantallas dibujadas).
-   Movimiento: respuesta inmediata al usuario; un único momento de entrada (titular + escenario). */
-:root{
-  color-scheme:dark;
-  /* Color */
-  --sig:#2F81FF;--sig-hover:#5598FF;--sig-soft:#7CB8FF;--fv-pink:#FF4F9A;--danger:#FF8A9A;
-  --ink:#E9EEF6;--ink-2:#C5CCD6;--ink-muted:#A7B1C2;--ink-subtle:#8592A6;--ink-dim:#66707F;
-  --canvas:#0B0F17;--canvas-deep:#06080D;--card:#0F141E;--surface-1:#121826;--surface-2:#172036;
-  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.12);--line-3:rgba(255,255,255,.2);--ctl:#5A657E;
-  /* Pantallas dibujadas (siempre claras) */
-  --s-canvas:#F6F6F3;--s-surface:#FFFFFF;--s-tint:#EAF2F8;--s-ink:#1E2226;--s-muted:#50565C;--s-subtle:#656B71;--s-line:#E6E7E3;--s-accent:#2B6CA8;--s-deep:#0B2A4A;
-  /* Tipografía */
-  --f:'Funnel Display',system-ui,sans-serif;--m:'Geist Mono',ui-monospace,monospace;--logo:'Michroma',sans-serif;
-  --t-cap:12.5px;--t-sm:14px;--t-ui:15px;--t-body:17px;--t-h3:20px;
-  --t-h2:clamp(30px,4vw,48px);--t-h1:clamp(40px,6.4vw,80px);
-  /* Forma */
-  --r-1:6px;--r-2:10px;--r-3:14px;--r-4:20px;
-  /* Espacio */
-  --gap:16px;--sp:clamp(88px,10vw,144px);
-  /* Movimiento */
-  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
-  --d-1:120ms;--d-2:180ms;--d-3:280ms;
-  /* Elevación (solo elementos que flotan) */
-  --shadow:0 16px 40px rgba(0,0,0,.4);
-  interpolate-size:allow-keywords;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;scrollbar-color:#2A3346 var(--canvas)}
-body{margin:0;background:var(--canvas);color:var(--ink);font:400 var(--t-body)/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden;caret-color:var(--sig-soft);-webkit-tap-highlight-color:transparent}
-main{overflow-x:clip}
-img,svg,video{display:block;max-width:100%}
-a{color:inherit;text-underline-offset:.2em}
-a,button,label,summary{touch-action:manipulation}
-button{font:inherit;color:inherit}
-h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
-p{margin:0;text-wrap:pretty}
-:focus-visible{outline:2px solid var(--sig-soft);outline-offset:2px;border-radius:var(--r-1)}
-::selection{background:rgba(47,129,255,.45);color:#fff}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.dot{display:inline-block;width:.15em;height:.15em;margin-left:.07em;border-radius:.025em;background:var(--sig);vertical-align:baseline}
-.skip{position:absolute;left:16px;top:-60px;z-index:200;background:#fff;color:var(--canvas);padding:10px 16px;border-radius:var(--r-2);font-weight:600;text-decoration:none}
-.skip:focus{top:16px}
-section{position:relative}
-section[id]{scroll-margin-top:96px}
-
-/* ===== Logotipos ===== */
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-/* «favent.» es la marca del producto Favent (punto redondo y rosa) */
-.logo-w{font-family:var(--logo);font-size:19px;letter-spacing:-.02em;line-height:1;display:inline-flex;align-items:baseline}
-.logo-w i{width:.26em;height:.26em;margin-left:.08em;border-radius:50%;background:var(--fv-pink)}
-.logo-t{font-family:var(--m);font-size:10.5px;font-weight:500;letter-spacing:.14em;color:var(--ink-muted);padding:4px 8px;border:1px solid var(--line-2);border-radius:var(--r-1);line-height:1}
-/* Favent Solutions: símbolo (el módulo que emite) + «favent▪solutions» */
-.sl{display:inline-flex;align-items:center;gap:11px;color:var(--ink)}
-.sl-mark{width:30px;height:30px;flex:none;overflow:visible}
-.sl-w{font-family:var(--logo);font-size:16px;letter-spacing:-.02em;line-height:1;display:inline-flex;align-items:baseline;white-space:nowrap}
-.sl-w i{width:.3em;height:.3em;margin:0 .14em 0 .1em;border-radius:.05em;background:var(--sig)}
-.sl-w b{font-weight:400;color:var(--ink-muted)}
-@keyframes emit{0%,100%{opacity:1}40%{opacity:.2}}
-
-/* ===== Menú ===== */
-.topnav{position:sticky;top:12px;z-index:50;width:calc(100% - 32px);max-width:1112px;margin:12px auto 0;padding:8px 8px 8px 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;border-radius:var(--r-4);border:1px solid var(--line-2);background:rgba(13,18,27,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--shadow)}
-.nav-links{position:relative;display:flex;gap:2px}
-.nav-links a{position:relative;z-index:1;height:40px;padding:0 14px;display:flex;align-items:center;border-radius:var(--r-2);font-size:var(--t-ui);font-weight:500;color:var(--ink-muted);text-decoration:none;transition:color var(--d-2) ease}
-.nav-links a[aria-current="true"]{color:var(--ink)}
-.nl-hl{position:absolute;left:0;top:50%;height:40px;margin-top:-20px;border-radius:var(--r-2);background:rgba(255,255,255,.08);opacity:0;pointer-events:none;transition:transform var(--d-3) var(--ease-out),width var(--d-3) var(--ease-out),opacity var(--d-2) ease}
-.nl-hl.on{opacity:1}
-.nl-hl.jump{transition:opacity var(--d-2) ease}
-.nav-end{justify-self:end;display:flex;align-items:center;gap:8px}
-
-/* ===== Botones ===== */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:var(--r-3);border:1px solid transparent;font:600 var(--t-ui)/1.2 var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;user-select:none;transition:background-color var(--d-2) ease,border-color var(--d-2) ease,color var(--d-2) ease,transform var(--d-1) var(--ease-out)}
-.btn:active{transform:scale(.97)}
-.btn-sm{height:44px;padding:0 18px;border-radius:12px}
-.btn-sig{background:var(--sig);color:var(--canvas-deep)}
-.btn-light{background:#fff;color:var(--canvas)}
-.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-3)}
-.btn[disabled],.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed;transform:none}
-
-/* ===== Secciones y cabeceras ===== */
-.band{padding:var(--sp) 0;border-top:1px solid var(--line)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:56px}
-.h2{font-size:var(--t-h2);line-height:1.06;letter-spacing:-.035em;max-width:17ch}
-.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink-muted);max-width:48ch}
-
-/* ===== Inicio ===== */
-.hero{padding-top:clamp(64px,8vw,112px)}
-.mods{position:absolute;z-index:0;left:50%;top:-120px;width:100vw;height:680px;transform:translateX(-50%);pointer-events:none;-webkit-mask-image:radial-gradient(52% 70% at 76% 34%,#000,transparent 78%);mask-image:radial-gradient(52% 70% at 76% 34%,#000,transparent 78%)}
-.hero-in{position:relative;z-index:2;display:grid;justify-items:start;gap:24px}
-.h1{font-size:var(--t-h1);line-height:.98;letter-spacing:-.04em;max-width:13ch}
-.hero .lead{max-width:44ch}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-
-/* Escenario del inicio */
-.stage-sec{padding:clamp(48px,6vw,80px) 0 clamp(40px,5vw,64px)}
-.stage-foot{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.ex{font-size:var(--t-cap);line-height:1.3;color:var(--ink-subtle);display:block}
-/* ===== Escenario: el recorrido de un restaurante de ejemplo =====
-   Cuatro escenas sobre una misma línea: la placa de la mesa, la carta en el móvil, la reserva en la web y el panel del dueño.
-   Cada dispositivo es su propio contenedor: dentro todo se mide en cqw y escala con él. */
-.stage-t{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin-bottom:32px}
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,19fr) minmax(0,19fr) minmax(0,34fr) minmax(0,34fr);grid-template-rows:auto auto auto;column-gap:clamp(14px,1.8vw,24px)}
-.sc{display:grid;grid-template-rows:subgrid;grid-row:1 / span 3;min-width:0}
-.s1{--k:0;grid-column:1}.s2{--k:1;grid-column:2}.s3{--k:2;grid-column:3}.s4{--k:3;grid-column:4}
-.dev{container-type:inline-size;align-self:end;min-width:0}
-.rail{grid-column:1 / -1;grid-row:2;align-self:center;position:relative;height:1px;background:var(--line-2)}
-.rail i{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--sig);transform-origin:0 50%}
-.sc-dot{grid-row:2;align-self:center;justify-self:start;position:relative;z-index:1;width:9px;height:9px;margin:24px 0;border-radius:2px;background:var(--ctl);box-shadow:0 0 0 6px var(--canvas)}
-.sc-dot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sig);--dim:0}
-.sc-cap{display:grid;gap:6px;align-content:start;padding-right:8px;--dim:.42}
-.sc-cap b{display:flex;align-items:baseline;gap:10px;font-size:var(--t-ui);font-weight:500;color:var(--ink)}
-.sc-n{font:400 var(--t-cap)/1 var(--m);color:var(--sig-soft)}
-.sc-cap > span{font-size:var(--t-sm);line-height:1.45;color:var(--ink-muted)}
-
-/* 01. La placa de la mesa */
-.plq{position:relative;aspect-ratio:3/4;border-radius:7cqw;padding:11cqw 9cqw 10cqw;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;gap:4cqw;background:var(--surface-1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),var(--shadow);color:var(--ink);text-align:center}
-.plq::before{content:"";position:absolute;inset:3.2cqw;border-radius:4.6cqw;border:1px solid rgba(255,255,255,.1);pointer-events:none}
-.plq b{font-size:10cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
-.plq-qr{position:relative;align-self:center;width:64%;padding:4cqw;border-radius:5cqw;background:#fff}
-.plq-qr svg{display:block;width:100%;height:auto}
-.plq > span{font-size:7.6cqw;font-weight:500;line-height:1.1}
-.plq small{display:flex;align-items:center;gap:2.4cqw;font-size:6cqw;color:var(--ink-muted)}
-.plq small svg{width:8cqw;height:8cqw;color:var(--sig-soft)}
-.plq-wv{position:absolute;inset:-22%;pointer-events:none}
-.plq-wv i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--sig-soft);opacity:0}
-.plq-base{height:3.4cqw;margin:0 16%;border-radius:0 0 2cqw 2cqw;background:#232833;border-top:1px solid #4A5262}
-
-/* 02. La carta en el móvil */
-.pho{background:#121722;padding:3.4cqw;border-radius:15cqw;box-shadow:0 0 0 1px #2F3747,inset 0 0 0 2px #05070B,var(--shadow)}
-.pho-scr{position:relative;overflow:hidden;border-radius:12cqw;aspect-ratio:9/18.4;background:var(--s-canvas);color:var(--s-ink);display:grid;grid-template-rows:auto auto 1fr auto;gap:4.4cqw;padding:17cqw 6.5cqw 6.5cqw}
-.pho-isl{position:absolute;left:50%;top:3.8cqw;width:28cqw;height:6.6cqw;transform:translateX(-50%);background:#05070B;border-radius:99px}
-.ca-top{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
-.ca-top b{font-size:8cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
-.ca-lang{display:flex;gap:1cqw;font:500 4.2cqw/1 var(--m)}
-.ca-lang i{font-style:normal;padding:1.8cqw 2.2cqw;border-radius:2cqw;color:var(--s-muted)}
-.ca-lang i.on{background:var(--s-deep);color:#fff}
-.ca-tabs{display:flex;gap:4.4cqw;font-size:5.2cqw;line-height:1;color:var(--s-muted);border-bottom:1px solid var(--s-line);padding-bottom:3cqw}
-.ca-tabs i{font-style:normal}
-.ca-tabs i.on{color:var(--s-ink);font-weight:600}
-.ca-list{display:grid;align-content:start;gap:3.4cqw}
-.ca-it{display:grid;grid-template-columns:1fr auto;gap:1cqw 3cqw;padding-bottom:3.4cqw;border-bottom:1px solid var(--s-line)}
-.ca-it b{font-size:5.6cqw;font-weight:600;letter-spacing:-.015em;line-height:1.15}
-.ca-it em{font:500 5cqw/1.2 var(--m);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ca-it span{grid-column:1 / -1;font-size:4.6cqw;line-height:1.2;color:var(--s-muted)}
-.ca-btn{height:13cqw;border-radius:3.6cqw;display:grid;place-items:center;background:var(--s-deep);color:#fff;font-size:5.6cqw;font-weight:600}
-
-/* 03 y 04. Ventanas de navegador */
-.brw{border-radius:2.6cqw;overflow:hidden;background:var(--s-canvas);color:var(--s-ink);box-shadow:0 0 0 1px #2B3242,var(--shadow);aspect-ratio:4/3;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.brw-bar{display:flex;align-items:center;gap:1.4cqw;height:7cqw;padding:0 2.6cqw;background:#fff;border-bottom:1px solid var(--s-line)}
-.brw-bar i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#DADCD7}
-.brw-bar span{margin-left:1.6cqw;flex:1;height:4.2cqw;border-radius:1.2cqw;background:#EEEFEC;font:400 2.5cqw/4.2cqw var(--m);color:var(--s-subtle);padding:0 2.2cqw;overflow:hidden;white-space:nowrap}
-/* La reserva */
-.rs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4cqw;padding:4.6cqw}
-.rs-form{display:grid;align-content:start;gap:2.8cqw}
-.rs-form > b{font-size:5.6cqw;font-weight:500;letter-spacing:-.035em;line-height:1}
-.rs-row{display:grid;gap:1.4cqw}
-.rs-row > span{font-size:2.6cqw;line-height:1;color:var(--s-muted)}
-.rs-ch{display:flex;gap:1.2cqw}
-.rs-ch i{font:500 2.6cqw/1 var(--m);font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;padding:1.8cqw 1.9cqw;border-radius:1.4cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
-.rs-ch i.on{background:var(--s-deep);color:#fff;box-shadow:none}
-.rs-btn{margin-top:.6cqw;height:7.6cqw;border-radius:1.8cqw;display:grid;place-items:center;background:var(--s-deep);color:#fff;font-size:3cqw;font-weight:600}
-.rs-sum{align-self:start;border-radius:2.4cqw;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
-.rs-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#A9C9E0}
-.rs-img::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-62%;height:100%;border-radius:50%;background:var(--s-deep)}
-.rs-img::after{content:"";position:absolute;right:15%;top:17%;width:15%;aspect-ratio:1;border-radius:50%;background:var(--s-canvas)}
-.rs-info{padding:2.8cqw;display:grid;gap:1.3cqw;justify-items:start}
-.rs-info b{font-size:3.4cqw;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.rs-info span{font-size:2.7cqw;line-height:1.3;color:var(--s-muted)}
-.rs-ok{margin-top:.8cqw;font:500 2.4cqw/1 var(--m);color:#1D5B3A;background:#E5F1EA;padding:1.5cqw 2cqw;border-radius:1.2cqw}
-/* El panel */
-.pn{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:0}
-.pn-side{width:12cqw;padding:3.2cqw 2.4cqw;display:grid;align-content:start;gap:2.4cqw;background:#fff;border-right:1px solid var(--s-line)}
-.pn-side s{width:5cqw;height:5cqw;margin-bottom:1.4cqw;border-radius:1.4cqw;background:var(--s-deep)}
-.pn-side i{height:1.6cqw;border-radius:9px;background:#E3E5E1}
-.pn-side i.on{background:var(--s-accent)}
-.pn-main{padding:3.6cqw;display:grid;align-content:start;gap:2.6cqw;min-width:0}
-.pn-h{display:flex;align-items:baseline;justify-content:space-between;gap:2cqw}
-.pn-h b{font-size:4.2cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
-.pn-h span{font:400 2.5cqw/1 var(--m);color:var(--s-muted)}
-.pn-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}
-.pn-k div{padding:2cqw;display:grid;gap:1.3cqw;border-radius:1.6cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line)}
-.pn-k span{font-size:2.4cqw;line-height:1;color:var(--s-muted);white-space:nowrap}
-.pn-k b{font:500 4.2cqw/1 var(--m);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.pn-l{display:grid;gap:1.2cqw}
-.pn-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:2cqw;padding:1.7cqw 2cqw;border-radius:1.6cqw;background:#fff;box-shadow:inset 0 0 0 1px var(--s-line);font-size:2.7cqw;line-height:1.2}
-.pn-r em{font:500 2.6cqw/1 var(--m);font-style:normal;font-variant-numeric:tabular-nums}
-.pn-r b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pn-r span{color:var(--s-muted);white-space:nowrap}
-.pn-r u{text-decoration:none;font:500 2.3cqw/1 var(--m);padding:1.3cqw 1.6cqw;border-radius:1.2cqw;color:#1D5B3A;background:#E5F1EA}
-.pn-new{box-shadow:inset 0 0 0 1px var(--s-accent)}
-.pn-new u{color:var(--s-deep);background:var(--s-tint)}
-
-/* Bucle del recorrido (14 s): la línea avanza de escena en escena y cada una hace su gesto.
-   En reposo todo está encendido; así se ve también con «reducir movimiento» o en pausa. */
-.stage.play .rail i{animation:rl 14s linear infinite}
-.stage.play .s2 .sc-cap,.stage.play .s2 .sc-dot::after{animation:lit2 14s ease infinite}
-.stage.play .s3 .sc-cap,.stage.play .s3 .sc-dot::after{animation:lit3 14s ease infinite}
-.stage.play .s4 .sc-cap,.stage.play .s4 .sc-dot::after{animation:lit4 14s ease infinite}
-.stage.play .plq-wv i{animation:pwv 14s ease-out infinite}
-.stage.play .plq-wv i + i{animation-delay:.28s}
-.stage.play .ca-btn{animation:cbt 14s var(--ease-out) infinite}
-.stage.play .rs-btn{animation:rbt 14s var(--ease-out) infinite}
-.stage.play .rs-ok{animation:rok 14s ease infinite}
-.stage.play .pn-new{animation:pnw 14s var(--ease-out) infinite}
-@keyframes rl{0%,4%{transform:scaleX(1);opacity:1}7%{transform:scaleX(1);opacity:0}7.5%{transform:scaleX(0);opacity:0}8%{transform:scaleX(0);opacity:1}80%,100%{transform:scaleX(1);opacity:1}}
-@keyframes lit2{0%,4%{opacity:1}8%,20.5%{opacity:var(--dim)}22.5%,100%{opacity:1}}
-@keyframes lit3{0%,4%{opacity:1}8%,34%{opacity:var(--dim)}36%,100%{opacity:1}}
-@keyframes lit4{0%,4%{opacity:1}8%,57.2%{opacity:var(--dim)}59.2%,100%{opacity:1}}
-@keyframes pwv{0%,8%{opacity:0;transform:scale(.45)}9.5%{opacity:.9}17%,100%{opacity:0;transform:scale(1)}}
-@keyframes cbt{0%,30%{transform:none}32%{transform:scale(.95)}34.5%,100%{transform:none}}
-@keyframes rbt{0%,43%{transform:none}45%{transform:scale(.96)}47.5%,100%{transform:none}}
-@keyframes rok{0%,4%{opacity:1}8%,47.5%{opacity:0}50%,100%{opacity:1}}
-@keyframes pnw{0%,4%{opacity:1;transform:none}8%,60%{opacity:0;transform:translateY(-35%)}64%,100%{opacity:1;transform:none}}
-.stage.paused *,.stage.paused *::after,.stage.off *,.stage.off *::after{animation-play-state:paused !important}
-/* Entrada del escenario (el único momento de entrada de la página, junto al titular) */
-.js-anim .stage .dev{opacity:0;transform:translateY(28px)}
-.js-anim .stage .rail,.js-anim .stage .sc-dot,.js-anim .stage .sc-cap{opacity:0}
-.stage.in .dev{opacity:1;transform:none;transition:transform .8s var(--ease-out),opacity .5s ease;transition-delay:calc(var(--k) * 90ms)}
-.stage.in .rail,.stage.in .sc-dot,.stage.in .sc-cap{opacity:1;transition:opacity .5s ease .4s}
-
-.motion-btn{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line-2);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink-muted);transition:border-color var(--d-2) ease,color var(--d-2) ease,transform var(--d-1) var(--ease-out)}
-.motion-btn:active{transform:scale(.94)}
-.motion-btn svg{width:14px;height:14px}
-.motion-btn .i-play{display:none}
-.motion-btn[aria-pressed="true"] .i-play{display:block}
-.motion-btn[aria-pressed="true"] .i-pause{display:none}
-
-/* ===== Tecnologías ===== */
-.band .stack-in{margin-top:48px;padding-top:24px;border-top:1px solid var(--line-2)}
-.stack-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 32px}
-.stack-t{font-size:var(--t-sm);font-weight:400;color:var(--ink-subtle)}
-.stack-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:var(--t-ui);color:var(--ink-2)}
-
-/* ===== Tarjetas ===== */
-.grid{display:grid;gap:var(--gap)}
-.grid + .grid,.card + .grid,.grid + .card{margin-top:var(--gap)}
-.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{position:relative;border-radius:var(--r-4);padding:28px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto auto 1fr;gap:10px;min-width:0}
-.card h3{font-size:var(--t-h3);line-height:1.25;letter-spacing:-.02em}
-.card p{font-size:var(--t-ui);color:var(--ink-muted);max-width:54ch}
-.list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
-.list li{position:relative;padding-left:22px;font-size:var(--t-ui);color:var(--ink-2)}
-.list li::before{content:"";position:absolute;left:2px;top:.52em;width:8px;height:8px;border-radius:2px;background:var(--sig)}
-.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;column-gap:48px;align-items:center}
-.wide-copy{display:grid;gap:10px;align-content:start}
-.vis{margin-top:14px;align-self:end;min-width:0}
-.vis .ex{margin-top:10px}
-.wide .vis{margin-top:0;align-self:center}
-/* Servicios sin caja: fila con línea superior */
-.plain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:48px}
-.plain article{display:grid;gap:10px;align-content:start;padding-top:24px;border-top:1px solid var(--line-2)}
-.plain svg{width:22px;height:22px;color:var(--sig-soft);margin-bottom:6px}
-.plain h3{font-size:18px;line-height:1.3;letter-spacing:-.015em}
-.plain p{font-size:var(--t-ui);color:var(--ink-muted);max-width:40ch}
-.p-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-
-/* Pantallas dibujadas (siempre claras: «pantallas encendidas») */
-.mini{background:#fff;border:1px solid var(--s-line);border-radius:var(--r-3);color:var(--s-ink);box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;font-size:13px}
-.mini-bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--s-line);background:#FBFBF9}
-.mini-bar i{width:8px;height:8px;border-radius:50%;background:#DADCD7}
-.mini-bar span{margin-left:10px;flex:1;height:18px;border-radius:5px;background:#EEEFEC;font:400 10.5px/18px var(--m);color:var(--s-subtle);padding:0 10px;overflow:hidden;white-space:nowrap}
-.mini-in{padding:16px;display:grid;gap:12px}
-/* Panel a medida */
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.kpi{border:1px solid var(--s-line);border-radius:var(--r-2);padding:10px;display:grid;gap:4px;min-width:0}
-.kpi span{font-size:11px;color:var(--s-muted)}
-.kpi b{font:500 16px/1 var(--m);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.kpi em{font:400 10.5px/1 var(--m);font-style:normal;color:#1D5B3A;font-variant-numeric:tabular-nums}
-.bars{display:flex;align-items:flex-end;gap:6px;height:78px;padding:10px;border:1px solid var(--s-line);border-radius:var(--r-2)}
-.bars i{flex:1;border-radius:3px 3px 1px 1px;background:#CFE0EE;height:var(--h);transform-origin:bottom;transition:transform .6s var(--ease-out)}
-.bars i.on{background:var(--s-accent)}
-.js-anim .vis:not(.in) .bars i{transform:scaleY(.08)}
-/* Citas: reservas con disponibilidad real */
-.bk{gap:10px}
-.bk-h{font-size:19px;font-weight:500;letter-spacing:-.03em;line-height:1.1;color:var(--s-deep)}
-.bk-ch{display:flex;flex-wrap:wrap;gap:6px}
-.bk-ch i{font-style:normal;font-size:11.5px;line-height:1;padding:7px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--s-line);white-space:nowrap}
-.bk-ch.mono i{font:500 11px/1 var(--m);font-variant-numeric:tabular-nums}
-.bk-ch i.on{background:var(--s-deep);color:#fff;box-shadow:none}
-.bk-ch i.no{color:#9AA0A6;background:#F4F4F1;text-decoration:line-through}
-.bk-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--s-line)}
-.bk-f span{font-size:11.5px;color:var(--s-muted)}
-.bk-f b{font-size:11.5px;font-weight:600;line-height:1;padding:9px 12px;border-radius:7px;background:var(--s-deep);color:#fff;white-space:nowrap}
-/* Landing */
-.ld{border-radius:var(--r-2);padding:16px;background:var(--s-tint);display:grid;gap:10px}
-.ld > b{font-size:22px;letter-spacing:-.035em;line-height:1.02;font-weight:500;color:var(--s-deep)}
-.ld > span{font-size:11.5px;line-height:1.4;color:var(--s-muted);max-width:34ch}
-.ld-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
-.ld-f i,.ld-f b{height:32px;border-radius:7px;display:flex;align-items:center;font-size:11.5px;line-height:1}
-.ld-f i{font-style:normal;padding:0 10px;background:#fff;box-shadow:inset 0 0 0 1px #C8DAE8;color:var(--s-subtle)}
-.ld-f b{padding:0 12px;font-weight:600;background:var(--s-deep);color:#fff}
-/* Web: puntuaciones */
-.web-hero{border-radius:var(--r-2);padding:16px;background:var(--s-tint);display:grid;gap:8px}
-.web-hero b{font-size:20px;letter-spacing:-.03em;line-height:1.05;font-weight:500;color:var(--s-deep)}
-.web-hero i{height:7px;border-radius:9px;background:#C8DAE8;width:80%}
-.web-hero i+i{width:55%}
-.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.score{display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1px solid var(--s-line);border-radius:var(--r-2)}
-.score svg{width:44px;height:44px;transform:rotate(-90deg)}
-.score circle{fill:none;stroke-width:4}
-.score .bg{stroke:#E3EFE7}
-.score .fg{stroke:#2E7D5B;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;transition:stroke-dashoffset .9s var(--ease-out)}
-.vis.in .score .fg{stroke-dashoffset:var(--o,0)}
-.score b{position:absolute;font:500 12px/1 var(--m);color:#1D5B3A;font-variant-numeric:tabular-nums}
-.score div{position:relative;display:grid;place-items:center}
-.score span{font-size:10.5px;color:var(--s-muted);text-align:center;line-height:1.2}
-
-/* ===== Frase grande ===== */
-.statement{padding:var(--sp) 0;border-top:1px solid var(--line)}
-.st-txt{font-size:clamp(26px,3.6vw,44px);line-height:1.2;letter-spacing:-.03em;font-weight:500;max-width:21em;text-wrap:balance}
-.st-txt .w{color:var(--ink-dim);transition:color var(--d-3) ease}
-.st-txt .w.on{color:var(--ink)}
-
-/* ===== Producto propio: Favent (el rosa solo vive aquí: es su marca) ===== */
-.feat-prod{--sig:var(--fv-pink);border-radius:var(--r-4);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding:clamp(24px,4vw,48px);background:var(--card);border:1px solid var(--line)}
-.fp-copy{display:grid;gap:16px;justify-items:start}
-.fp-brand{display:flex;align-items:center;gap:10px}
-.fp-brand .logo-w{font-size:28px}
-.fp-copy h3{font-size:clamp(24px,2.8vw,32px);line-height:1.12;letter-spacing:-.025em}
-.fp-copy p{color:var(--ink-muted);max-width:46ch}
-.fp-flow{list-style:none;margin:4px 0 6px;padding:0;display:grid;width:100%;max-width:420px}
-.fp-flow li{display:grid;grid-template-columns:20px 1fr;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:var(--t-ui);color:var(--ink-2)}
-.fp-flow li:last-child{border-bottom:1px solid var(--line)}
-.fp-flow i{width:12px;height:12px;border-radius:50%;border:2px solid var(--sig);justify-self:center}
-.fp-flow li.done i{background:var(--sig)}
-/* Panel de Favent dibujado */
-.fv-panel{background:var(--s-canvas);border-radius:var(--r-3);overflow:hidden;color:var(--s-ink);box-shadow:0 24px 60px rgba(0,0,0,.45);display:grid;grid-template-columns:30% 1fr;min-height:320px;font-size:12.5px}
-.fv-side{background:#fff;border-right:1px solid var(--s-line);padding:14px 10px;display:grid;align-content:start;gap:4px}
-.fv-side .logo-w{font-size:12px;color:var(--s-ink);padding:2px 6px 12px}
-.fv-side > span:not(.logo-w){display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--s-muted);font-size:12px}
-.fv-side > span s{width:18px;height:18px;border-radius:6px;background:var(--c,#5B6B7F);flex:none}
-.fv-side > span.on{background:var(--s-tint);color:var(--s-deep);font-weight:600}
-.fv-main{padding:16px;display:grid;align-content:start;gap:12px}
-.fv-main h4{font-size:16px;letter-spacing:-.02em}
-.fv-cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.fv-cal div{display:grid;gap:5px;align-content:start}
-.fv-cal small{font:400 10.5px/1 var(--m);color:var(--s-subtle);padding-bottom:3px}
-.fv-cal i{display:block;border-radius:6px;padding:7px;font:500 10.5px/1.25 var(--f);font-style:normal;color:#fff;background:var(--c)}
-.fv-tot{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:var(--r-2);background:#fff;border:1px solid var(--s-line)}
-.fv-tot span{color:var(--s-muted)}
-.fv-tot b{font:500 13px/1 var(--m);color:#1D5B3A;background:#E5F1EA;padding:5px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
-.fv-panel + .ex{margin-top:10px}
-/* Fotos de referencia (banco de imágenes de licencia libre; no son piezas propias) */
-.shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.shots figure{margin:0;display:grid;gap:10px}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-3);border:1px solid var(--line);background:var(--card)}
-.shots figcaption{font-size:var(--t-sm);line-height:1.4;color:var(--ink-muted)}
-.shots-ex{margin:14px 0 40px}
-/* ===== Piezas dibujadas =====
-   Cada vitrina (.shelf) es un contenedor: las piezas se miden en cqw y escalan con ella.
-   Son ilustraciones, no fotos; por eso llevan «Ilustración de ejemplo». Los QR son decorativos. */
-.pz-fig{display:grid;gap:10px;min-width:0}
-.card > .pz-fig{margin-bottom:10px}
-.shelf{position:relative;container-type:inline-size;aspect-ratio:5/4;border-radius:var(--r-3);background:var(--canvas);border:1px solid var(--line);overflow:hidden}
-.wide .shelf{aspect-ratio:16/11}
-.shelf.tbl::after{content:"";position:absolute;left:0;right:0;top:82%;height:1px;background:var(--line-2)}
-.pz{position:absolute;z-index:1}
-.pz::before{content:"";position:absolute;inset:var(--fr,2cqw);border-radius:var(--frr,2cqw);border:1px solid currentColor;opacity:.14;pointer-events:none}
-.pz-d{background:var(--surface-1);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),var(--shadow)}
-.pz-l{background:var(--s-canvas);color:var(--s-ink);box-shadow:var(--shadow)}
-.pz-d .pz-m{color:var(--ink-muted)}
-.pz-l .pz-m{color:var(--s-muted)}
-.pz-std::after{content:"";position:absolute;left:16%;right:16%;top:100%;height:1.5cqw;border-radius:0 0 .8cqw .8cqw;background:#232833;border-top:1px solid #4A5262}
-.pz-qr{background:#fff;border-radius:1.6cqw;padding:1.4cqw}
-.pz-l .pz-qr{box-shadow:inset 0 0 0 1px var(--s-line)}
-.pz-qr svg{display:block;width:100%;height:auto}
-.pz-d .pz-wv{color:var(--sig-soft)}
-.pz-l .pz-wv{color:var(--s-accent)}
-/* Tarjetas de visita: anverso oscuro y reverso claro */
-.vc{width:60%;aspect-ratio:85.6/54;border-radius:3cqw;padding:5.4cqw;--fr:1.8cqw;--frr:1.6cqw}
-.vc-b{right:6%;top:9%;transform:rotate(6deg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3cqw}
-.vc-b .pz-qr{width:17cqw;align-self:center}
-.vc-bt{display:grid;align-content:start;gap:1.4cqw}
-.vc-bt b{font-size:3.6cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
-.vc-bt span{font:400 2.3cqw/1.3 var(--m)}
-.vc-f{z-index:2;left:6%;bottom:10%;transform:rotate(-5deg);display:grid;grid-template-rows:auto 1fr}
-.vc-top{display:flex;align-items:flex-start;justify-content:space-between}
-.vc-top b{font-size:4.2cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
-.vc-top svg{width:6cqw;height:6cqw}
-.vc-id{align-self:end;display:grid;gap:1.3cqw}
-.vc-id b{font-size:3.6cqw;font-weight:500;letter-spacing:-.02em;line-height:1}
-.vc-id span{font-size:2.5cqw;line-height:1.2}
-/* Placa de reseñas y pegatina */
-.rv{left:12%;bottom:calc(18% + 1.5cqw);width:40%;aspect-ratio:3/4.2;border-radius:3cqw;padding:4.8cqw 3.6cqw 3.8cqw;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;text-align:center;gap:2.2cqw;--fr:1.6cqw;--frr:1.8cqw}
-.rv > b{font-size:2.8cqw;font-weight:600;letter-spacing:-.02em;line-height:1}
-.rv-st{display:flex;gap:.9cqw;margin-top:1.6cqw}
-.rv-st svg{width:3.8cqw;height:3.8cqw}
-.rv-t{display:grid;gap:1.2cqw;align-content:start}
-.rv-t b{font-size:4cqw;font-weight:500;letter-spacing:-.03em;line-height:1.05}
-.rv-t span{font-size:2.4cqw;line-height:1.25}
-.rv-b{display:flex;align-items:center;gap:2.4cqw}
-.rv-b .pz-qr{width:9.5cqw;padding:.9cqw;border-radius:1.1cqw}
-.rv-b .pz-wv{width:5.4cqw;height:5.4cqw}
-.stk{right:11%;top:16%;width:27%;aspect-ratio:1;border-radius:3.4cqw;padding:3cqw;display:grid;justify-items:center;align-content:center;gap:1.8cqw;text-align:center;transform:rotate(5deg);--fr:1.3cqw;--frr:2.3cqw}
-.stk .pz-wv{width:6.4cqw;height:6.4cqw}
-.stk b{font-size:2.9cqw;font-weight:600;letter-spacing:-.02em;line-height:1.12}
-/* Carta de mesa y etiqueta de producto */
-.mn{left:12%;bottom:calc(18% + 1.5cqw);width:38%;aspect-ratio:3/4.1;border-radius:3cqw;padding:4.4cqw 3.6cqw 3.8cqw;display:grid;grid-template-rows:auto 1fr auto auto;justify-items:center;text-align:center;gap:2cqw;--fr:1.6cqw;--frr:1.8cqw}
-.mn > b{font-size:3.4cqw;font-weight:600;letter-spacing:-.03em;line-height:1}
-.mn .pz-qr{width:62%;align-self:center}
-.mn > span{font-size:3cqw;font-weight:500;line-height:1.1}
-.mn small{display:flex;gap:1.8cqw;font:500 2.1cqw/1 var(--m)}
-.mn small i{font-style:normal}
-.tg{right:15%;top:13%;width:21%;aspect-ratio:1/1.72;border-radius:2.4cqw;padding:7.4cqw 2.6cqw 2.8cqw;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;gap:1.6cqw;transform:rotate(7deg);transform-origin:50% 3.6cqw;--fr:1.2cqw;--frr:1.5cqw}
-.tg-h{position:absolute;left:50%;top:2.6cqw;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;border-radius:50%;background:var(--canvas);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-.tg-h::after{content:"";position:absolute;left:50%;bottom:50%;width:1px;height:24cqw;background:var(--ink-dim)}
-.tg > b{font-size:2.6cqw;font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.tg .pz-qr{width:80%;align-self:center;padding:.9cqw;border-radius:1.1cqw}
-.tg > span{font-size:2.2cqw;line-height:1.2}
-
-/* Líneas de producto */
-
-/* ===== Proceso ===== */
-.steps-w{position:relative}
-.steps-line{position:absolute;left:24px;right:calc(25% - 36px);top:23px;height:2px;background:#1C2333}
-.steps-line i{display:block;width:100%;height:100%;background:var(--sig);transform-origin:0 0;transform:scaleX(0)}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);position:relative}
-.steps li{display:grid;gap:10px;align-content:start;padding-right:16px}
-.step-n{position:relative;z-index:1;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--canvas);border:1px solid #2A3346;font:500 14px/1 var(--m);font-variant-numeric:tabular-nums;color:var(--ink-subtle);transition:border-color var(--d-3) ease,color var(--d-3) ease,background-color var(--d-3) ease}
-.steps li.on .step-n{border-color:var(--sig);color:var(--ink);background:#0E1A33}
-.steps h3{font-size:var(--t-h3);letter-spacing:-.02em;margin-top:10px}
-.steps p{font-size:var(--t-ui);color:var(--ink-muted)}
-.steps .tagline{font-size:var(--t-sm);line-height:1.4;color:var(--ink-subtle)}
-
-/* ===== Dos columnas: preguntas y contacto ===== */
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start}
-.split-head{display:grid;gap:20px;align-content:start;position:sticky;top:104px}
-.split-head .h2{max-width:12ch}
-.contact-alt{font-size:var(--t-ui);color:var(--ink-muted)}
-.contact-alt a{color:var(--ink);text-decoration-color:var(--line-3);transition:text-decoration-color var(--d-2) ease}
-
-/* ===== Preguntas ===== */
-.faq{border-top:1px solid var(--line-2)}
-.faq details{border-bottom:1px solid var(--line-2)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 4px;font-size:18px;font-weight:500;letter-spacing:-.015em;color:var(--ink-2);transition:color var(--d-2) ease}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary svg{flex:none;width:16px;height:16px;color:var(--ink-subtle);transition:transform var(--d-3) var(--ease-out),color var(--d-2) ease}
-.faq details[open] summary{color:var(--ink)}
-.faq details[open] summary svg{transform:rotate(45deg);color:var(--sig-soft)}
-.faq p{padding:0 4px 24px;color:var(--ink-muted);max-width:62ch;font-size:16px}
-.faq details::details-content{height:0;overflow:clip;transition:height var(--d-3) var(--ease-out),content-visibility var(--d-3) allow-discrete}
-.faq details[open]::details-content{height:auto}
-
-/* ===== Formulario ===== */
-.form{padding:clamp(20px,3vw,32px);border-radius:var(--r-4);background:var(--card);border:1px solid var(--line);display:grid;gap:20px}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.f-field{display:grid;gap:8px;align-content:start;min-width:0}
-.f-field label,.f-leg{font-size:var(--t-sm);font-weight:500;line-height:1.3;color:var(--ink-2);padding:0}
-.f-opt{font-weight:400;color:var(--ink-subtle)}
-.f-field input,.f-field textarea{width:100%;height:48px;padding:0 14px;border-radius:var(--r-2);border:1px solid var(--ctl);background:var(--canvas);color:var(--ink);font:400 16px var(--f);transition:border-color var(--d-2) ease,box-shadow var(--d-2) ease}
-.f-field textarea{height:128px;padding:12px 14px;resize:vertical;line-height:1.5}
-.f-field input::placeholder,.f-field textarea::placeholder{color:var(--ink-subtle);opacity:1}
-.f-field input:focus-visible,.f-field textarea:focus-visible{outline:none;border-color:var(--sig-soft);box-shadow:0 0 0 3px rgba(47,129,255,.4)}
-.f-field [aria-invalid="true"]{border-color:var(--danger)}
-.f-err{font-size:var(--t-sm);line-height:1.35;color:var(--danger)}
-.f-err[hidden]{display:none}
-fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{position:relative;cursor:pointer}
-.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chips span{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:var(--r-2);border:1px solid var(--line-3);font-size:var(--t-ui);color:var(--ink-2);user-select:none;transition:background-color var(--d-2) ease,border-color var(--d-2) ease,color var(--d-2) ease,transform var(--d-1) var(--ease-out)}
-.chips span::before{content:"";width:8px;height:8px;border-radius:2px;border:1.5px solid var(--ink-subtle);transition:background-color var(--d-2) ease,border-color var(--d-2) ease}
-.chips label:active span{transform:scale(.97)}
-.chips input:checked + span{background:#fff;color:var(--canvas);border-color:#fff}
-.chips input:checked + span::before{background:var(--sig);border-color:var(--sig)}
-.chips input:focus-visible + span{outline:2px solid var(--sig-soft);outline-offset:2px}
-.f-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.f-note{font-size:var(--t-sm);color:var(--ink-subtle);max-width:38ch}
-.f-ok{font-size:var(--t-ui);padding:12px 14px;border-radius:var(--r-2);background:var(--s-tint);color:var(--s-deep);transition:opacity var(--d-3) ease,transform var(--d-3) var(--ease-out)}
-.f-ok[hidden]{display:none}
-@starting-style{.f-ok{opacity:0;transform:translateY(6px)}}
-
-/* ===== Pie ===== */
-footer{padding:64px 0 40px;border-top:1px solid var(--line)}
-.ft{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
-.ft-brand{display:grid;gap:14px;align-content:start;justify-items:start}
-.ft-brand p{font-size:var(--t-ui);color:var(--ink-muted);max-width:34ch}
-.ft-h{font-size:var(--t-sm);font-weight:400;color:var(--ink-subtle);margin-bottom:14px}
-.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.ft li a{display:inline-flex;align-items:center;min-height:32px;font-size:var(--t-ui);color:var(--ink-2);text-decoration:none;transition:color var(--d-2) ease}
-.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:var(--t-sm);color:var(--ink-subtle)}
-
-/* ===== Barra de secciones del móvil ===== */
-.mtab{display:none}
-
-/* ===== Entrada del titular (palabra a palabra, una sola vez) ===== */
-.ww{display:inline-block;white-space:nowrap}
-.ww > i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.35em);filter:blur(4px);transition:opacity .5s ease,transform .6s var(--ease-out),filter .5s ease;transition-delay:calc(var(--i) * 45ms)}
-.wgo .ww > i{opacity:1;transform:none;filter:none}
-
-/* ===== Hover: solo con ratón (en táctil el hover se queda pegado) ===== */
-@media (hover:hover) and (pointer:fine){
-  .nav-links a:hover{color:var(--ink)}
-  .btn-sig:hover{background:var(--sig-hover)}
-  .btn-light:hover{background:#DDE4EE}
-  .btn-ghost:hover{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.05)}
-  .motion-btn:hover{border-color:var(--line-3);color:var(--ink)}
-  .faq summary:hover{color:var(--ink)}
-  .chips label:hover span{border-color:rgba(255,255,255,.38)}
-  .chips label:hover input:checked + span{border-color:#fff}
-  .ft li a:hover{color:var(--ink)}
-  .contact-alt a:hover{text-decoration-color:currentColor}
-  .logo:hover .sl-mark .w1{animation:emit .8s ease}
-  .logo:hover .sl-mark .w2{animation:emit .8s ease .12s}
-}
-
-/* ===== Responsive ===== */
-@media (max-width:1020px){
-  .nav-links{display:none}
-  .topnav{grid-template-columns:1fr auto}
-  .mtab{position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;padding:4px;border-radius:var(--r-4);border:1px solid var(--line-2);background:rgba(13,18,27,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--shadow);transition:opacity var(--d-3) ease,transform var(--d-3) var(--ease-out),visibility 0s linear 0s}
-  .mtab.off{opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity var(--d-2) ease,transform var(--d-2) ease,visibility 0s linear var(--d-2)}
-  .mtab a{position:relative;z-index:1;height:44px;padding:0 14px;border-radius:var(--r-3);display:flex;align-items:center;font-size:var(--t-sm);font-weight:500;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:color var(--d-2) ease}
-  .mtab a[aria-current="true"]{color:var(--canvas)}
-  .mtab-t{position:absolute;left:0;top:4px;height:44px;border-radius:var(--r-3);background:#fff;opacity:0;transition:transform var(--d-3) var(--ease-out),width var(--d-3) var(--ease-out),opacity var(--d-2) ease}
-}
-@media (max-width:960px){
-  .stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,6fr);grid-template-rows:auto auto;gap:28px 16px}
-  .sc{grid-template-rows:auto auto;grid-row:auto;gap:14px;align-content:start}
-  .s1,.s2{grid-row:1 / span 2;align-self:center}
-  .s3{grid-column:3;grid-row:1}
-  .s4{grid-column:3;grid-row:2}
-  .rail,.sc-dot{display:none}
-  .sc-cap{padding-right:0}
-  .head{grid-template-columns:minmax(0,1fr);margin-bottom:40px}
-  .g-2,.g-3,.plain{grid-template-columns:minmax(0,1fr)}
-  .plain{gap:32px 0}
-  .wide{grid-template-columns:minmax(0,1fr);row-gap:24px}
-  .feat-prod{grid-template-columns:minmax(0,1fr);gap:32px}
-  .split{grid-template-columns:minmax(0,1fr)}
-  .split-head{position:static}
-  .split-head .h2{max-width:17ch}
-  .steps{grid-template-columns:minmax(0,1fr);gap:32px}
-  .steps-line{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto}
-  .steps-line i{transform:scaleY(0)}
-  .steps li{grid-template-columns:48px 1fr;column-gap:20px;padding-right:0}
-  .steps li > :not(.step-n){grid-column:2}
-  .steps .step-n{grid-row:1 / span 4}
-  .steps h3{margin-top:10px}
-  .ft{grid-template-columns:1fr 1fr}
-  .ft-brand{grid-column:1 / -1}
-}
-@media (max-width:640px){
-  :root{--t-body:16px}
-  .wrap{padding:0 20px}
-  .topnav{padding:8px 8px 8px 14px;border-radius:var(--r-4)}
-  .logo-t{display:none}
-  .sl{gap:9px}.sl-mark{width:26px;height:26px}.sl-w{font-size:13.5px}
-  .mods{height:520px;-webkit-mask-image:radial-gradient(70% 60% at 80% 22%,#000,transparent 80%);mask-image:radial-gradient(70% 60% at 80% 22%,#000,transparent 80%);opacity:.7}
-  .hero-cta{width:100%}
-  .hero-cta .btn{flex:1 1 auto}
-  .card{padding:22px}
-  .f-row{grid-template-columns:minmax(0,1fr)}
-  .stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px 16px}
-  .s1{grid-column:1;grid-row:1;align-self:center}
-  .s2{grid-column:2;grid-row:1}
-  .s3,.s4{grid-column:1 / -1;grid-row:auto}
-  .stage-t{margin-bottom:24px}
-  .fv-panel{grid-template-columns:minmax(0,1fr)}
-  .fv-side{display:none}
-  .f-end .btn{width:100%}
-  .scores{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ft-bot{padding-bottom:72px}
-}
-/* Móviles muy estrechos: el logotipo ocupa la cabecera; «Contacto» queda en la barra inferior */
-@media (max-width:400px){
-  .mtab a{padding:0 11px;font-size:13.5px}
-}
-@media (max-width:350px){
-  .topnav{padding:10px 14px}
-  .nav-end{display:none}
-  .mtab a{padding:0 8px;font-size:13px}
-}
-@media (max-width:640px){
-  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (min-width:641px) and (max-width:960px){
-  .p-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-}
-/* Pantallas táctiles: zonas de toque de 44 px como mínimo */
-@media (pointer:coarse){
-  .logo{min-height:44px}
-  .ft li a{min-height:44px}
-  .contact-alt a{display:inline-block;padding:10px 0}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ww > i{opacity:1;transform:none;filter:none;transition:none}
-  .js-anim .stage .dev,.js-anim .stage .rail,.js-anim .stage .sc-dot,.js-anim .stage .sc-cap{opacity:1;transform:none}
-  .stage *,.stage *::after,.logo .sl-mark *{animation:none !important}
-  .btn,.motion-btn,.chips span,.bars i,.score .fg,.nl-hl,.mtab,.mtab-t,.f-ok,.faq summary svg{transition:none}
-  .btn:active,.motion-btn:active,.chips label:active span{transform:none}
-  .faq details::details-content{transition:none}
-  .motion-btn{display:none}
-}
-</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="preload" href="/fonts/funnel-display-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/michroma-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=6eda995b">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-anim')</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mk" viewBox="0 0 32 32">
-    <rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#0E1626" stroke="#2F81FF" stroke-opacity=".6" stroke-width="1.5"/>
-    <rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#2F81FF"/>
-    <path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#E9EEF6" stroke-width="2.4" stroke-linecap="round"/>
-    <path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#E9EEF6" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/>
-  </symbol>
   <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6 14.9 8.5l6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></symbol>
 </svg>
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="topnav" id="top">
-  <a class="logo" href="#top" aria-label="Favent Solutions, inicio">
-    <span class="sl" translate="no"><svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#0E1626" stroke="#2F81FF" stroke-opacity=".6" stroke-width="1.5"/><rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#2F81FF"/><path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#E9EEF6" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#E9EEF6" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sl-w">favent<i></i><b>solutions</b></span></span>
-  </a>
-  <nav class="nav-links" aria-label="Secciones">
+  <a class="logo" href="#top" aria-label="Favent Solutions, inicio"><span class="sl" translate="no"><svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#15181C" stroke="#C9A76B" stroke-opacity=".7" stroke-width="1.5"/><rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#C9A76B"/><path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#EEEBE5" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#EEEBE5" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sl-w">favent<i></i><b>solutions</b></span></span></a>
+  <nav class="nav-links" aria-label="Páginas">
     <span class="nl-hl" aria-hidden="true"></span>
-    <a href="#digitalizacion">Digitalización</a>
-    <a href="#piezas">Piezas</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#proceso">Cómo trabajamos</a>
-    <a href="#faq">Preguntas</a>
+    <a href="/webs/">Webs</a>
+    <a href="/sectores/">Sectores</a>
+    <a href="/proyectos/">Proyectos</a>
+    <a href="/piezas/">Piezas</a>
   </nav>
   <div class="nav-end">
     <a class="btn btn-sm btn-light" href="#contacto">Hablemos</a>
@@ -652,16 +41,33 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 
 <main id="main">
 
-
-  <!-- ===== Inicio ===== -->
   <section class="hero" aria-labelledby="h-hero">
-    <canvas class="mods" id="mods" aria-hidden="true"></canvas>
-    <div class="wrap hero-in">
-      <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
-      <p class="lead">QR y NFC en madera, metal, aluminio y PVC. Tarjetas, placas y cartas diseñadas con tu marca y conectadas a tu web o a tu software.</p>
-      <div class="hero-cta">
-        <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
-        <a class="btn btn-ghost" href="#piezas">Ver las piezas</a>
+    <div class="wrap hero-grid">
+      <div class="hero-in">
+        <h1 class="h1" id="h-hero" data-split>Digitalizamos tu empresa<span class="dot"></span></h1>
+        <p class="lead">QR y NFC en madera, metal, aluminio y PVC, conectados a tu web, a tus reservas y a tu software.</p>
+        <div class="hero-cta">
+          <a class="btn btn-sig" href="#contacto">Cuéntanos tu proyecto</a>
+          <a class="btn btn-ghost" href="/webs/">Ver webs</a>
+        </div>
+      </div>
+      <div class="piece" id="piece" data-mat="metal">
+        <div class="piece-dev" aria-hidden="true">
+          <div class="pq">
+            <span class="pq-brand">tu marca</span>
+            <svg class="pq-qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg>
+            <span class="pq-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a8.5 8.5 0 0 1 0 12"/><path d="M15 3.5a12 12 0 0 1 0 17"/></svg>Acerca el móvil o escanea</span>
+            <i class="pq-sheen"></i>
+          </div>
+          <div class="pq-base"></div>
+        </div>
+        <div class="mats" role="group" aria-label="Material de la pieza">
+          <button type="button" data-m="madera" aria-pressed="false"><i style="--c:#A97C53"></i>Madera</button>
+          <button type="button" data-m="metal" aria-pressed="true"><i style="--c:#C9A76B"></i>Metal</button>
+          <button type="button" data-m="aluminio" aria-pressed="false"><i style="--c:#C5C8CC"></i>Aluminio</button>
+          <button type="button" data-m="pvc" aria-pressed="false"><i style="--c:#F1EFE9"></i>PVC</button>
+        </div>
+        <span class="ex">Ilustración de ejemplo</span>
       </div>
     </div>
   </section>
@@ -763,263 +169,73 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <!-- ===== Digitalización ===== -->
-  <section class="band" id="digitalizacion" aria-labelledby="h-digi">
+  <section class="band" id="webs" aria-labelledby="h-webs">
     <div class="wrap">
       <div class="head">
-        <h2 class="h2" id="h-digi">Digitalizar es quitarle pasos a tu cliente<span class="dot"></span></h2>
-        <p class="lead">Que guarde tu contacto con un toque, que vea la carta al sentarse, que deje su reseña antes de salir. Hacemos las dos mitades: la pieza que toca y lo que se abre en su pantalla.</p>
+        <h2 class="h2" id="h-webs">Webs que reservan, cobran y llenan tu agenda<span class="dot"></span></h2>
+        <p class="lead">Desde una landing esencial hasta una web con reservas y pago de la señal. Nueve piezas que se suman según lo que necesite tu negocio.</p>
       </div>
-      <div class="plain">
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M13.5 10a3 3 0 0 1 0 4"/><path d="M16.5 8.5a6 6 0 0 1 0 7"/><path d="M6.5 14.5h3"/></svg>
-          <h3>Tu contacto, con un toque</h3>
-          <p>La tarjeta se queda contigo. Tus datos, tu web y tus redes se guardan en el móvil de la otra persona al acercarlo.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
-          <h3>Tu carta y tu catálogo, siempre al día</h3>
-          <p>Precios, platos y productos se actualizan cuando quieras y se ven al momento, en varios idiomas, sin volver a imprimir.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></svg>
-          <h3>Tus reseñas, reservas y pedidos</h3>
-          <p>Una placa en el mostrador lleva a tu ficha de Google; un QR en la mesa, a la reserva o al pedido. Todo acaba en tu web o en tu software.</p>
-        </article>
+      <div class="caps-3">
+        <figure class="cap"><a href="/webs/#pieza-1" aria-label="Landing esencial"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/sextante-d.webp" width="1200" height="750" alt="Portada de la web de Sextante Capital: «Estructuramos el capital que necesita tu próxima etapa»" loading="lazy" decoding="async"></div></a><figcaption><b style="font-weight:500;color:var(--ink)">Landing esencial</b><span class="tag tag-ok">Proyecto real</span><span class="u">sextantecapital.com</span></figcaption></figure>
+        <figure class="cap"><a href="/webs/#pieza-6" aria-label="Web con reservas"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/zafiro-sec-excursiones.webp" width="1200" height="750" alt="Sección «Elija su excursión» de Zafiro Boat, con tres excursiones" loading="lazy" decoding="async"></div></a><figcaption><b style="font-weight:500;color:var(--ink)">Web con reservas</b><span class="tag tag-ok">Proyecto real</span><span class="u">zafiroboat.com</span></figcaption></figure>
+        <figure class="cap"><a href="/webs/#pieza-7" aria-label="Reserva en un minuto"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/demo-sheet-d.webp" width="1200" height="750" alt="Demo de Lumen Boats: elección de día, hora y personas, con el resumen del pago" loading="lazy" decoding="async"></div></a><figcaption><b style="font-weight:500;color:var(--ink)">Reserva en un minuto</b><span class="tag">Demo</span><span class="u">negocio ficticio</span></figcaption></figure>
+      </div>
+      <div class="row-cta">
+        <a class="btn btn-light" href="/webs/">Ver las nueve piezas</a>
+        <a class="btn btn-ghost" href="/demo-reservas/">Probar la demo de reservas</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== Piezas ===== -->
+  <section class="band" id="sectores" aria-labelledby="h-sect">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-sect">Software para tu sector<span class="dot"></span></h2>
+        <p class="lead">Cada sector tiene sus problemas de siempre. Para cada uno, el producto que lo resuelve y lo que cambia en tiempo, control y ventas.</p>
+      </div>
+      <div class="srows">
+<a class="srow" href="/nautica/"><h3>Náutica</h3><div><p>Tu flota entera, en el móvil</p><small>15 productos: 9 ya funcionan y 6 a medida</small></div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<a class="srow" href="/restaurantes/"><h3>Restaurantes</h3><div><p>Tu carta, tu sala y tus pedidos, en el móvil</p><small>12 productos, todos a medida</small></div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<a class="srow" href="/alojamientos/"><h3>Alojamientos</h3><div><p>Tu recepción, en el móvil del huésped</p><small>12 productos: 4 ya funcionan y 8 a medida</small></div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<a class="srow" href="/transporte-de-vehiculos/"><h3>Transporte de vehículos</h3><div><p>Cada coche que mueves, controlado de la recogida a la factura</p><small>13 productos: 8 ya funcionan y 5 a medida</small></div><span class="go"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+</div>
+      <a class="more" href="/sectores/#mas">Ver los 30 sectores restantes</a>
+    </div>
+  </section>
+
+  <section class="band" id="proyectos" aria-labelledby="h-proj">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h2" id="h-proj">Proyectos reales<span class="dot"></span></h2>
+        <p class="lead">Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.</p>
+      </div>
+      <div class="caps-2">
+        <a class="pcard" href="/proyectos/#sextante-capital"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/sextante-d.webp" width="1200" height="750" alt="Portada de la web de Sextante Capital: «Estructuramos el capital que necesita tu próxima etapa»" loading="lazy" decoding="async"></div><div class="pcard-t"><h3 translate="no">Sextante Capital</h3><p>Landing esencial</p></div></a>
+        <a class="pcard" href="/proyectos/#north-luxury-transfers"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/northlux-d.webp" width="1200" height="750" alt="Portada de North Luxury Transfers: «Tu chófer privado en Mallorca», con botones de reservar y de WhatsApp" loading="lazy" decoding="async"></div><div class="pcard-t"><h3 translate="no">North Luxury Transfers</h3><p>Landing profesional y páginas para Google</p></div></a>
+        <a class="pcard" href="/proyectos/#zafiro-boat"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/zafiro-d.webp" width="1200" height="750" alt="Portada de Zafiro Boat, con los botones «Reservar» y «Ver excursiones»" loading="lazy" decoding="async"></div><div class="pcard-t"><h3 translate="no">Zafiro Boat</h3><p>Web con reservas</p></div></a>
+        <a class="pcard" href="/proyectos/#favent"><div class="cap-d"><div class="cap-bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="/img/cap/favent-d.webp" width="1200" height="750" alt="Portada de favent.app: «Connecting businesses»" loading="lazy" decoding="async"></div><div class="pcard-t"><h3 translate="no">favent.app</h3><p>Landing de producto</p></div></a>
+      </div>
+      <div class="row-cta"><a class="btn btn-light" href="/proyectos/">Ver los proyectos</a></div>
+    </div>
+  </section>
+
   <section class="band" id="piezas" aria-labelledby="h-piezas">
     <div class="wrap">
       <div class="head">
         <h2 class="h2" id="h-piezas">Piezas físicas con acabado premium<span class="dot"></span></h2>
-        <p class="lead">Es lo primero que tu cliente ve y toca de tu negocio digital. Por eso diseñamos cada pieza como parte de tu marca y la fabricamos en madera, metal, aluminio o PVC, en lugar de pegar un QR genérico en la pared.</p>
+        <p class="lead">Tarjetas, placas y cartas con QR y NFC, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC. Es lo primero que tu cliente ve y toca de tu negocio digital.</p>
       </div>
-
       <ul class="shots">
-        <li><figure><img src="img/ref-qr-madera.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Dos piezas de madera con un código QR grabado, sobre la mesa de una terraza junto a una lámpara dorada"><figcaption>QR en madera, en la mesa de una terraza</figcaption></figure></li>
-        <li><figure><img src="img/ref-qr-metal.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Tarjeta con un código QR apoyada en un soporte metálico dorado, en la mesa de un restaurante"><figcaption>Carta con QR sobre un soporte metálico</figcaption></figure></li>
-        <li><figure><img src="img/ref-soporte.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Placa negra de sobremesa encajada en una base de madera clara"><figcaption>Placa de sobremesa con base de madera</figcaption></figure></li>
-        <li><figure><img src="img/ref-tarjeta.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Unas manos sostienen una tarjeta de visita negra mate"><figcaption>Tarjeta de visita en negro mate</figcaption></figure></li>
+        <li><figure><img src="/img/ref-qr-madera.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Dos piezas de madera con un código QR grabado, sobre la mesa de una terraza junto a una lámpara dorada"><figcaption>QR en madera, en la mesa de una terraza</figcaption></figure></li>
+        <li><figure><img src="/img/ref-qr-metal.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Tarjeta con un código QR apoyada en un soporte metálico dorado, en la mesa de un restaurante"><figcaption>Carta con QR sobre un soporte metálico</figcaption></figure></li>
+        <li><figure><img src="/img/ref-soporte.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Placa negra de sobremesa encajada en una base de madera clara"><figcaption>Placa de sobremesa con base de madera</figcaption></figure></li>
+        <li><figure><img src="/img/ref-tarjeta.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Unas manos sostienen una tarjeta de visita negra mate"><figcaption>Tarjeta de visita en negro mate</figcaption></figure></li>
       </ul>
-      <p class="ex shots-ex">Fotos de referencia, de Pexels y Unsplash. Las tuyas llevarán tu marca.</p>
-
-      <article class="card wide">
-        <div class="wide-copy">
-          <h3>Tarjetas de visita NFC</h3>
-          <p>Una sola tarjeta, diseñada con tu marca. No se reparte: se acerca al móvil y tu contacto, tu web y tus redes quedan guardados.</p>
-          <ul class="list">
-            <li>Tu logotipo, tus colores y tu tipografía en las dos caras</li>
-            <li>Código QR en el reverso, para quien no tenga NFC</li>
-            <li>Cambias tus datos cuando quieras, sin pedir otra tarjeta</li>
-          </ul>
-        </div>
-        <div class="pz-fig">
-          <div class="shelf" aria-hidden="true">
-            <div class="pz pz-l vc vc-b">
-              <div class="vc-bt"><b>Tu Marca</b><span class="pz-m">tumarca.com</span></div>
-              <div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
-            </div>
-            <div class="pz pz-d vc vc-f">
-              <div class="vc-top"><b>Tu Marca</b><svg class="pz-wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
-              <div class="vc-id"><b>Tu nombre</b><span class="pz-m">Tu cargo</span></div>
-            </div>
-          </div>
-          <span class="ex">Ilustración de ejemplo</span>
-        </div>
-      </article>
-
-      <div class="grid g-2">
-        <article class="card">
-          <div class="pz-fig">
-            <div class="shelf tbl" aria-hidden="true">
-              <div class="pz pz-d pz-std rv">
-                <b>Tu Marca</b>
-                <span class="rv-st"><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg><svg viewBox="0 0 24 24"><use href="#star"/></svg></span>
-                <div class="rv-t"><b>¿Qué tal todo?</b><span class="pz-m">Deja tu reseña en Google</span></div>
-                <div class="rv-b"><div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div><svg class="pz-wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg></div>
-              </div>
-              <div class="pz pz-l stk"><svg class="pz-wv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M12 5a9.5 9.5 0 0 1 0 14"/><path d="M5 10a2.6 2.6 0 0 1 0 4"/></svg><b>Tu reseña, con un toque</b></div>
-            </div>
-            <span class="ex">Ilustración de ejemplo</span>
-          </div>
-          <h3>Placas de reseñas</h3>
-          <p>Para el mostrador o la mesa, a juego con tu local. El cliente acerca el móvil o escanea el QR y llega directo a dejar su reseña en Google. También en pegatina, para la puerta o el escaparate.</p>
-        </article>
-        <article class="card">
-          <div class="pz-fig">
-            <div class="shelf tbl" aria-hidden="true">
-              <div class="pz pz-l pz-std mn">
-                <b>Tu Marca</b>
-                <div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
-                <span>Escanea la carta</span>
-                <small class="pz-m"><i>ES</i><i>EN</i><i>DE</i><i>FR</i></small>
-              </div>
-              <div class="pz pz-d tg">
-                <span class="tg-h"></span>
-                <b>Tu Marca</b>
-                <div class="pz-qr"><svg class="qr-svg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
-                <span class="pz-m">Ver la ficha</span>
-              </div>
-            </div>
-            <span class="ex">Ilustración de ejemplo</span>
-          </div>
-          <h3>Cartas y catálogos QR</h3>
-          <p>El QR, integrado en el diseño de tu carta, tu catálogo o la etiqueta de tu producto. El contenido, siempre al día y en varios idiomas, sin volver a imprimir.</p>
-        </article>
-      </div>
-
-      <div class="plain p-4">
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8.5 16 3.5-8 3.5 8M9.8 13.5h4.4"/></svg>
-          <h3>Diseñadas con tu marca</h3>
-          <p>Tu logotipo, tus colores y tu tipografía, en madera, metal, aluminio o PVC. Ves el diseño antes de que fabriquemos nada.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h11"/><path d="m11 7 5 5-5 5"/><path d="M20 5v14"/></svg>
-          <h3>Hechas de principio a fin</h3>
-          <p>Diseñamos la pieza, la fabricamos, la programamos y la conectamos a tu web o a tu software.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.5 4M20 20v-3.5h-3.5"/></svg>
-          <h3>Actualizables</h3>
-          <p>Con enlaces dinámicos cambias el destino sin volver a fabricar la pieza, y ves cuántos toques y escaneos recibe.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-          <h3>Para cualquier móvil</h3>
-          <p>NFC y código QR en la misma pieza. Funciona con iPhone y Android, sin instalar apps.</p>
-        </article>
-      </div>
+      <p class="ex shots-ex" style="margin-bottom:0">Fotos de referencia, de Pexels y Unsplash. Las tuyas llevarán tu marca.</p>
+      <div class="row-cta"><a class="btn btn-light" href="/piezas/">Ver las piezas</a></div>
     </div>
   </section>
 
-  <!-- ===== Frase grande ===== -->
-  <section class="statement" aria-label="Por qué cuidamos las piezas">
-    <div class="wrap">
-      <p class="sr">La primera impresión de tu negocio digital sigue siendo física: la tarjeta que entregas, la placa del mostrador, la carta de la mesa.</p>
-      <p class="st-txt" id="st" aria-hidden="true">La primera impresión de tu negocio digital sigue siendo física: la tarjeta que entregas, la placa del mostrador, la carta de la mesa.</p>
-    </div>
-  </section>
-
-  <!-- ===== Servicios ===== -->
-  <section class="band" id="servicios" aria-labelledby="h-serv">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="h-serv">Y detrás de cada pieza, lo digital<span class="dot"></span></h2>
-        <p class="lead">Una pieza cuidada pierde su valor si lo que abre es lento o está desactualizado. Por eso hacemos también lo que hay al otro lado: la web, la app o el software de tu negocio.</p>
-      </div>
-
-      <div class="grid g-2">
-        <article class="card">
-          <h3>Webs con reservas y base de datos</h3>
-          <p>Tu cliente reserva mesa, pide cita o alquila sin llamarte. La web consulta la disponibilidad real y guarda cada reserva en tu base de datos.</p>
-          <div class="vis">
-            <div class="mini" aria-hidden="true">
-              <div class="mini-bar"><i></i><i></i><i></i><span>www.tumarca.com/citas</span></div>
-              <div class="mini-in bk">
-                <b class="bk-h">Pide tu cita</b>
-                <div class="bk-ch"><i class="on">Fisioterapia</i><i>Osteopatía</i><i>Pilates</i></div>
-                <div class="bk-ch mono"><i>Lun 9</i><i>Mar 10</i><i class="on">Mié 11</i><i>Jue 12</i><i>Vie 13</i></div>
-                <div class="bk-ch mono"><i>09:00</i><i class="no">09:45</i><i class="on">10:30</i><i>11:15</i><i class="no">12:00</i><i>16:30</i></div>
-                <div class="bk-f"><span>Miércoles 11, a las 10:30</span><b>Confirmar cita</b></div>
-              </div>
-            </div>
-            <span class="ex">Vista de ejemplo</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Software a medida</h3>
-          <p>Paneles y herramientas internas hechas para tu forma de trabajar: reservas, pedidos, stock, clientes y pagos, con los datos al momento.</p>
-          <div class="vis">
-            <div class="mini" aria-hidden="true">
-              <div class="mini-bar"><i></i><i></i><i></i><span>panel.tuempresa.com</span></div>
-              <div class="mini-in">
-                <div class="kpis">
-                  <div class="kpi"><span>Pedidos</span><b>1.284</b><em>+12&nbsp;%</em></div>
-                  <div class="kpi"><span>Ingresos</span><b>48,2k&nbsp;€</b><em>+8&nbsp;%</em></div>
-                  <div class="kpi"><span>Clientes</span><b>312</b><em>+5&nbsp;%</em></div>
-                </div>
-                <div class="bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:63%"></i><i style="--h:58%"></i><i style="--h:74%"></i><i class="on" style="--h:92%"></i></div>
-              </div>
-            </div>
-            <span class="ex">Vista de ejemplo</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="grid g-2">
-        <article class="card">
-          <h3>Landings</h3>
-          <p>Una sola página para una campaña, un producto o una apertura, con un único objetivo: que te dejen su contacto, reserven o compren. Se abre desde un QR, un anuncio o tus redes.</p>
-          <div class="vis">
-            <div class="mini" aria-hidden="true">
-              <div class="mini-bar"><i></i><i></i><i></i><span>www.tumarca.com/apertura</span></div>
-              <div class="mini-in">
-                <div class="ld"><b>Abrimos el 3 de mayo.</b><span>Déjanos tu email y te guardamos sitio en la inauguración.</span><div class="ld-f"><i>tu@email.com</i><b>Avísame</b></div></div>
-                <div class="kpis">
-                  <div class="kpi"><span>Visitas</span><b>1.940</b></div>
-                  <div class="kpi"><span>Apuntados</span><b>128</b></div>
-                  <div class="kpi"><span>Desde el QR</span><b>61&nbsp;%</b></div>
-                </div>
-              </div>
-            </div>
-            <span class="ex">Vista de ejemplo</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Webs corporativas y tiendas online</h3>
-          <p>Webs rápidas, accesibles y fáciles de encontrar en Google, con tu catálogo, tus pagos y tu marca, preparadas para móvil desde el primer día.</p>
-          <div class="vis">
-            <div class="mini" aria-hidden="true">
-              <div class="mini-bar"><i></i><i></i><i></i><span>www.tumarca.com</span></div>
-              <div class="mini-in">
-                <div class="web-hero"><b>Tu tienda, siempre abierta.</b><i></i><i></i></div>
-                <div class="scores">
-                  <div class="score"><div><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="--o:0"/></svg><b>100</b></div><span>Rendimiento</span></div>
-                  <div class="score"><div><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="--o:0"/></svg><b>100</b></div><span>Accesibilidad</span></div>
-                  <div class="score"><div><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="--o:3.4"/></svg><b>97</b></div><span>Buenas prácticas</span></div>
-                  <div class="score"><div><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" style="--o:0"/></svg><b>100</b></div><span>SEO</span></div>
-                </div>
-              </div>
-            </div>
-            <span class="ex">Vista de ejemplo</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="plain">
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-          <h3>Apps y PWA</h3>
-          <p>Aplicaciones que se instalan desde el navegador o desde las tiendas, con notificaciones, modo sin conexión y acceso seguro.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5"/><path d="M15.5 18H10a4 4 0 0 1-4-4V8.5"/></svg>
-          <h3>Integraciones y automatización</h3>
-          <p>Conectamos tus herramientas: pagos con Stripe, facturación, CRM, calendarios y APIs. Menos trabajo manual, menos errores.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3>Mantenimiento y soporte</h3>
-          <p>Alojamiento, copias de seguridad, actualizaciones y mejoras continuas. Tu proyecto sigue funcionando y creciendo después del lanzamiento.</p>
-        </article>
-      </div>
-
-      <div class="stack-in">
-        <h3 class="stack-t">Con lo que construimos</h3>
-        <ul class="stack-l" translate="no">
-          <li>Next.js</li><li>React</li><li>TypeScript</li><li>Node.js</li><li>Supabase</li><li>PostgreSQL</li><li>Stripe</li><li>PWA</li><li>NFC NTAG</li><li translate="yes">QR dinámico</li><li>APIs REST</li><li>Vercel</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Favent ===== -->
   <section class="band" id="favent" aria-labelledby="h-prod">
     <div class="wrap">
       <div class="head">
@@ -1067,7 +283,6 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <!-- ===== Proceso ===== -->
   <section class="band" id="proceso" aria-labelledby="h-proc">
     <div class="wrap">
       <div class="head">
@@ -1086,7 +301,6 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <!-- ===== Preguntas ===== -->
   <section class="band" id="faq" aria-labelledby="h-faq">
     <div class="wrap split">
       <div class="split-head">
@@ -1133,13 +347,12 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
     </div>
   </section>
 
-  <!-- ===== Contacto ===== -->
   <section class="band" id="contacto" aria-labelledby="h-final">
     <div class="wrap split">
       <div class="split-head">
         <h2 class="h2" id="h-final">Hablemos de tu proyecto<span class="dot"></span></h2>
         <p class="lead">Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.</p>
-        <p class="contact-alt">¿Prefieres escribirnos directamente? <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>
+        <p class="contact-alt">¿Prefieres escribirnos directamente? <a href="https://wa.me/34633952154" target="_blank" rel="noopener">WhatsApp +34 633 952 154<span class="sr"> (se abre en otra pestaña)</span></a> o <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>
       </div>
       <form class="form" id="form" novalidate>
         <div class="f-row">
@@ -1174,239 +387,34 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="ft">
       <div class="ft-brand">
-        <a class="logo" href="#top" aria-label="Favent Solutions, volver arriba"><span class="sl" translate="no"><svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#0E1626" stroke="#2F81FF" stroke-opacity=".6" stroke-width="1.5"/><rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#2F81FF"/><path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#E9EEF6" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#E9EEF6" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sl-w">favent<i></i><b>solutions</b></span></span></a>
-        <p>Digitalizamos tu empresa. QR y NFC en madera, metal, aluminio y PVC.</p>
+        <a class="logo" href="#top" aria-label="Favent Solutions, volver arriba"><span class="sl" translate="no"><svg class="sl-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#15181C" stroke="#C9A76B" stroke-opacity=".7" stroke-width="1.5"/><rect class="md" x="8" y="18" width="6" height="6" rx="1.3" fill="#C9A76B"/><path class="w1" d="M8 13a11 11 0 0 1 11 11" fill="none" stroke="#EEEBE5" stroke-width="2.4" stroke-linecap="round"/><path class="w2" d="M8 7.5a16.5 16.5 0 0 1 16.5 16.5" fill="none" stroke="#EEEBE5" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sl-w">favent<i></i><b>solutions</b></span></span></a>
+        <p>Digitalizamos tu empresa. Webs, software y piezas con QR y NFC en madera, metal, aluminio y PVC.</p>
       </div>
       <div>
-        <h2 class="ft-h">Piezas</h2>
-        <ul><li><a href="#piezas">Tarjetas NFC</a></li><li><a href="#piezas">Placas de reseñas</a></li><li><a href="#piezas">Cartas QR</a></li></ul>
+        <h2 class="ft-h">Webs</h2>
+        <ul><li><a href="/webs/">Landings</a></li><li><a href="/webs/#reservas">Webs con reservas</a></li><li><a href="/demo-reservas/">Demo de reservas</a></li><li><a href="/proyectos/">Proyectos reales</a></li></ul>
       </div>
       <div>
-        <h2 class="ft-h">Servicios</h2>
-        <ul><li><a href="#digitalizacion">Digitalización</a></li><li><a href="#servicios">Webs y tiendas</a></li><li><a href="#servicios">Software a medida</a></li><li><a href="#servicios">Apps y PWA</a></li></ul>
+        <h2 class="ft-h">Sectores</h2>
+        <ul><li><a href="/nautica/">Náutica</a></li><li><a href="/restaurantes/">Restaurantes</a></li><li><a href="/alojamientos/">Alojamientos</a></li><li><a href="/transporte-de-vehiculos/">Transporte de vehículos</a></li><li><a href="/sectores/#mas">Más sectores</a></li></ul>
       </div>
       <div>
         <h2 class="ft-h">Empresa</h2>
-        <ul><li><a href="https://www.favent.app" target="_blank" rel="noopener" translate="no">Favent<span class="sr" translate="yes"> (se abre en otra pestaña)</span></a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li><li><a href="mailto:info@favent.es">info@favent.es</a></li></ul>
+        <ul><li><a href="/piezas/">Piezas NFC y QR</a></li><li><a href="https://www.favent.app" target="_blank" rel="noopener" translate="no">Favent<span class="sr" translate="yes"> (se abre en otra pestaña)</span></a></li><li><a href="#contacto">Contacto</a></li><li><a href="https://wa.me/34633952154" target="_blank" rel="noopener">WhatsApp +34 633 952 154<span class="sr"> (se abre en otra pestaña)</span></a></li><li><a href="mailto:info@favent.es">info@favent.es</a></li></ul>
       </div>
     </div>
     <div class="ft-bot"><span>© <span id="yr">2026</span> Favent Solutions</span><span>Hecho en casa, como todo lo que hacemos.</span></div>
   </div>
 </footer>
 
-<nav class="mtab off" aria-label="Secciones">
+<nav class="mtab off" aria-label="Páginas">
   <span class="mtab-t" aria-hidden="true"></span>
-  <a href="#piezas">Piezas</a>
-  <a href="#servicios">Servicios</a>
-  <a href="#proceso">Proceso</a>
+  <a href="/webs/">Webs</a>
+  <a href="/sectores/">Sectores</a>
+  <a href="/proyectos/">Proyectos</a>
   <a href="#contacto">Contacto</a>
 </nav>
 
-<script>
-(function(){
-  var d=document, root=d.documentElement;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce) root.classList.add('js-anim');
-  var yr=d.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
-  var stage=d.getElementById('stage');
-
-  /* Titular que entra palabra a palabra (solo el del inicio) */
-  if(!reduce){
-    d.querySelectorAll('[data-split]').forEach(function(el){
-      var i=0, nodes=[].slice.call(el.childNodes);
-      nodes.forEach(function(n){
-        if(n.nodeType!==3) return;
-        var frag=d.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(function(part){
-          if(!part) return;
-          if(/^\s+$/.test(part)){frag.appendChild(d.createTextNode(part));return;}
-          var w=d.createElement('span'); w.className='ww';
-          var c=d.createElement('i'); c.style.setProperty('--i',i++); c.textContent=part; w.appendChild(c); frag.appendChild(w);
-        });
-        el.replaceChild(frag,n);
-      });
-    });
-  }
-
-  /* Entrada: titular y escenario, en cuanto la tipografía está lista (sin pantalla de carga) */
-  var started=false;
-  function start(){
-    if(started) return; started=true;
-    var h=d.querySelector('.hero [data-split]'); if(h) h.classList.add('wgo');
-    if(stage){ setTimeout(function(){ stage.classList.add('in'); if(!reduce) setTimeout(function(){ stage.classList.add('play'); },1100); },150); }
-  }
-  if(reduce){ start(); }
-  else {
-    if(d.fonts && d.fonts.ready) d.fonts.ready.then(start);
-    setTimeout(start,500);
-  }
-
-  /* Las pantallas de ejemplo «se encienden» al verse (barras y puntuaciones) */
-  var io=('IntersectionObserver' in window)? new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:.25}) : null;
-  d.querySelectorAll('.vis').forEach(function(el){ if(io) io.observe(el); else el.classList.add('in'); });
-
-  /* El bucle del escenario se para cuando no se ve */
-  if(stage && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ stage.classList.toggle('off',!es[0].isIntersecting); }).observe(stage);
-  }
-
-  /* Códigos QR decorativos (patrón con esquinas de QR; no es un código real) */
-  function qr(svg,seed){
-    var n=25, s=seed, out='';
-    function rnd(){ s=(s*9301+49297)%233280; return s/233280; }
-    function finder(x,y){ return '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#1E2226"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#1E2226"/>'; }
-    function inF(x,y){ return (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9); }
-    for(var y=0;y<n;y++) for(var x=0;x<n;x++){ if(inF(x,y)) continue; if(rnd()>.52) out+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'; }
-    svg.innerHTML='<rect width="25" height="25" fill="#fff"/><g fill="#1E2226">'+out+'</g>'+finder(0,0)+finder(n-7,0)+finder(0,n-7)+'<rect x="16" y="16" width="5" height="5" fill="#1E2226"/><rect x="17" y="17" width="3" height="3" fill="#fff"/><rect x="18" y="18" width="1" height="1" fill="#1E2226"/>';
-  }
-  d.querySelectorAll('.qr-svg').forEach(function(s,i){ qr(s,7+i*31); });
-
-  /* Campo de módulos del inicio: una rejilla de cuadraditos que se encienden en azul, como un QR.
-     Solo se dibuja mientras se ve, con la pestaña activa y sin pausar. */
-  var cv=d.getElementById('mods'), modsOn=true, kick=function(){};
-  if(cv && cv.getContext){
-    var ctx=cv.getContext('2d'), cell=26, sz=3, cols=0, rows=0, cells=[], dpr=1, vis=true, last=0, raf=0, lastW=-1;
-    function size(){
-      var w=cv.clientWidth, h=cv.clientHeight;
-      if(w===lastW) return; lastW=w;
-      dpr=Math.min(2,window.devicePixelRatio||1);
-      cv.width=w*dpr; cv.height=h*dpr;
-      cols=Math.ceil(w/cell); rows=Math.ceil(h/cell); cells=[];
-      for(var i=0;i<cols*rows;i++) cells.push({v:Math.random()<.06? Math.random():0, t:0});
-      draw();
-    }
-    function draw(){
-      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cv.width,cv.height);
-      var ox=(cv.clientWidth-cols*cell)/2;
-      for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){
-        var c=cells[y*cols+x], px=ox+x*cell+(cell-sz)/2, py=y*cell+(cell-sz)/2;
-        if(c.v>0.02){ var a=c.v; ctx.fillStyle='rgba(47,129,255,'+(a*.95).toFixed(3)+')'; var e=sz+a*3; ctx.fillRect(px-(e-sz)/2,py-(e-sz)/2,e,e); }
-        else { ctx.fillStyle='rgba(255,255,255,.07)'; ctx.fillRect(px,py,sz,sz); }
-      }
-    }
-    function step(ts){
-      raf=0;
-      if(!vis || !modsOn || d.hidden) return;
-      if(ts-last>50){
-        last=ts;
-        for(var k=0;k<3;k++){ var c=cells[(Math.random()*cells.length)|0]; if(c){ c.t=1; } }
-        for(var i=0;i<cells.length;i++){ var q=cells[i]; if(q.t>0){ q.v=Math.min(1,q.v+.18); if(q.v>=1) q.t=0; } else if(q.v>0){ q.v*=.94; if(q.v<.02) q.v=0; } }
-        draw();
-      }
-      raf=requestAnimationFrame(step);
-    }
-    kick=function(){ if(!reduce && !raf && vis && modsOn && !d.hidden) raf=requestAnimationFrame(step); };
-    size();
-    var rs=0; window.addEventListener('resize',function(){ if(rs) return; rs=requestAnimationFrame(function(){ rs=0; size(); }); });
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis=es[0].isIntersecting; kick(); }).observe(cv);
-    d.addEventListener('visibilitychange',kick);
-    kick();
-  }
-
-  /* Botón de pausa: para el bucle del escenario y el campo de módulos */
-  var mb=d.querySelector('.motion-btn');
-  if(mb && stage) mb.addEventListener('click',function(){
-    var p=mb.getAttribute('aria-pressed')!=='true';
-    mb.setAttribute('aria-pressed',p); stage.classList.toggle('paused',p); modsOn=!p; kick();
-  });
-
-  /* Frase que se enciende con el scroll */
-  var st=d.getElementById('st'), words=[], lit=-1;
-  if(st){
-    var txt=st.textContent; st.textContent='';
-    txt.split(' ').forEach(function(w){ var s=d.createElement('span'); s.className='w'; s.textContent=w; st.appendChild(s); st.appendChild(d.createTextNode(' ')); words.push(s); });
-    if(reduce) words.forEach(function(w){w.classList.add('on')});
-  }
-
-  /* Línea de los pasos y sección actual del menú */
-  var steps=d.getElementById('steps'), fill=steps?steps.querySelector('.steps-line i'):null, line=steps?steps.querySelector('.steps-line'):null;
-  var lis=steps?[].slice.call(steps.querySelectorAll('.steps > li')):[];
-  var narrow=window.matchMedia('(max-width: 960px)');
-  var navA=[].slice.call(d.querySelectorAll('.nav-links a')), navS=navA.map(function(a){ return d.querySelector(a.getAttribute('href')); }), navCur=-2;
-  function fitLine(){
-    if(!line||!lis.length) return;
-    line.style.bottom = narrow.matches ? (lis[lis.length-1].offsetHeight-24)+'px' : '';
-  }
-  function onScroll(){
-    var vh=window.innerHeight;
-    if(st && !reduce){
-      var r=st.getBoundingClientRect(), p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.45)));
-      var k=Math.round(p*words.length);
-      if(k!==lit){ lit=k; words.forEach(function(w,i){ w.classList.toggle('on',i<k); }); }
-    }
-    if(steps){
-      var r2=steps.getBoundingClientRect(), p2=Math.min(1,Math.max(0,(vh*.75-r2.top)/(r2.height*.9)));
-      if(reduce) p2=1;
-      if(fill) fill.style.transform=(narrow.matches?'scaleY(':'scaleX(')+p2.toFixed(3)+')';
-      lis.forEach(function(li,i){ li.classList.toggle('on', p2>0 && p2 >= (lis.length>1? i/(lis.length-1) : 0) - .001); });
-    }
-    var cur=-1; navS.forEach(function(s,i){ if(s && s.getBoundingClientRect().top < vh*.45) cur=i; });
-    var ct=d.getElementById('contacto'); if(ct && ct.getBoundingClientRect().top < vh*.45) cur=-1;
-    if(cur!==navCur){ navCur=cur; navA.forEach(function(a,i){ if(i===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); }); }
-  }
-  var tick=false; window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ onScroll(); tick=false; }); } },{passive:true});
-  window.addEventListener('resize',function(){ fitLine(); onScroll(); }); fitLine(); onScroll();
-
-  /* Resalte que se desliza en el menú */
-  var nav=d.querySelector('.nav-links'), hl=d.querySelector('.nl-hl');
-  if(nav&&hl){
-    var shown=false;
-    function moveTo(a){ var r=a.getBoundingClientRect(), nr=nav.getBoundingClientRect(); if(!shown){hl.classList.add('jump');} hl.style.width=r.width+'px'; hl.style.transform='translateX('+(r.left-nr.left)+'px)'; if(!shown){ hl.offsetWidth; hl.classList.remove('jump'); shown=true;} hl.classList.add('on'); }
-    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('mouseenter',function(){moveTo(a)}); a.addEventListener('focus',function(){moveTo(a)}); });
-    nav.addEventListener('mouseleave',function(){ hl.classList.remove('on'); shown=false; });
-    nav.addEventListener('focusout',function(e){ if(!nav.contains(e.relatedTarget)){ hl.classList.remove('on'); shown=false; } });
-  }
-
-  /* Barra de secciones del móvil */
-  var mtab=d.querySelector('.mtab');
-  if(mtab){
-    var links=[].slice.call(mtab.querySelectorAll('a')), pill=mtab.querySelector('.mtab-t'), secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
-    var contact=d.getElementById('contacto'), hero=d.querySelector('.hero'), mt=false;
-    function upd(){
-      mt=false;
-      if(getComputedStyle(mtab).display==='none') return;
-      var cur=-1; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top < window.innerHeight*.5) cur=i; });
-      links.forEach(function(a,i){ if(i===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-      if(cur>=0){ var a=links[cur]; pill.style.opacity=1; pill.style.width=a.offsetWidth+'px'; pill.style.transform='translateX('+a.offsetLeft+'px)'; } else { pill.style.opacity=0; }
-      var cr=contact.getBoundingClientRect(), hr=hero.getBoundingClientRect();
-      /* Se esconde en el inicio y al llegar al formulario, para no tapar sus campos */
-      mtab.classList.toggle('off', cr.top < window.innerHeight*.8 || hr.bottom > window.innerHeight*.3);
-    }
-    window.addEventListener('scroll',function(){ if(!mt){ mt=true; requestAnimationFrame(upd); } },{passive:true}); window.addEventListener('resize',upd); upd();
-  }
-
-  /* Formulario: abre un email ya escrito (la web es estática, sin servidor) */
-  var CONTACT='info@favent.es';
-  var form=d.getElementById('form');
-  if(form){
-    var err=d.getElementById('f-err'), ok=d.getElementById('f-ok');
-    var checks=[
-      {el:form.nombre, msg:d.getElementById('e-name'), test:function(v){ return v? '' : 'Escribe tu nombre.'; }},
-      {el:form.email, msg:d.getElementById('e-mail'), test:function(v){ return !v? 'Escribe tu email para que podamos responderte.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)? '' : 'Revisa el email: debe tener este formato, ana@empresa.com.'; }},
-      {el:form.mensaje, msg:d.getElementById('e-msg'), test:function(v){ return v? '' : 'Cuéntanos un poco tu proyecto.'; }}
-    ];
-    function check(c){
-      var m=c.test(c.el.value.trim());
-      c.msg.textContent=m; c.msg.hidden=!m;
-      if(m) c.el.setAttribute('aria-invalid','true'); else c.el.removeAttribute('aria-invalid');
-      return !m;
-    }
-    checks.forEach(function(c){ c.el.addEventListener('input',function(){ if(c.el.hasAttribute('aria-invalid')) check(c); }); });
-    form.addEventListener('submit',function(e){
-      e.preventDefault();
-      err.textContent=''; ok.hidden=true;
-      var bad=null; checks.forEach(function(c){ if(!check(c) && !bad) bad=c; });
-      if(bad){ err.textContent='Revisa los campos marcados. '+bad.msg.textContent; bad.el.focus(); return; }
-      var name=form.nombre.value.trim(), mail=form.email.value.trim(), msg=form.mensaje.value.trim(), co=form.empresa.value.trim();
-      var tipos=[].slice.call(form.querySelectorAll('input[name="tipo"]:checked')).map(function(i){return i.value});
-      var body='Nombre: '+name+'\nEmail: '+mail+(co?'\nEmpresa: '+co:'')+(tipos.length?'\nNecesito: '+tipos.join(', '):'')+'\n\n'+msg;
-      window.location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Nuevo proyecto — '+name)+'&body='+encodeURIComponent(body);
-      ok.textContent='Hemos abierto tu programa de correo con el mensaje listo. Solo tienes que enviarlo.'; ok.hidden=false;
-    });
-  }
-})();
-</script>
+<script src="/assets/site.js?v=2fd987bd"></script>
 </body>
 </html>
