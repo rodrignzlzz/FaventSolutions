@@ -167,16 +167,15 @@
     var send=d.getElementById('f-send'), fail=d.getElementById('f-fail'), done=d.getElementById('f-done');
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function lower(n){ return /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(n)? n.charAt(0).toLowerCase()+n.slice(1) : n; }
-    function chip(group,v,ok){ return '<label><input type="checkbox" name="'+group+'" value="'+esc(v)+'"><span>'+esc(v)+(ok?'<i class="f-ok-m" aria-hidden="true"></i><em class="sr"> (ya funciona)</em>':'')+'</span></label>'; }
+    function chip(group,v){ return '<label><input type="checkbox" name="'+group+'" value="'+esc(v)+'"><span>'+esc(v)+'</span></label>'; }
     function card(v,t){ return '<label class="f-card"><input type="checkbox" name="empezar" value="'+esc(v)+'"><span><b>'+esc(v)+'</b><small>'+esc(t)+'</small></span></label>'; }
     function grp(title,inner,extra,cls){ return '<fieldset class="f-grp"><legend class="f-leg">'+title+'</legend>'+(extra||'')+'<div class="'+(cls||'chips')+'">'+inner+'</div></fieldset>'; }
     function render(){
       var x=byId[sel.value]; if(!x) return;
       var keep={}; [].forEach.call(form.querySelectorAll('input[name="web"]:checked,input[name="piezas"]:checked'),function(i){ keep[i.name+'|'+i.value]=1; });
-      var start=x.start||D.start, hasOk=x.soft.some(function(p){ return p[1]; });
+      var start=x.start||D.start;
       var h=grp('Por dónde empezar',start.map(function(p){ return card(p[0],p[1]); }).join(''),'','f-cards');
-      h+=grp(x.g===2?'Software':'Software para '+esc(lower(x.n)),x.soft.map(function(p){ return chip('software',p[0],p[1]); }).join(''),
-        hasOk?'<p class="f-hint"><i class="f-ok-m" aria-hidden="true"></i>Ya funciona: está hecho y se puede usar ya. El resto, a medida.</p>':'');
+      h+=grp(x.g===2?'Software':'Software para '+esc(lower(x.n)),x.soft.map(function(p){ return chip('software',p[0]); }).join(''));
       h+=grp('Tu web',D.web.map(function(v){ return chip('web',v); }).join(''));
       h+=grp('Piezas con QR y NFC',D.piezas.map(function(v){ return chip('piezas',v); }).join(''));
       pick.innerHTML='<div class="f-groups">'+h+'</div>';

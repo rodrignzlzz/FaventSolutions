@@ -447,7 +447,7 @@ def form_data():
             if n.lower().startswith('landing') or n.lower() in seen:
                 continue
             seen.add(n.lower())
-            out.append([n, 1 if ok else 0])
+            out.append([n, 0])  # sin marca de «ya funciona»: el dueño no la quiere en la web (6 dic 2026)
         return out
     sec = []
     for key, path, short, _para, _pdf in SECT:
