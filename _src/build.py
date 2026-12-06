@@ -79,7 +79,7 @@ SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
 # Los PDF de pdf/ los genera _src/pdfs.py con este mismo catálogo.
 PDF_WEBS = ('Favent-Solutions-Webs.pdf', 'Webs: las nueve piezas, con capturas de proyectos reales')
 PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Más sectores: 30 sectores, paso a paso')
-PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas, con sus capturas')
+PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas y un software a medida, con sus capturas')
 PDF_PIEZAS = ('Favent-Solutions-Piezas.pdf', 'Piezas: tarjetas NFC, placas de reseñas y cartas con QR')
 PDFS_SECT = [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
 PDFS = [PDF_WEBS] + PDFS_SECT + [PDF_PROJ, PDF_PIEZAS]
