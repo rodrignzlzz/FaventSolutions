@@ -824,6 +824,13 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
 .dls .btn svg{width:16px;height:16px}
 .dls + .more{margin-top:20px}
 .mores{display:flex;flex-wrap:wrap;gap:0 32px}
+/* Página de uno de los 30 sectores: foto y camino en cinco pasos */
+.sfig{margin:0;display:grid;gap:10px}
+.sfig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-4);border:1px solid var(--line);background:var(--surface-1)}
+.path5{list-style:none;margin:20px 0 20px;padding:0;border-bottom:1px solid var(--line-2)}
+.path5 li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;min-height:72px;padding:12px 0;border-top:1px solid var(--line-2);font-size:var(--t-h3);line-height:1.25;letter-spacing:-.02em;font-weight:500}
+.adds{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.adds li{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--r-2);border:1px solid var(--line-2);font-size:var(--t-ui);color:var(--ink-2)}
 
 /* ===== Cierre con contacto ===== */
 .cta-in{display:grid;gap:20px;justify-items:start}

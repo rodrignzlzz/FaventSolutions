@@ -25,6 +25,9 @@ LEGAL_OK = all(LEGAL[k] for k in ('titular', 'nif', 'domicilio'))
 # Analítica sin cookies con GoatCounter: el código de la cuenta (p. ej. 'faventsolutions' para
 # faventsolutions.goatcounter.com). Vacío = sin analítica.
 GOATCOUNTER = ''
+# IndexNow (Bing, Yandex, Seznam, Naver): la clave es pública y está en /<clave>.txt. Tras publicar páginas nuevas:
+# python _src/indexnow.py
+INDEXNOW = 'ae03d6ab97dfce58d71c0a6ef14f42f3'
 
 
 def read(*p):
@@ -104,9 +107,26 @@ ORG = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name':
        'sameAs': ['https://www.favent.app']}
 
 
+WEBSITE = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Favent Solutions', 'alternateName': 'faventsolutions.com',
+           'url': SITE + '/', 'inLanguage': 'es'}
+
+
+def breadcrumb(body, url):
+    """Las migas de pan de la página (`.crumb`), como datos estructurados para Google."""
+    m = re.search(r'<nav class="crumb"[^>]*>(.*?)</nav>', body, re.S)
+    if not m:
+        return None
+    items = [(a or c, b) for b, a, c in re.findall(r'<a href="([^"]*)">([^<]*)</a>|<span>([^<]*)</span>', m.group(1))]
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': k + 1, 'name': html.unescape(n), 'item': (SITE + h) if h else url} for k, (n, h) in enumerate(items)]}
+
+
 def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa_from=None):
     css, js = ver('assets/site.css'), ver('assets/site.js')
     url = SITE + '/' + (rel[:-10] if rel.endswith('index.html') else rel)
+    lds = [ld] if isinstance(ld, dict) else list(ld or [])
+    if not noindex and breadcrumb(body, url):
+        lds.append(breadcrumb(body, url))
     contact = '#contacto' if home else '/#contacto'
     top = '#top' if home else '/'
     nav = ''.join('    <a href="%s"%s>%s</a>\n' % (h, cur(k, current), t) for k, h, t in NAV)
@@ -198,7 +218,7 @@ def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa
            gc=('\n<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' % GOATCOUNTER) if GOATCOUNTER else '',
            legal='<span class="ft-legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad y cookies</a></span>' if LEGAL_OK else '',
            robots='<meta name="robots" content="noindex">\n' if noindex else '<link rel="canonical" href="%s">\n' % url,
-           ld='\n<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False) if ld else '')
+           ld=''.join('\n<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in lds))
     # WhatsApp con el mensaje ya escrito, que dice desde qué página escribe el cliente
     out = out.replace('href="%s"' % WA, 'href="%s"' % wa_link(wa_from if wa_from is not None else title.split(' | ')[0]))
     write(rel, out)
@@ -370,7 +390,8 @@ def sector_cards():
 
 def mas_cards():
     return '<ul class="scards s5">\n' + ''.join(
-        scard(m['sector'], slug(m['sector']), 'sectores/Favent-Solutions-%s.pdf' % slug(m['sector']), anchor=True) for m in CAT['mas_sectores']) + '</ul>'
+        scard(m['sector'], slug(m['sector']), 'sectores/Favent-Solutions-%s.pdf' % slug(m['sector']), '/sectores/%s/' % slug(m['sector']), anchor=True)
+        for m in CAT['mas_sectores']) + '</ul>'
 
 
 # ---------------------------------------------------------------- pantallas dibujadas (ejemplos de sector)
@@ -571,7 +592,7 @@ def build_home():
 ''' + PART['favent'] + '\n' + PART['proceso'] + '\n' + PART['faq'] + '\n' + contacto
     return page('index.html', 'Favent Solutions: digitalizamos tu empresa',
                 'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.',
-                'inicio', body, home=True, ld=ORG, wa_from='')
+                'inicio', body, home=True, ld=[ORG, WEBSITE], wa_from='')
 
 
 # ================================================================ WEBS
@@ -697,7 +718,76 @@ def build_sector(key, path, short, para, pdf):
         body += downloads([(pdf, '%s: un producto por página' % short)])
     body += cta_band(sector=path)
     return page(path + '/index.html', 'Software para %s | Favent Solutions' % para,
-                '%s %d productos.' % (s['subtitulo'], len(s['productos'])), 'sectores', body)
+                '%s. %s %d productos.' % (s['titular'], s['subtitulo'], len(s['productos'])), 'sectores', body)
+
+
+def lower1(t):
+    return t[:1].lower() + t[1:]
+
+
+def build_mas(k):
+    """La página de uno de los sectores de «más sectores»: el mismo contenido que su PDF, para que Google lo lea."""
+    mas = CAT['mas_sectores']
+    m = mas[k]
+    name, sl = m['sector'], slug(m['sector'])
+    pdf = 'sectores/Favent-Solutions-%s.pdf' % sl
+    pasos = [x['nombre'] for x in m['pasos']]
+    assert len(pasos) == 5, name
+    extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a><a class="btn btn-ghost" href="/pdf/%s" target="_blank" rel="noopener">Ver el PDF%s</a></div>' % (
+        WA, I_WA, NEW_TAB, pdf, NEW_TAB)
+    body = phero([('Sectores', '/sectores/'), (name, None)], name,
+                 '%s Así se digitaliza, en cinco pasos: de la landing a todo el negocio en el móvil.' % m['problema'], extra)
+    body += '''
+  <section class="band first" aria-labelledby="h-camino">
+    <div class="wrap start">
+      <figure class="sfig"><img src="/img/sec/%s.webp" width="640" height="480" alt="%s, foto de referencia" decoding="async"><figcaption class="ex">Foto de referencia, de Unsplash.</figcaption></figure>
+      <div>
+        <h2 class="sub" id="h-camino">Tu camino en cinco pasos</h2>
+        <ol class="path5">%s</ol>
+        <p class="note">Empieza por el primero y añade el resto cuando lo necesites.</p>
+      </div>
+    </div>
+  </section>
+''' % (sl, e(name), ''.join('<li><span class="step-n" aria-hidden="true">%02d</span><span>%s</span></li>' % (i + 1, e(n)) for i, n in enumerate(pasos)))
+    # Los pasos del PDF del nicho que no están entre los cinco (los mismos que ofrece el formulario de contacto)
+    have = set(n.lower() for n in pasos)
+    more = [x['nombre'] for x in NICHOS_PDF.get(name) or [] if not x['nombre'].lower().startswith('landing') and x['nombre'].lower() not in have]
+    if more:
+        body += '''
+  <section class="band" aria-labelledby="h-add">
+    <div class="wrap">
+      <h2 class="sub" id="h-add">Lo que se puede añadir después</h2>
+      <ul class="adds">%s</ul>
+    </div>
+  </section>
+''' % ''.join('<li>%s</li>' % e(n) for n in more)
+    body += '''
+  <section class="band" aria-labelledby="h-con">
+    <div class="wrap">
+      <h2 class="sub" id="h-con">Lo que va con el software</h2>
+      <div class="plain" style="margin-top:24px">
+        <article><h3>Tu web</h3><p>Nueve piezas: de la landing esencial a la web con reservas, pago de la señal y agenda.</p><a class="more" style="margin-top:0" href="/webs/">Ver las webs</a></article>
+        <article><h3>Piezas con QR y NFC</h3><p>Tarjetas de visita NFC, placas de reseñas y cartas con QR, con tu marca, en madera, metal, aluminio o PVC.</p><a class="more" style="margin-top:0" href="/piezas/">Ver las piezas</a></article>
+        <article><h3>Proyectos reales</h3><p>Webs publicadas y un software a medida, con sus capturas.</p><a class="more" style="margin-top:0" href="/proyectos/">Ver los proyectos</a></article>
+      </div>
+    </div>
+  </section>
+'''
+    body += downloads([(pdf, '%s: su camino en cinco pasos' % name)])
+    a, b = mas[k - 1], mas[(k + 1) % len(mas)]
+    body += '''
+  <section class="band" aria-labelledby="h-otros">
+    <div class="wrap">
+      <h2 class="sub" id="h-otros">Otros sectores</h2>
+      <div class="mores"><a class="more" href="/sectores/%s/">%s</a><a class="more" href="/sectores/%s/">%s</a><a class="more" href="/sectores/">Ver todos los sectores</a></div>
+    </div>
+  </section>
+''' % (slug(a['sector']), e(a['sector']), slug(b['sector']), e(b['sector']))
+    body += cta_band(sector=sl)
+    desc = 'Software para %s. %s Cinco pasos: %s.' % (lower1(name), m['problema'], ', '.join(lower1(n) for n in pasos))
+    if len(desc) > 165:  # Google corta la descripción hacia los 160 caracteres
+        desc = 'Software para %s. %s Cinco pasos, de la landing a todo el negocio en el móvil.' % (lower1(name), m['problema'])
+    return page('sectores/%s/index.html' % sl, 'Software para %s | Favent Solutions' % lower1(name), desc, 'sectores', body)
 
 
 def build_sectores():
@@ -727,7 +817,7 @@ def build_sectores():
     body += downloads([PDF_MAS], title='Todos juntos')
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
-                'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más, cada uno con su PDF.' % len(mas),
+                'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más, cada uno con su página y su PDF.' % len(mas),
                 'sectores', body)
 
 
@@ -880,12 +970,14 @@ def main():
     write('site.webmanifest', json.dumps(MANIFEST, ensure_ascii=False, indent=1) + '\n')
     urls = [build_home(), build_webs(), build_sectores()]
     urls += [build_sector(*s) for s in SECT]
+    urls += [build_mas(k) for k in range(len(CAT['mas_sectores']))]
     urls += [build_proyectos(), build_piezas(), build_pdfs()]
     if LEGAL_OK:
         urls += build_legal()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
+    write(INDEXNOW + '.txt', INDEXNOW + '\n')
     print('ok:', len(urls), 'páginas')
 
 
