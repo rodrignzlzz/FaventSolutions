@@ -14,6 +14,7 @@ SITE = 'https://www.faventsolutions.com'
 WA = 'https://wa.me/34633952154'
 WA_TXT = '+34 633 952 154'
 MAIL = 'info@favent.es'
+ZRES = 'https://zafiro-reservas.vercel.app/?lang=es'  # la web de reservas de Zafiro Boat (proyecto real)
 HOY = '2026-12-06'
 
 
@@ -132,7 +133,7 @@ def page(rel, title, desc, current, body, home=False):
       </div>
       <div>
         <h2 class="ft-h">Webs</h2>
-        <ul><li><a href="/webs/">Landings</a></li><li><a href="/webs/#reservas">Webs con reservas</a></li><li><a href="/demo-reservas/">Demo de reservas</a></li><li><a href="/proyectos/">Proyectos reales</a></li></ul>
+        <ul><li><a href="/webs/">Landings</a></li><li><a href="/webs/#reservas">Webs con reservas</a></li><li><a href="/proyectos/">Proyectos reales</a></li></ul>
       </div>
       <div>
         <h2 class="ft-h">Sectores</h2>
@@ -200,18 +201,10 @@ ALT = {
     'favent-producto': 'Pantallas del producto en la web de favent.app',
     'favent-funciona': 'Sección «Del acuerdo al cobro, en cuatro pasos» de favent.app',
     'favent-planes': 'Sección de planes de favent.app',
-    'c-marea-d': 'Concepto de portada para Marea Alta, un restaurante ficticio, con la reserva en la primera pantalla',
-    'c-marea-m': 'Concepto de portada de Marea Alta en el móvil',
-    'c-pedal-d': 'Concepto de portada para Pedal Norte, un alquiler de bicis ficticio',
-    'c-pedal-m': 'Concepto de portada de Pedal Norte en el móvil',
-    'demo-home-d': 'Demo de Lumen Boats: portada con las excursiones y su precio',
-    'demo-home-m': 'Demo de Lumen Boats en el móvil: portada con las excursiones',
-    'demo-sheet-d': 'Demo de Lumen Boats: elección de día, hora y personas, con el resumen del pago',
-    'demo-sheet-m': 'Demo de Lumen Boats en el móvil: elección de día, hora y personas',
-    'demo-done-d': 'Demo de Lumen Boats: reserva confirmada con su código QR',
-    'demo-done-m': 'Demo de Lumen Boats en el móvil: reserva confirmada con su código QR',
-    'demo-biz-d': 'Demo de Lumen Boats: la agenda del negocio con la reserva de la web ya apuntada',
-    'demo-biz-m': 'Demo de Lumen Boats en el móvil: la agenda del negocio',
+    'zres-dia-d': 'Web de reservas de Zafiro Boat: calendario con los días libres y los horarios del día elegido, cada uno con su precio y su señal',
+    'zres-horarios-m': 'Web de reservas de Zafiro Boat en el móvil: horarios libres, con el precio y la señal de cada uno',
+    'zres-pago-d': 'Web de reservas de Zafiro Boat: datos del cliente, condiciones de cancelación y el botón «Pagar 450 € y reservar»',
+    'zres-pago-m': 'Web de reservas de Zafiro Boat en el móvil: resumen con el precio total, lo que se paga a bordo y la señal del 50 %',
 }
 
 
@@ -326,8 +319,19 @@ def drawn(panel_html, phone_html, what):
             % (panel_html, phone_html, tag('Vista de ejemplo'), e(what)))
 
 
+ZRES_LINK = '<a class="more" style="margin:0;min-height:0" href="%s" target="_blank" rel="noopener">Abrir la web de reservas%s</a>' % (ZRES, NEW_TAB)
+
+AGENDA = drawn(
+    panel('panel.tumarca.com', 'Agenda de hoy', 'Sáb 17', [('Salidas', '3'), ('Personas', '14'), ('De la web', '2')],
+          [('10:00', 'Medio día', '6 personas', 'Pagada', False), ('15:00', 'Medio día', '4 personas', 'A mano', False),
+           ('19:30', 'Sunset', '4 personas', 'Nueva', True)]),
+    re.sub(r'<span class="ca-lang">.*?</span>', '', phone('Tu agenda', ['Hoy', 'Mañana', 'Semana'],
+          [('10:00 · Medio día', '450 €', '6 personas, señal pagada en la web'), ('15:00 · Medio día', '—', '4 personas, apuntada a mano'),
+           ('19:30 · Sunset', '400 €', '4 personas, acaba de entrar por la web')], 'Añadir reserva')),
+    'la agenda de un negocio ficticio')
+
 EXAMPLE = {
-    'nautica': duo('demo-biz-d', 'demo-sheet-m', tag('Demo') + '<span class="u">negocio ficticio</span><a class="more" style="margin:0;min-height:0" href="/demo-reservas/">Probar la demo</a>'),
+    'nautica': duo('zres-dia-d', 'zres-pago-m', label('Proyecto real · zafiroboat.com') + ZRES_LINK),
     'restaurantes': drawn(
         panel('panel.tumarca.com', 'Reservas de hoy', 'Sáb 13', [('Reservas', '18'), ('Comensales', '64'), ('Carta vista', '212')],
               [('13:00', 'Marta R.', '2, mesa 3', 'Confirmada', False), ('13:30', 'Jon A.', '5, mesa 9', 'Confirmada', False),
@@ -411,12 +415,12 @@ def build_home():
       </div>
       <div class="caps-3">
         ''' + cap('sextante-d', w[0]['nombre'], w[0]['ejemplo'], '/webs/#pieza-1') + '''
-        ''' + cap('zafiro-sec-excursiones', w[5]['nombre'], w[5]['ejemplo'], '/webs/#pieza-6') + '''
-        ''' + cap('demo-sheet-d', w[6]['nombre'], w[6]['ejemplo'], '/webs/#pieza-7') + '''
+        ''' + cap('northlux-d', w[1]['nombre'], w[1]['ejemplo'], '/webs/#pieza-2') + '''
+        ''' + cap('zres-dia-d', w[6]['nombre'], w[6]['ejemplo'], '/webs/#pieza-7') + '''
       </div>
       <div class="row-cta">
         <a class="btn btn-light" href="/webs/">Ver las nueve piezas</a>
-        <a class="btn btn-ghost" href="/demo-reservas/">Probar la demo de reservas</a>
+        <a class="btn btn-ghost" href="/webs/#reservas">Ver una web de reservas real</a>
       </div>
     </div>
   </section>
@@ -469,12 +473,11 @@ def build_webs():
         2: [duo('northlux-d', 'northlux-m', label(w[1]['ejemplo']))],
         3: [duo('northlux-ruta-d', 'northlux-ruta-m', label(w[2]['ejemplo']))],
         4: [duo('favent-d', 'favent-m', label(w[3]['ejemplo']))],
-        5: [duo('c-marea-d', 'c-marea-m', label(w[4]['ejemplo']) + '<a class="more" style="margin:0;min-height:0" href="/conceptos/marea-alta/">Ver el concepto de Marea Alta</a>'),
-            duo('c-pedal-d', 'c-pedal-m', label(w[4]['ejemplo']) + '<a class="more" style="margin:0;min-height:0" href="/conceptos/pedal-norte/">Ver el concepto de Pedal Norte</a>')],
+        5: [duo('zafiro-d', 'zafiro-m', label(w[4]['ejemplo']))],
         6: [duo('zafiro-sec-excursiones', 'zafiro-sunset-m', label(w[5]['ejemplo']))],
-        7: [duo('demo-sheet-d', 'demo-sheet-m', label(w[6]['ejemplo']))],
-        8: [duo('demo-done-d', 'demo-done-m', label(w[7]['ejemplo']))],
-        9: [duo('demo-biz-d', 'demo-biz-m', label(w[8]['ejemplo']))],
+        7: [duo('zres-dia-d', 'zres-horarios-m', label(w[6]['ejemplo']) + ZRES_LINK)],
+        8: [duo('zres-pago-d', 'zres-pago-m', label(w[7]['ejemplo']))],
+        9: [AGENDA],
     }
 
     def piece(p):
@@ -489,9 +492,13 @@ def build_webs():
         <div style="display:grid;gap:32px;min-width:0">%s</div>
       </article>''' % (p['n'], p['n'], e(p['nombre']), e(p['antes']), e(p['mejora']), e(p['que_cambia']), tcv(p), ''.join(shots[p['n']]))
 
+    real = '''      <div class="demo-row">
+        <div><h3>Una web de reservas real, funcionando</h3><p>La de <span translate="no">Zafiro Boat</span>, un barco de excursiones en Port de Pollença. El cliente ve los días libres, elige horario y paga la señal del 50 % con tarjeta, en español, inglés o alemán. Es la web de un cliente: una reserva pagada ahí es una reserva de verdad.</p></div>
+        <a class="btn btn-sig" href="''' + ZRES + '''" target="_blank" rel="noopener">Abrir la web de reservas''' + NEW_TAB + '''</a>
+      </div>'''
     body = phero([('Webs', None)], 'Nueve piezas para tu web',
                  'De la landing esencial a la web que reserva, cobra la señal y llena tu agenda. Cada pieza resuelve un problema concreto y se suma a las anteriores.',
-                 '\n      <div class="row-cta"><a class="btn btn-sig" href="/demo-reservas/">Probar la demo de reservas</a><a class="btn btn-ghost" href="/proyectos/">Ver proyectos reales</a></div>')
+                 '\n      <div class="row-cta"><a class="btn btn-sig" href="#reservas">Ver una web de reservas real</a><a class="btn btn-ghost" href="/proyectos/">Ver proyectos reales</a></div>')
     body += '''
   <section class="band first" aria-labelledby="h-land">
     <div class="wrap">
@@ -507,18 +514,15 @@ def build_webs():
         <h2 class="h2" id="h-res">Webs con reservas<span class="dot"></span></h2>
         <p class="lead">La web deja de ser un folleto: enseña lo que está libre, cobra la señal y apunta cada reserva en tu agenda.</p>
       </div>
-      <div class="demo-row">
-        <div><h3>Pruébalo tú: una demo que funciona</h3><p>Lumen Boats es un negocio ficticio. Elige excursión, día y hora, paga la señal (no se cobra nada) y mira cómo entra la reserva en la agenda.</p></div>
-        <a class="btn btn-sig" href="/demo-reservas/">Abrir la demo</a>
-      </div>%s
+%s%s
     </div>
   </section>
-''' % (''.join(piece(p) for p in w[:5]), ''.join(piece(p) for p in w[5:]))
+''' % (''.join(piece(p) for p in w[:5]), real, ''.join(piece(p) for p in w[5:]))
     body += downloads([('Favent-Webs-cliente.pdf', 'Las nueve piezas de web, una por página'), ('Favent-Landings.pdf', 'Landings, explicadas'),
                        ('Favent-Webs-con-reservas.pdf', 'Webs con reservas, explicadas')])
     body += cta_band('Hablemos de tu web', 'Cuéntanos qué tienes hoy y qué te gustaría que hiciera tu web. Te respondemos con una propuesta.')
     return page('webs/index.html', 'Webs y landings con reservas | Favent Solutions',
-                'Nueve piezas para tu web: de la landing esencial a la web con reservas, pago de la señal y agenda. Con proyectos reales y una demo que funciona.',
+                'Nueve piezas para tu web: de la landing esencial a la web con reservas, pago de la señal y agenda. Con proyectos reales.',
                 'webs', body)
 
 
@@ -643,8 +647,8 @@ PROJ = [
      'texto': 'Web de un servicio de traslados privados en Mallorca. Vídeo en la portada, precio cerrado por destino, una página por trayecto y los botones de reservar y de WhatsApp siempre a mano. En español, inglés y alemán.',
      'piezas': [2, 3], 'shots': ['northlux-d', 'northlux-m', 'northlux-servicios', 'northlux-destinos', 'northlux-ruta-d']},
     {'id': 'zafiro-boat', 'nombre': 'Zafiro Boat', 'url': 'https://zafiroboat.com', 'dominio': 'zafiroboat.com', 'tipo': 'Web con reservas',
-     'texto': 'Web de un barco de excursiones en Port de Pollença. Cada excursión tiene su página, con duración, capacidad y precio, y su botón de reservar online. En español, inglés y alemán.',
-     'piezas': [6], 'shots': ['zafiro-d', 'zafiro-m', 'zafiro-sec-excursiones', 'zafiro-sunset-d', 'zafiro-sec-barco']},
+     'texto': 'Web de un barco de excursiones en Port de Pollença. Cada excursión tiene su página, con duración, capacidad y precio. La reserva es online: el cliente ve los días libres, elige horario y paga la señal del 50 % con tarjeta. En español, inglés y alemán.',
+     'piezas': [6, 7, 8], 'shots': ['zafiro-d', 'zafiro-m', 'zafiro-sec-excursiones', 'zres-dia-d', 'zres-pago-d']},
     {'id': 'favent', 'nombre': 'favent.app', 'url': 'https://www.favent.app', 'dominio': 'favent.app', 'tipo': 'Landing de producto',
      'texto': 'La web de Favent, nuestro producto propio. Fondo en movimiento, pantallas del producto que se pueden tocar, planes claros y un formulario de solicitud conectado a la app.',
      'piezas': [4], 'shots': ['favent-d', 'favent-m', 'favent-producto', 'favent-funciona', 'favent-planes']},
@@ -656,7 +660,8 @@ def build_proyectos():
     arts = ''
     for i, p in enumerate(PROJ):
         link = '<a href="%s" target="_blank" rel="noopener">%s%s</a>' % (p['url'], p['dominio'], NEW_TAB) if p['url'] else ''
-        uses = ' y '.join('<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'].lower())) for n in p['piezas'])
+        u = ['<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'].lower())) for n in p['piezas']]
+        uses = u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1]
         s = p['shots']
         arts += '''
       <article class="proj" id="%s">
@@ -668,7 +673,6 @@ def build_proyectos():
         <div class="proj-x">%s</div>
       </article>''' % (p['id'], e(p['nombre']), tag('Proyecto real', True), link, e(p['texto']), uses,
                        win(s[0], lazy=i > 0), mob(s[1], lazy=i > 0), ''.join(win(x) for x in s[2:]))
-    wb = CAT['webs']
     body = phero([('Proyectos', None)], 'Proyectos reales', 'Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.')
     body += '''
   <section class="band first" aria-label="Proyectos reales">
@@ -676,21 +680,7 @@ def build_proyectos():
     </div>
   </section>
 
-  <section class="band" id="conceptos" aria-labelledby="h-conc">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="h-conc">Conceptos y demo<span class="dot"></span></h2>
-        <p class="lead">Esto no son clientes: son dos portadas de negocios inventados, para enseñar hasta dónde llega el diseño a medida, y una demo de reservas que puedes probar.</p>
-      </div>
-      <div class="caps-3">
-        <figure class="cap"><a href="/conceptos/marea-alta/" aria-label="Ver el concepto de Marea Alta">%s</a><figcaption><b style="font-weight:500;color:var(--ink)" translate="no">Marea Alta</b>%s</figcaption></figure>
-        <figure class="cap"><a href="/conceptos/pedal-norte/" aria-label="Ver el concepto de Pedal Norte">%s</a><figcaption><b style="font-weight:500;color:var(--ink)" translate="no">Pedal Norte</b>%s</figcaption></figure>
-        <figure class="cap"><a href="/demo-reservas/" aria-label="Abrir la demo de reservas de Lumen Boats">%s</a><figcaption><b style="font-weight:500;color:var(--ink)" translate="no">Lumen Boats</b>%s</figcaption></figure>
-      </div>
-    </div>
-  </section>
-''' % (arts.replace('<article class="proj"', '<article class="proj" style="border-top:0;padding-top:0"', 1),
-       win('c-marea-d'), label(wb[4]['ejemplo']), win('c-pedal-d'), label(wb[4]['ejemplo']), win('demo-home-d'), label(wb[6]['ejemplo']))
+''' % arts.replace('<article class="proj"', '<article class="proj" style="border-top:0;padding-top:0"', 1)
     body += cta_band('¿El siguiente es el tuyo?', 'Cuéntanos tu negocio y te decimos por dónde empezaríamos.')
     return page('proyectos/index.html', 'Proyectos reales | Favent Solutions',
                 'Webs publicadas por Favent Solutions: Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, con capturas de escritorio y de móvil.',
@@ -716,7 +706,7 @@ def build_piezas():
 def main():
     urls = [build_home(), build_webs(), build_sectores()]
     urls += [build_sector(*s) for s in SECT]
-    urls += [build_proyectos(), build_piezas(), SITE + '/demo-reservas/']
+    urls += [build_proyectos(), build_piezas()]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)

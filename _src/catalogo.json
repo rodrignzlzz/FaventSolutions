@@ -47,7 +47,7 @@
   {
    "n": 5,
    "nombre": "Diseño a medida",
-   "ejemplo": "Conceptos de diseño · negocios ficticios",
+   "ejemplo": "Proyecto real · zafiroboat.com",
    "antes": "Una web que se parece a todas",
    "mejora": "Una portada que se recuerda",
    "que_cambia": "Tus colores, tu tipografía y tu forma de hablar. Con la reserva en la primera pantalla.",
@@ -69,7 +69,7 @@
   {
    "n": 7,
    "nombre": "Reserva en un minuto",
-   "ejemplo": "Demo · negocio ficticio",
+   "ejemplo": "Proyecto real · zafiroboat.com",
    "antes": "Cerrar una reserva con diez mensajes",
    "mejora": "Elegir, reservar y pagar, desde el móvil",
    "que_cambia": "El cliente ve solo lo que está libre, elige día, hora y personas, y recibe su QR.",
@@ -80,7 +80,7 @@
   {
    "n": 8,
    "nombre": "Pago de la señal",
-   "ejemplo": "Demo · negocio ficticio",
+   "ejemplo": "Proyecto real · zafiroboat.com",
    "antes": "Reservan, no vienen y pierdes la salida",
    "mejora": "Cobras al reservar",
    "que_cambia": "Señal del 50 % o del 100 % con tarjeta. El resto, en el lugar.",
@@ -91,7 +91,7 @@
   {
    "n": 9,
    "nombre": "Agenda que se llena sola",
-   "ejemplo": "Demo · negocio ficticio",
+   "ejemplo": "Vista de ejemplo",
    "antes": "La web por un lado y la libreta por otro",
    "mejora": "Cada reserva de la web, ya en tu agenda",
    "que_cambia": "Con el pago y las personas, junto a lo que apuntas tú a mano.",

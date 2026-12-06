@@ -18,7 +18,6 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
   - `_src/build.py`: plantillas, cabecera, pie, menú, etiquetas y lista de proyectos (`PROJ`).
   - `assets/site.css` y `assets/site.js`: estilos y script comunes. El generador les pone un sello `?v=` para que el navegador no use una copia vieja.
 - Rutas siempre desde la raíz (`/assets/…`, `/img/…`, `/fonts/…`).
-- Páginas sueltas, no generadas: `demo-reservas/index.html` (demo «Lumen Boats») y `conceptos/marea-alta/`, `conceptos/pedal-norte/` (conceptos de diseño; llevan `noindex` y cargan sus fuentes de Google Fonts).
 - `_src/` no se publica (GitHub Pages ignora las carpetas que empiezan por `_`), pero **el repositorio es público**: no guardar en él nada que no se pueda enseñar.
 - Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF descargables en `pdf/`.
 
@@ -39,14 +38,20 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - Referencias de diseño usadas (skills instaladas en `~/.claude/skills` y `~/.claude/commands`): `frontend-design`, `ui-ux-pro-max`, `impeccable`, `web-interface-guidelines` y `emil-design-eng`.
 
 ## Estructura de la web (6 dic 2026)
-- Páginas: `/` inicio · `/webs/` (las 9 piezas de web, antes y ahora, con su captura) · `/demo-reservas/` · `/sectores/` (los cuatro sectores con catálogo y los 30 de «más sectores») · `/nautica/`, `/restaurantes/`, `/alojamientos/`, `/transporte-de-vehiculos/` (problemas, por dónde empezar, productos y packs) · `/proyectos/` · `/piezas/` (piezas físicas y qué es digitalizar).
+- Páginas: `/` inicio · `/webs/` (las 9 piezas de web, antes y ahora, con su captura) · `/sectores/` (los cuatro sectores con catálogo y los 30 de «más sectores») · `/nautica/`, `/restaurantes/`, `/alojamientos/`, `/transporte-de-vehiculos/` (problemas, por dónde empezar, productos y packs) · `/proyectos/` · `/piezas/` (piezas físicas y qué es digitalizar).
 - Menú: Webs, Sectores, Proyectos, Piezas y el botón «Hablemos». Barra del móvil: Webs, Sectores, Proyectos, Contacto. La web se usa **para enseñarla en el móvil durante una visita** y para que el cliente la vea después: comprobar siempre a 375 y 320 px.
 - Inicio: titular y placa → recorrido del restaurante (`#stage`) → `#webs` → `#sectores` → `#proyectos` → `#piezas` (fotos de referencia) → `#favent` → `#proceso` → `#faq` → `#contacto`.
 - Página de sector: cada producto es una fila que se abre (problema → mejora, y dentro tiempo, control, ventas y el detalle en tres puntos) con su etiqueta. Los packs no llevan precio (el catálogo no trae precios).
 - Al añadir una página: función nueva en `_src/build.py`, añadirla a `main()` (que también escribe `sitemap.xml`) y al menú si toca.
 
+## Ejemplos de web con reservas: Zafiro Boat (6 dic 2026)
+- **El ejemplo de web con reservas es la de Zafiro Boat**, que es real y funciona entera (lo pidió el dueño): `https://zafiro-reservas.vercel.app/?lang=es` (constante `ZRES` en `_src/build.py`; se llega desde «Reservar ahora» en zafiroboat.com). Calendario con los días libres, horarios con precio, señal del 50 % con tarjeta (Stripe) y tres idiomas.
+- **El dueño mandó quitar los conceptos de diseño (Marea Alta, Pedal Norte) y la demo «Lumen Boats» porque le parecen muy feos. No volver a ponerlos** en la web: ni sus páginas (`/conceptos/`, `/demo-reservas/`), ni sus capturas. Siguen saliendo en tres PDF de `pdf/` (Landings, Webs-cliente y Webs-con-reservas), que son del dueño.
+- Piezas de `/webs/`: la 5 (diseño a medida) enseña la portada de Zafiro; la 6, sus excursiones; la 7 y la 8, su web de reservas (`img/cap/zres-*.webp`: día y horarios, y pago de la señal); la 9 (agenda) va con una pantalla dibujada («Vista de ejemplo»), porque la agenda de Zafiro es privada y tiene datos de sus clientes. El campo `ejemplo` de `_src/catalogo.json` se cambió para que cada etiqueta diga lo que se ve.
+- Las capturas `zres-*` se hicieron con Chrome sin ventana, eligiendo día y horario en la página y **sin enviar el formulario**. Es la web de un cliente: no hacer reservas de prueba en ella.
+
 ## Reglas del encargo del 6 dic 2026
-- **Etiqueta en cada imagen**: «Proyecto real» solo en Sextante Capital (sextantecapital.com), North Luxury Transfers, Zafiro Boat (zafiroboat.com) y favent.app. «Concepto de diseño · negocio ficticio» en Marea Alta y Pedal Norte. «Demo · negocio ficticio» en Lumen Boats. «Vista de ejemplo» en las pantallas dibujadas.
+- **Etiqueta en cada imagen**: «Proyecto real» solo en Sextante Capital (sextantecapital.com), North Luxury Transfers, Zafiro Boat (zafiroboat.com) y favent.app. «Vista de ejemplo» en las pantallas dibujadas. (El encargo preveía también «Concepto de diseño · negocio ficticio» y «Demo · negocio ficticio»; esas imágenes ya no están en la web.)
 - **«Ya funciona»** quiere decir que la pieza está hecha en la app de Favent (o en el proyecto de transporte de vehículos). Lo demás es **«A medida»** y no se presenta como hecho. Hoy: náutica 9 y 6, alojamientos 4 y 8, vehículos 8 y 5, restaurantes 0 y 12.
 - **El cliente del proyecto de transporte de vehículos**: el software es un proyecto real, pero **el dueño no ha confirmado que se pueda nombrar ni enseñar**. Su nombre está en el `ENCARGO.md` del 6 dic 2026 (carpeta del encargo, fuera del repositorio). Hasta que lo confirme:
   - No nombrarlo en la web ni en ningún archivo del repositorio, tampoco aquí ni en los mensajes de commit: el repositorio es público. En `_src/catalogo.json` la nota que lo citaba dice «un proyecto real de transporte de vehículos».
@@ -78,4 +83,3 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 4. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC.
 5. Confirmar con el dueño si se puede nombrar y enseñar al cliente del proyecto de transporte de vehículos. Si dice que sí: publicar los tres PDF guardados, poner sus capturas en la página de transporte y añadirlo a Proyectos.
 6. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.
-7. Los conceptos (`conceptos/`) cargan las fuentes de Google Fonts; pasarlas a `fonts/` si se quiere la web sin peticiones a terceros.
