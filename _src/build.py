@@ -232,19 +232,19 @@ def duo(d, m, caption, lazy=True):
     return '<figure class="cap"><div class="duo">%s%s</div><figcaption>%s</figcaption></figure>' % (win(d, lazy), mob(m, lazy), caption)
 
 
-def cta_band(title='Hablemos de tu negocio', text='Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.'):
+def cta_band(title='Hablemos de tu negocio', text='Elige lo que necesitas y te respondemos con una propuesta.', sector=''):
     return '''
   <section class="band" aria-labelledby="h-cta">
     <div class="wrap cta-in">
       <h2 class="h2" id="h-cta">%s<span class="dot"></span></h2>
       <p class="lead">%s</p>
       <div class="hero-cta">
-        <a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>
-        <a class="btn btn-ghost" href="mailto:%s">%s</a>
+        <a class="btn btn-sig" href="/%s#contacto">Pedir propuesta</a>
+        <a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>
       </div>
     </div>
   </section>
-''' % (e(title), e(text), WA, I_WA, NEW_TAB, MAIL, MAIL)
+''' % (e(title), e(text), ('?sector=' + sector) if sector else '', WA, I_WA, NEW_TAB)
 
 
 def phero(crumbs, h1, lead, extra=''):
@@ -381,6 +381,52 @@ EXAMPLE = {
 
 
 # ================================================================ INICIO
+# ---------------------------------------------------------------- formulario de contacto
+# El desplegable de sectores y lo que se puede pedir en cada uno sale del catálogo (sectores y mas_sectores)
+# y de los pasos de los PDF por nicho (_src/pdf_nichos.json). Se mete en la portada como JSON.
+NICHOS_PDF = json.loads(read(SRC, 'pdf_nichos.json'))
+F_START = [('Servicio completo', 'La web, el software y las piezas de tu sector, por fases.'),
+           ('Digitalizar lo que hoy haces a mano', 'Libretas, Excel y WhatsApp, pasados a un sistema.')]
+F_WEB = ['Landing esencial', 'Landing profesional', 'Web con reservas', 'Pago de la señal online', 'Páginas para Google', 'Diseño a medida']
+F_PIEZAS = ['Tarjetas de visita NFC', 'Placa de reseñas', 'Carta o cartel con QR']
+F_OTRO = ['Software a medida', 'App']
+
+
+def form_data():
+    def soft(items):
+        seen, out = set(), []
+        for n, ok in items:
+            if n.lower().startswith('landing') or n.lower() in seen:
+                continue
+            seen.add(n.lower())
+            out.append([n, 1 if ok else 0])
+        return out
+    sec = []
+    for key, path, short, _para, _pdf in SECT:
+        s = CAT['sectores'][key]
+        sec.append({'id': path, 'n': short, 'g': 0,
+                    'start': [[F_START[0][0], F_START[0][1]]] + [[pk['nombre'], '%s %d productos.' % (pk['texto'], len(pk['incluye']))] for pk in s['packs']],
+                    'soft': soft((p['nombre'], p['estado'] == 'Ya funciona') for p in s['productos'])})
+    mas = []
+    for m in CAT['mas_sectores']:
+        # Si hay PDF del nicho, sus pasos (más completos) sustituyen a los de mas_sectores
+        items = [(x['nombre'], x['ya_funciona']) for x in NICHOS_PDF.get(m['sector']) or m['pasos']]
+        mas.append({'id': slug(m['sector']), 'n': m['sector'], 'g': 1, 'soft': soft(items)})
+    mas.sort(key=lambda x: slug(x['n']))
+    data = {'sectores': sec + mas + [{'id': 'otro', 'n': 'Otro sector', 'g': 2, 'soft': [[n, 0] for n in F_OTRO]}],
+            'start': [list(x) for x in F_START], 'web': F_WEB, 'piezas': F_PIEZAS}
+    ids = [x['id'] for x in data['sectores']]
+    assert len(ids) == len(set(ids)), 'id de sector repetido'
+    return data
+
+
+def form_select(data):
+    def opts(g):
+        return ''.join('<option value="%s">%s</option>' % (x['id'], e(x['n'])) for x in data['sectores'] if x['g'] == g)
+    return ('<option value="" disabled selected>Elige tu sector…</option>'
+            '<optgroup label="Con catálogo completo">%s</optgroup><optgroup label="Más sectores">%s</optgroup>%s') % (opts(0), opts(1), opts(2))
+
+
 def build_home():
     c = CAT
     stage = PART['stage']
@@ -389,6 +435,9 @@ def build_home():
     contacto = PART['contacto']
     old = '<p class="contact-alt">¿Prefieres escribirnos directamente? <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>'
     assert old in contacto
+    fdata = form_data()
+    contacto = contacto.replace('<!--F_SECTORES-->', form_select(fdata)).replace(
+        '<!--F_DATA-->', '<script type="application/json" id="f-data">%s</script>' % json.dumps(fdata, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     contacto = contacto.replace(old, '<p class="contact-alt">¿Prefieres escribirnos directamente? <a href="%s" target="_blank" rel="noopener">WhatsApp %s%s</a> o <a href="mailto:%s" id="f-mailto">%s</a></p>' % (WA, WA_TXT, NEW_TAB, MAIL, MAIL))
 
     def cap(name, title, ejemplo, href):
@@ -612,7 +661,7 @@ def build_sector(key, path, short, para, pdf):
        e(s['por_donde_empezar']), EXAMPLE[key], e(para), legend, packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
     if pdf:
         body += downloads([(pdf, '%s: un producto por página' % short)])
-    body += cta_band()
+    body += cta_band(sector=path)
     return page(path + '/index.html', '%s: %s | Favent Solutions' % (short, s['titular'][0].lower() + s['titular'][1:]),
                 '%s %s' % (s['subtitulo'], counts(s).capitalize() + '.'), 'sectores', body)
 

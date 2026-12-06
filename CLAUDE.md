@@ -8,7 +8,7 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
 - Dominio en **Namecheap** (DNS de Namecheap): cuatro registros A de `@` a GitHub Pages (185.199.108–111.153), CNAME `www` → `rodrignzlzz.github.io.` y TXT `_github-pages-challenge-rodrignzlzz` (verificación del dominio en la cuenta de GitHub). El correo es **Namecheap Private Email** (MX, SPF, autodiscover, autoconfig, en «Mail Settings»): no tocar esos registros.
 - Web estática de varias páginas, **generada con `python _src/build.py`** (sin dependencias). El resultado se guarda en el repositorio, porque GitHub Pages sirve los archivos tal cual. Ver «Cómo se construye».
 - Vista local: `python -m http.server 5180` en esta carpeta (configurado en `.claude/launch.json`).
-- Contacto: **WhatsApp +34 633 952 154** (`https://wa.me/34633952154`) e `info@favent.es`. El formulario abre un email ya escrito (constante `CONTACT` en `assets/site.js`). Para enviarlo sin abrir el correo, conectar un servicio externo (Web3Forms, Formspree…).
+- Contacto: **WhatsApp +34 633 952 154** (`https://wa.me/34633952154`) e `info@favent.es`.
 
 ## Cómo se construye (6 dic 2026)
 - **No editar a mano** los `index.html` de la raíz ni de `webs/`, `sectores/`, `nautica/`, `restaurantes/`, `alojamientos/`, `transporte-de-vehiculos/`, `proyectos/` y `piezas/`, ni `sitemap.xml`: los escribe `_src/build.py`. Cambiar la fuente y volver a generar.
@@ -20,6 +20,13 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
 - Rutas siempre desde la raíz (`/assets/…`, `/img/…`, `/fonts/…`).
 - `_src/` no se publica (GitHub Pages ignora las carpetas que empiezan por `_`), pero **el repositorio es público**: no guardar en él nada que no se pueda enseñar.
 - Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF en `pdf/` (ver «PDF»).
+
+## Formulario de contacto por sector (6 dic 2026)
+- Pedido por el dueño: sin tener que escribir. Primero un **desplegable con el sector** (los cuatro con catálogo, los 30 de «más sectores» y «Otro sector»); al elegirlo aparecen, en tarjetas y botones, **lo que se puede pedir en ese sector**: «Por dónde empezar» (servicio completo y los packs del sector), «Software para …» (sus productos, con un cuadradito de latón en los que ya funcionan), «Tu web» y «Piezas con QR y NFC». El comentario es opcional.
+- Los datos salen de `_src/catalogo.json` y de `_src/pdf_nichos.json` (pasos de los PDF por nicho: buceo, rent a car, excursiones, beach clubs, peluquerías, talleres y gestoras, que sustituyen a los de `mas_sectores`). `form_data()` en `_src/build.py` los mete en la portada como JSON (`#f-data`) y escribe las opciones del desplegable. Las listas comunes (`F_START`, `F_WEB`, `F_PIEZAS`, `F_OTRO`) están en `build.py`.
+- `/?sector=<id>#contacto` abre el formulario con el sector elegido (el botón «Pedir propuesta» de las páginas de sector lo usa).
+- Se envía con **Web3Forms** a `info@favent.es` (clave pública en `assets/site.js`, la misma cuenta que favent.app). Si el envío falla, aparece el mismo mensaje ya escrito para mandarlo por WhatsApp o por email. Campo trampa `botcheck` contra robots.
+- Al publicar la política de privacidad, mencionar Web3Forms como encargado del tratamiento.
 
 ## Diseño: identidad «Señal» (rediseño del 5 dic 2026, paleta «Latón» del 6 dic 2026)
 Parte de la base nocturna de favent.app, pero con identidad propia. Sistema definido en los tokens de `:root` de `assets/site.css`; no añadir valores sueltos.

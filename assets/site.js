@@ -153,33 +153,92 @@
     window.addEventListener('scroll',function(){ if(!mt){ mt=true; requestAnimationFrame(upd); } },{passive:true}); window.addEventListener('resize',upd); upd();
   }
 
-  /* Formulario: abre un email ya escrito (la web es estática, sin servidor) */
-  var CONTACT='info@favent.es';
-  var form=d.getElementById('form');
-  if(form){
-    var err=d.getElementById('f-err'), ok=d.getElementById('f-ok');
+  /* Formulario: sector en un desplegable y, debajo, lo que se puede pedir en ese sector (datos de #f-data,
+     que genera _src/build.py con el catálogo). Se envía a info@favent.es con Web3Forms; si falla, se ofrece
+     el mismo mensaje ya escrito por WhatsApp o por email. */
+  var CONTACT='info@favent.es', WA='https://wa.me/34633952154';
+  // Clave pública de Web3Forms (pensada para ir en la web; la cuenta es la de info@favent.es)
+  var W3F_KEY='2b88c1f7-7442-4b12-b03d-1b9379e5c379', W3F='https://api.web3forms.com/submit';
+  var form=d.getElementById('form'), fdata=d.getElementById('f-data');
+  if(form && fdata){
+    var D=JSON.parse(fdata.textContent), byId={};
+    D.sectores.forEach(function(x){ byId[x.id]=x; });
+    var sel=form.sector, pick=d.getElementById('f-pick'), err=d.getElementById('f-err'), cnt=d.getElementById('f-count');
+    var send=d.getElementById('f-send'), fail=d.getElementById('f-fail'), done=d.getElementById('f-done');
+    function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function lower(n){ return /^[A-ZÁÉÍÓÚ][a-záéíóúñ]/.test(n)? n.charAt(0).toLowerCase()+n.slice(1) : n; }
+    function chip(group,v,ok){ return '<label><input type="checkbox" name="'+group+'" value="'+esc(v)+'"><span>'+esc(v)+(ok?'<i class="f-ok-m" aria-hidden="true"></i><em class="sr"> (ya funciona)</em>':'')+'</span></label>'; }
+    function card(v,t){ return '<label class="f-card"><input type="checkbox" name="empezar" value="'+esc(v)+'"><span><b>'+esc(v)+'</b><small>'+esc(t)+'</small></span></label>'; }
+    function grp(title,inner,extra,cls){ return '<fieldset class="f-grp"><legend class="f-leg">'+title+'</legend>'+(extra||'')+'<div class="'+(cls||'chips')+'">'+inner+'</div></fieldset>'; }
+    function render(){
+      var x=byId[sel.value]; if(!x) return;
+      var keep={}; [].forEach.call(form.querySelectorAll('input[name="web"]:checked,input[name="piezas"]:checked'),function(i){ keep[i.name+'|'+i.value]=1; });
+      var start=x.start||D.start, hasOk=x.soft.some(function(p){ return p[1]; });
+      var h=grp('Por dónde empezar',start.map(function(p){ return card(p[0],p[1]); }).join(''),'','f-cards');
+      h+=grp(x.g===2?'Software':'Software para '+esc(lower(x.n)),x.soft.map(function(p){ return chip('software',p[0],p[1]); }).join(''),
+        hasOk?'<p class="f-hint"><i class="f-ok-m" aria-hidden="true"></i>Ya funciona: está hecho y se puede usar ya. El resto, a medida.</p>':'');
+      h+=grp('Tu web',D.web.map(function(v){ return chip('web',v); }).join(''));
+      h+=grp('Piezas con QR y NFC',D.piezas.map(function(v){ return chip('piezas',v); }).join(''));
+      pick.innerHTML='<div class="f-groups">'+h+'</div>';
+      [].forEach.call(pick.querySelectorAll('input'),function(i){ if(keep[i.name+'|'+i.value]) i.checked=true; });
+      count();
+    }
+    function chosen(name){ return [].slice.call(form.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){ return i.value; }); }
+    function total(){ return ['empezar','software','web','piezas'].reduce(function(a,n){ return a+chosen(n).length; },0); }
+    function count(){ var n=total(); cnt.textContent=n? ' · '+n : ''; cnt.hidden=!n; if(n) hide(d.getElementById('e-pick')); }
+    function hide(m){ m.textContent=''; m.hidden=true; }
     var checks=[
+      {el:sel, msg:d.getElementById('e-sector'), test:function(v){ return v? '' : 'Elige tu sector (o «Otro sector»).'; }},
+      {el:null, msg:d.getElementById('e-pick'), test:function(){ return !sel.value || total()? '' : 'Marca al menos una cosa que te interese.'; }, focus:function(){ var i=pick.querySelector('input'); if(i) i.focus(); }},
       {el:form.nombre, msg:d.getElementById('e-name'), test:function(v){ return v? '' : 'Escribe tu nombre.'; }},
-      {el:form.email, msg:d.getElementById('e-mail'), test:function(v){ return !v? 'Escribe tu email para que podamos responderte.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)? '' : 'Revisa el email: debe tener este formato, ana@empresa.com.'; }},
-      {el:form.mensaje, msg:d.getElementById('e-msg'), test:function(v){ return v? '' : 'Cuéntanos un poco tu proyecto.'; }}
+      {el:form.email, msg:d.getElementById('e-mail'), test:function(v){ return !v? 'Escribe tu email para que podamos responderte.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)? '' : 'Revisa el email: debe tener este formato, ana@empresa.com.'; }}
     ];
     function check(c){
-      var m=c.test(c.el.value.trim());
+      var m=c.test(c.el? c.el.value.trim() : '');
       c.msg.textContent=m; c.msg.hidden=!m;
-      if(m) c.el.setAttribute('aria-invalid','true'); else c.el.removeAttribute('aria-invalid');
+      if(c.el){ if(m) c.el.setAttribute('aria-invalid','true'); else c.el.removeAttribute('aria-invalid'); }
       return !m;
     }
-    checks.forEach(function(c){ c.el.addEventListener('input',function(){ if(c.el.hasAttribute('aria-invalid')) check(c); }); });
+    checks.forEach(function(c){ if(c.el) c.el.addEventListener('input',function(){ if(c.el.hasAttribute('aria-invalid')) check(c); }); });
+    sel.addEventListener('change',function(){ check(checks[0]); render(); });
+    pick.addEventListener('change',count);
+    // Desde las páginas de sector: /?sector=nautica#contacto
+    var pre=(location.search.match(/[?&]sector=([a-z0-9-]+)/)||[])[1];
+    if(pre && byId[pre]){ sel.value=pre; render(); }
+    else if(sel.value) render();
+
+    function lines(){
+      var x=byId[sel.value], o=[['Sector',x? x.n : '']];
+      [['Por dónde empezar','empezar'],['Software','software'],['Web','web'],['Piezas','piezas']].forEach(function(g){ var v=chosen(g[1]); if(v.length) o.push([g[0],v.join(', ')]); });
+      [['Nombre',form.nombre],['Empresa',form.empresa],['Email',form.email],['Teléfono',form.telefono],['Comentario',form.mensaje]].forEach(function(g){ var v=g[1].value.trim(); if(v) o.push([g[0],v]); });
+      return o;
+    }
+    function text(o){ return 'Hola, quiero una propuesta de Favent Solutions.\n\n'+o.map(function(l){ return l[0]+': '+l[1]; }).join('\n'); }
+    function ok(o){
+      d.getElementById('f-sum').innerHTML=o.filter(function(l){ return /^(Sector|Por dónde|Software|Web|Piezas)/.test(l[0]); }).map(function(l){ return '<li><span>'+esc(l[0])+'</span>'+esc(l[1])+'</li>'; }).join('');
+      form.hidden=true; done.hidden=false; done.focus();
+    }
+    function ko(o){
+      var t=text(o);
+      d.getElementById('f-wa').href=WA+'?text='+encodeURIComponent(t);
+      d.getElementById('f-mail2').href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Solicitud de propuesta — '+form.nombre.value.trim())+'&body='+encodeURIComponent(t);
+      fail.hidden=false; send.disabled=false; send.removeAttribute('aria-busy');
+    }
     form.addEventListener('submit',function(e){
       e.preventDefault();
-      err.textContent=''; ok.hidden=true;
+      err.textContent=''; fail.hidden=true;
       var bad=null; checks.forEach(function(c){ if(!check(c) && !bad) bad=c; });
-      if(bad){ err.textContent='Revisa los campos marcados. '+bad.msg.textContent; bad.el.focus(); return; }
-      var name=form.nombre.value.trim(), mail=form.email.value.trim(), msg=form.mensaje.value.trim(), co=form.empresa.value.trim();
-      var tipos=[].slice.call(form.querySelectorAll('input[name="tipo"]:checked')).map(function(i){return i.value});
-      var body='Nombre: '+name+'\nEmail: '+mail+(co?'\nEmpresa: '+co:'')+(tipos.length?'\nNecesito: '+tipos.join(', '):'')+'\n\n'+msg;
-      window.location.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Nuevo proyecto — '+name)+'&body='+encodeURIComponent(body);
-      ok.textContent='Hemos abierto tu programa de correo con el mensaje listo. Solo tienes que enviarlo.'; ok.hidden=false;
+      if(bad){ err.textContent='Revisa los campos marcados. '+bad.msg.textContent; if(bad.el) bad.el.focus(); else bad.focus(); return; }
+      var o=lines();
+      if(form.botcheck.checked){ ok(o); return; } // un robot rellenó el campo trampa: no se envía nada
+      send.disabled=true; send.setAttribute('aria-busy','true');
+      var body={access_key:W3F_KEY, subject:'Solicitud de propuesta · '+byId[sel.value].n+' · '+form.nombre.value.trim(), from_name:'Web Favent Solutions',
+        name:form.nombre.value.trim(), email:form.email.value.trim(), 'Página':location.href.split('#')[0]};
+      o.forEach(function(l){ if(l[0]!=='Nombre' && l[0]!=='Email') body[l[0]]=l[1]; });
+      fetch(W3F,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){ return r.json().catch(function(){ return null; }); })
+        .then(function(j){ if(j && String(j.success)==='true') ok(o); else ko(o); })
+        .catch(function(){ ko(o); });
     });
   }
 })();

@@ -2,33 +2,51 @@
     <div class="wrap split">
       <div class="split-head">
         <h2 class="h2" id="h-final">Hablemos de tu proyecto<span class="dot"></span></h2>
-        <p class="lead">Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.</p>
+        <p class="lead">Elige tu sector, marca lo que te interesa y te respondemos con una propuesta.</p>
         <p class="contact-alt">¿Prefieres escribirnos directamente? <a href="mailto:info@favent.es" id="f-mailto">info@favent.es</a></p>
       </div>
+      <div class="f-wrap">
       <form class="form" id="form" novalidate>
+        <div class="f-field">
+          <label for="f-sector">Tu sector</label>
+          <div class="f-sel"><select id="f-sector" name="sector" required aria-describedby="e-sector"><!--F_SECTORES--></select></div>
+          <p class="f-err" id="e-sector" hidden></p>
+        </div>
+        <div class="f-pick" id="f-pick" aria-live="polite">
+          <p class="f-empty" id="f-empty">Elige tu sector y te enseñamos lo que podemos hacer por tu negocio.</p>
+        </div>
+        <p class="f-err" id="e-pick" hidden></p>
         <div class="f-row">
           <div class="f-field"><label for="f-name">Nombre</label><input id="f-name" name="nombre" autocomplete="name" required placeholder="Ana García…" aria-describedby="e-name"><p class="f-err" id="e-name" hidden></p></div>
-          <div class="f-field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="ana@empresa.com" aria-describedby="e-mail"><p class="f-err" id="e-mail" hidden></p></div>
+          <div class="f-field"><label for="f-co">Empresa <span class="f-opt">(opcional)</span></label><input id="f-co" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa…"></div>
         </div>
-        <div class="f-field"><label for="f-co">Empresa <span class="f-opt">(opcional)</span></label><input id="f-co" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa…"></div>
-        <fieldset>
-          <legend class="f-leg">¿Qué necesitas?</legend>
-          <div class="chips">
-            <label><input type="checkbox" name="tipo" value="Digitalizar mi negocio"><span>Digitalizar mi negocio</span></label>
-            <label><input type="checkbox" name="tipo" value="Piezas NFC y QR"><span>Piezas NFC y QR</span></label>
-            <label><input type="checkbox" name="tipo" value="Web o tienda online"><span>Web o tienda online</span></label>
-            <label><input type="checkbox" name="tipo" value="Software a medida"><span>Software a medida</span></label>
-            <label><input type="checkbox" name="tipo" value="App"><span>App</span></label>
-            <label><input type="checkbox" name="tipo" value="Otro"><span>Otro</span></label>
-          </div>
-        </fieldset>
-        <div class="f-field"><label for="f-msg">Cuéntanos tu proyecto</label><textarea id="f-msg" name="mensaje" required placeholder="Qué quieres digitalizar, qué piezas necesitas, plazos…" aria-describedby="e-msg"></textarea><p class="f-err" id="e-msg" hidden></p></div>
+        <div class="f-row">
+          <div class="f-field"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="ana@empresa.com" aria-describedby="e-mail"><p class="f-err" id="e-mail" hidden></p></div>
+          <div class="f-field"><label for="f-tel">Teléfono <span class="f-opt">(opcional)</span></label><input id="f-tel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="600 000 000"></div>
+        </div>
+        <details class="f-more">
+          <summary>Añadir un comentario <span class="f-opt">(opcional)</span></summary>
+          <div class="f-field"><label class="sr" for="f-msg">Comentario</label><textarea id="f-msg" name="mensaje" placeholder="Plazos, lo que tienes hoy, dudas…"></textarea></div>
+        </details>
+        <input type="checkbox" name="botcheck" class="f-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="sr" id="f-err" role="alert"></p>
-        <p class="f-ok" id="f-ok" role="status" hidden></p>
         <div class="f-end">
-          <p class="f-note">Se abrirá tu programa de correo con el mensaje ya escrito. Solo usamos tus datos para responderte.</p>
-          <button class="btn btn-sig" type="submit">Continuar en tu correo</button>
+          <p class="f-note">Llega a info@favent.es. Solo usamos tus datos para responderte.</p>
+          <button class="btn btn-sig" type="submit" id="f-send">Enviar solicitud<span class="f-count" id="f-count" hidden></span></button>
+        </div>
+        <div class="f-fail" id="f-fail" role="alert" hidden>
+          <p><b>No hemos podido enviarla.</b> Mándala tal cual por WhatsApp o por email: ya va escrita.</p>
+          <div class="f-fail-b"><a class="btn btn-light btn-sm" id="f-wa" href="https://wa.me/34633952154" target="_blank" rel="noopener">Enviar por WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a><a class="btn btn-ghost btn-sm" id="f-mail2" href="mailto:info@favent.es">Enviar por email</a></div>
         </div>
       </form>
+      <div class="form f-done" id="f-done" tabindex="-1" hidden>
+        <span class="f-done-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3>Solicitud enviada</h3>
+        <p>Gracias. La revisamos y te escribimos con una propuesta para tu negocio.</p>
+        <ul class="f-sum" id="f-sum"></ul>
+        <p class="f-note">¿Te corre prisa? Escríbenos por <a href="https://wa.me/34633952154" target="_blank" rel="noopener">WhatsApp<span class="sr"> (se abre en otra pestaña)</span></a>.</p>
+      </div>
+      <!--F_DATA-->
+      </div>
     </div>
   </section>
