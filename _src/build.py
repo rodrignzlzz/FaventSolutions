@@ -49,6 +49,7 @@ PART = {n[:-5]: read(SRC, 'partes', n) for n in os.listdir(os.path.join(SRC, 'pa
 # ---------------------------------------------------------------- iconos
 I_GO = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
 I_PLUS = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>'
+I_EYE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.8 10S4.8 4.5 10 4.5 18.2 10 18.2 10 15.2 15.5 10 15.5 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.4"/></svg>'
 I_DOWN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 9 10 13.5 14.5 9M4 16.5h12"/></svg>'
 I_WA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.8a7.2 7.2 0 0 0-6.2 10.9L3 17l3.4-.8A7.2 7.2 0 1 0 10 2.8z"/></svg>'
 I_NFC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M7 8.5a5 5 0 0 1 0 7"/><path d="M11 6a8.5 8.5 0 0 1 0 12"/><path d="M15 3.5a12 12 0 0 1 0 17"/></svg>'
@@ -309,13 +310,28 @@ def counts(s):
     return '%d productos: %d ya funcionan y %d a medida' % (n, ok, n - ok)
 
 
-def sector_rows():
-    out = ''
-    for key, path, short, _, _ in SECT:
-        s = CAT['sectores'][key]
-        out += ('<a class="srow" href="/%s/"><h3>%s</h3><div><p>%s</p><small>%s</small></div><span class="go">%s</span></a>\n'
-                % (path, e(short), e(s['titular']), e(counts(s)), I_GO))
-    return '<div class="srows">\n' + out + '</div>'
+def scard(name, sl, pdf, pg=None, anchor=False):
+    """Tarjeta de sector: foto, nombre y su PDF (ver o descargar). Con ratón, los dos botones salen al pasar por encima."""
+    n = e(name)
+    return ('<li class="scard"%s><img src="/img/sec/%s.webp" width="640" height="480" alt="" loading="lazy" decoding="async">'
+            '<div class="scard-b"><h3>%s</h3>%s</div><div class="scard-act">'
+            '<a class="ib" href="/pdf/%s" target="_blank" rel="noopener" title="Ver el PDF">%s<span class="sr">Ver el PDF de %s (se abre en otra pestaña)</span></a>'
+            '<a class="ib" href="/pdf/%s" download title="Descargar el PDF">%s<span class="sr">Descargar el PDF de %s</span></a></div></li>\n'
+            % (' id="%s"' % sl if anchor else '', sl, n,
+               '<a class="scard-pg" href="%s">Ver la página<span class="sr"> de %s</span></a>' % (pg, n) if pg else '',
+               pdf, I_EYE, n, pdf, I_DOWN, n))
+
+
+FOTOS_SEC = '<p class="ex" style="margin-top:14px">Fotos de referencia, de Unsplash.</p>'
+
+
+def sector_cards():
+    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + '</ul>'
+
+
+def mas_cards():
+    return '<ul class="scards s5">\n' + ''.join(
+        scard(m['sector'], slug(m['sector']), 'sectores/Favent-Solutions-%s.pdf' % slug(m['sector']), anchor=True) for m in CAT['mas_sectores']) + '</ul>'
 
 
 # ---------------------------------------------------------------- pantallas dibujadas (ejemplos de sector)
@@ -453,8 +469,9 @@ def build_home():
         <h2 class="h2" id="h-sect">Software para tu sector<span class="dot"></span></h2>
         <p class="lead">Cada sector tiene sus problemas de siempre. Para cada uno, el producto que lo resuelve y lo que cambia en tiempo, control y ventas.</p>
       </div>
-      ''' + sector_rows() + '''
-      <div class="mores"><a class="more" href="/sectores/#mas">Ver los ''' + str(len(c['mas_sectores'])) + ''' sectores restantes</a><a class="more" href="/sectores/#pdf">Ver los catálogos en PDF</a></div>
+      ''' + sector_cards() + '''
+      ''' + FOTOS_SEC + '''
+      <div class="mores"><a class="more" href="/sectores/#mas">Ver los ''' + str(len(c['mas_sectores'])) + ''' sectores restantes</a><a class="more" href="/pdf/">Ver todos los catálogos en PDF</a></div>
     </div>
   </section>
 
@@ -614,24 +631,13 @@ def build_sector(key, path, short, para, pdf):
         body += downloads([(pdf, '%s: un producto por página' % short)])
     body += cta_band()
     return page(path + '/index.html', '%s: %s | Favent Solutions' % (short, s['titular'][0].lower() + s['titular'][1:]),
-                '%s %s' % (s['subtitulo'], counts(s).capitalize() + '.'), 'sectores', body)
+                '%s %d productos.' % (s['subtitulo'], len(s['productos'])), 'sectores', body)
 
 
 def build_sectores():
     mas = CAT['mas_sectores']
-    rows = ''
-    for m in mas:
-        ok = sum(1 for p in m['pasos'] if p['ya_funciona'])
-        t = tag('%d de %d ya funcionan' % (ok, len(m['pasos'])), True) if ok else tag('A medida')
-        steps = ''.join('<li%s><span>%d</span>%s%s</li>' % (' class="ok"' if p['ya_funciona'] else '', i + 1, e(p['nombre']), '<em>Ya funciona</em>' if p['ya_funciona'] else '')
-                        for i, p in enumerate(m['pasos']))
-        rows += '''
-        <details class="prod" id="%s">
-          <summary><span class="prod-n">%s</span><span class="prod-m">%s</span>%s%s</summary>
-          <ol class="way">%s</ol>
-        </details>''' % (slug(m['sector']), e(m['sector']), e(m['problema']), t, I_PLUS, steps)
     body = phero([('Sectores', None)], 'Tu sector, paso a paso',
-                 'Cuatro sectores con su catálogo completo y %d más con su camino, de la landing a todo el negocio en el móvil.' % len(mas))
+                 'Cuatro sectores con su catálogo completo y %d más con su camino, de la landing a todo el negocio en el móvil. Cada tarjeta es su PDF: se puede ver o descargar.' % len(mas))
     body += '''
   <section class="band first" aria-labelledby="h-cuatro">
     <div class="wrap">
@@ -644,19 +650,18 @@ def build_sectores():
     <div class="wrap">
       <div class="head">
         <h2 class="h2" id="h-mas">%d sectores más<span class="dot"></span></h2>
-        <div style="display:grid;gap:16px"><p class="lead">Todo negocio con clientes, reservas o equipo se puede digitalizar. Cada sector, con su camino en cinco pasos.</p>
-        <ul class="legend"><li>%sEse paso ya está hecho en la app de Favent.</li></ul></div>
+        <p class="lead">Todo negocio con clientes, reservas o equipo se puede digitalizar. Cada sector tiene su PDF, con su camino en cinco pasos.</p>
       </div>
-      <div class="prods">%s
-      </div>
+      %s
+      %s
       <p class="note" style="margin-top:24px">¿No ves tu sector? Escríbenos igualmente: casi siempre se parte de una landing con reservas y una agenda.</p>
     </div>
   </section>
-''' % (sector_rows(), len(mas), tag('Ya funciona', True), rows)
-    body += downloads(PDFS_SECT)
+''' % (sector_cards(), len(mas), mas_cards(), FOTOS_SEC)
+    body += downloads([PDF_MAS], title='Todos juntos')
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
-                'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más con su camino paso a paso.' % len(mas),
+                'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más, cada uno con su PDF.' % len(mas),
                 'sectores', body)
 
 
@@ -718,9 +723,10 @@ def build_pdfs():
   <section class="band first" aria-label="Catálogos en PDF">
     <div class="wrap">
       <ul class="dls">%s</ul>
+      <a class="more" href="/sectores/#mas">Ver el PDF de cada uno de los %d sectores restantes</a>
     </div>
   </section>
-''' % ''.join(pdf_row(f, n) for f, n in PDFS)
+''' % (''.join(pdf_row(f, n) for f, n in PDFS), len(CAT['mas_sectores']))
     body += cta_band()
     return page('pdf/index.html', 'Catálogos en PDF | Favent Solutions',
                 'Los catálogos de Favent Solutions en PDF: webs, náutica, restaurantes, alojamientos, transporte de vehículos, más sectores, proyectos y piezas. Para ver o descargar.',

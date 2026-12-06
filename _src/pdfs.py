@@ -145,6 +145,17 @@ html,body{margin:0;padding:0;background:#090A0C;-webkit-print-color-adjust:exact
 .pg .shots{gap:24px}
 .pg .shots figcaption{font-size:16px}
 .pg .shots-ex{margin:18px 0 0;font-size:13px}
+/* un sector: portada con foto y camino en cinco pasos */
+.pg.dark.foto .cv{max-width:610px}
+.cv-ph{position:absolute;right:72px;top:191px;width:450px;height:338px;margin:0}
+.cv-ph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-4);border:1px solid var(--line-2)}
+.cv-ph figcaption{position:absolute;left:0;top:100%;margin-top:10px;font-size:12px;line-height:1.3;color:var(--ink-subtle);white-space:nowrap}
+.w5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;flex:1;align-content:center;list-style:none;margin:0;padding:0}
+.w5 li{display:grid;gap:14px;align-content:start;justify-items:start;padding-top:22px;border-top:2px solid var(--line-3)}
+.w5 li.ok{border-top-color:var(--sig)}
+.w5 i{font:400 15px/1 var(--m);color:var(--ink-subtle);font-style:normal}
+.w5 li.ok i{color:var(--sig-soft)}
+.w5 b{font-size:23px;font-weight:500;line-height:1.22;letter-spacing:-.02em;min-height:4.9em}
 '''
 
 ART = ('<svg class="cv-art" viewBox="0 0 560 560" fill="none" aria-hidden="true">'
@@ -160,13 +171,16 @@ class Doc:
 
     def add(self, body, kind=''):
         n = len(self.pages) + 1
-        foot = '' if kind == 'dark' else '<div class="pf"><span class="pf-l">%s<em>%s</em></span><span>%02d</span></div>' % (B.LOGO, e(self.section), n)
+        foot = '' if kind.startswith('dark') else '<div class="pf"><span class="pf-l">%s<em>%s</em></span><span>%02d</span></div>' % (B.LOGO, e(self.section), n)
         self.pages.append('<section class="pg %s">%s%s</section>' % (kind, body, foot))
 
-    def cover(self, kicker, title, lead, note):
+    def cover(self, kicker, title, lead, note, photo=None):
+        art = ART if not photo else ('<figure class="cv-ph"><img src="/img/sec/%s.webp" width="640" height="480" alt="">'
+                                     '<figcaption>Foto de referencia, de Unsplash</figcaption></figure>' % photo)
         self.add('%s<div class="cv"><p class="cv-k">%s</p><h1%s>%s<span class="dot"></span></h1><p class="lead">%s</p></div>'
                  '<div class="cv-b">%s</div>%s'
-                 % (B.LOGO, e(kicker), ' class="long"' if len(title) > 38 else '', e(title), e(lead), e(note), ART), 'dark')
+                 % (B.LOGO, e(kicker), ' class="long"' if len(title) > (30 if photo else 38) else '', e(title), e(lead), e(note), art),
+                 'dark foto' if photo else 'dark')
 
     def contact(self, title='Hablemos de tu negocio', lead='Cuéntanos qué quieres digitalizar y te respondemos con una propuesta.'):
         self.add('%s<div class="cv"><h1>%s<span class="dot"></span></h1><p class="lead">%s</p>'
@@ -175,7 +189,7 @@ class Doc:
 
     def html(self):
         body = ''.join(self.pages).replace(' loading="lazy"', '')
-        for name in sorted(set(re.findall(r'/img/((?:cap/)?[a-z0-9-]+)\.webp', body))):
+        for name in sorted(set(re.findall(r'/img/((?:cap/|sec/)?[a-z0-9-]+)\.webp', body))):
             jpg = os.path.join(TMP, 'img', *(name + '.jpg').split('/'))
             if not os.path.exists(jpg):
                 os.makedirs(os.path.dirname(jpg), exist_ok=True)
@@ -384,6 +398,21 @@ def piezas(fname):
     return d
 
 
+def uno(m):
+    """El PDF de uno de los sectores de «más sectores»: portada con su foto, el camino en cinco pasos y contacto."""
+    sl = B.slug(m['sector'])
+    d = Doc('sectores/Favent-Solutions-%s.pdf' % sl, m['sector'])
+    d.cover('Sectores', m['sector'], '%s Así se digitaliza, en cinco pasos: de la landing a todo el negocio en el móvil.' % m['problema'],
+            'Empieza por el primero y añade el resto cuando lo necesites.', photo=sl)
+    has_ok = any(p['ya_funciona'] for p in m['pasos'])
+    d.add(head('Tu camino en cinco pasos', legend('', has_ok)) + '<ol class="w5">%s</ol>' % ''.join(
+        '<li%s><i>%02d</i><b>%s</b>%s</li>' % (' class="ok"' if p['ya_funciona'] else '', k + 1, e(p['nombre']),
+                                              B.tag('Ya funciona', True) if p['ya_funciona'] else B.tag('A medida'))
+        for k, p in enumerate(m['pasos'])))
+    d.contact()
+    return d
+
+
 DOCS = [  # (clave, documento)
     ('webs', lambda: webs('Favent-Solutions-Webs.pdf')),
     ('nautica', lambda: sector('nautica', 'Náutica', 'náutica', 'Favent-Solutions-Nautica.pdf')),
@@ -393,7 +422,7 @@ DOCS = [  # (clave, documento)
     ('mas', lambda: mas('Favent-Solutions-Mas-sectores.pdf')),
     ('proyectos', lambda: proyectos('Favent-Solutions-Proyectos.pdf')),
     ('piezas', lambda: piezas('Favent-Solutions-Piezas.pdf')),
-]
+] + [('sec-' + B.slug(m['sector']), lambda m=m: uno(m)) for m in B.CAT['mas_sectores']]  # «sectores» los elige todos
 
 
 def main():
@@ -415,12 +444,13 @@ def main():
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         for key, make in DOCS:
-            if only and key not in only:
+            if only and key not in only and not (key.startswith('sec-') and 'sectores' in only):
                 continue
             d = make()
             with open(os.path.join(TMP, key + '.html'), 'w', encoding='utf-8', newline='\n') as f:
                 f.write(d.html())
-            out = os.path.join(B.ROOT, 'pdf', d.fname)
+            out = os.path.join(B.ROOT, 'pdf', *d.fname.split('/'))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
             subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--no-pdf-header-footer', '--hide-scrollbars',
                             '--user-data-dir=' + os.path.join(TMP, 'perfil'), '--virtual-time-budget=6000',
                             '--print-to-pdf=' + out, 'http://127.0.0.1:%d/_src/_print/%s.html' % (port, key)],

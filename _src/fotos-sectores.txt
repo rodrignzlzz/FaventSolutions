@@ -1,0 +1,37 @@
+# Fotos de las tarjetas de sector (img/sec/<sector>.webp, 640 x 480).
+# Todas de Unsplash, con la licencia gratuita de Unsplash (no son de Unsplash+). Elegidas sin logotipos ni nombres de negocios a la vista.
+# Original: https://images.unsplash.com/<id>
+nautica  photo-1503634192480-e77a6436f075
+restaurantes  photo-1578195759404-deb08e9615a3
+alojamientos  photo-1631049307264-da0ec9d70304
+transporte-de-vehiculos  photo-1742940796395-b2a614941353
+rent-a-car-y-alquiler-de-motos  photo-1503434396599-58ba8a18d932
+excursiones-y-actividades  photo-1671210182199-e10c2ff6bade
+escuelas-de-buceo-vela-y-surf  photo-1722515261499-6f5c955a99d6
+ciclismo  photo-1534787238916-9ba6764efd4f
+puertos-deportivos-y-varaderos  photo-1547205725-2a24bf99d0b8
+beach-clubs  photo-1736322817916-abdc83fd0161
+traslados-y-conductores-privados  photo-1485291571150-772bcfc10da5
+bodegas-almazaras-y-agroturismos  photo-1637181155600-f4487dabf8ba
+fincas-de-bodas-y-eventos  photo-1665607437981-973dcd6a22bb
+peluquerias-estetica-y-spas  photo-1633681926022-84c23e8cb2d6
+gimnasios-padel-y-estudios  photo-1646649853703-7645147474ba
+gestoras-de-alquiler-vacacional  photo-1613490493576-7fde63acd811
+limpieza-piscinas-y-jardines  photo-1742353980377-b8e42932c590
+talleres-mecanicos-y-nauticos  photo-1771340012319-0b4fca008b54
+golf  photo-1632946269126-0f8edbe8b068
+academias-y-campus-de-verano  photo-1581726707445-75cbe4efc586
+clinicas-dentales-fisio-y-psicologia  photo-1629909613654-28e377c37b09
+veterinarias  photo-1630438994394-3deff7a591bf
+inmobiliarias  photo-1748063578185-3d68121b11ff
+autoescuelas  photo-1553782097-130fef5d3e27
+comercio-local-y-tiendas  photo-1472851294608-062f824d29cc
+panaderias-pastelerias-y-obradores  photo-1608198093002-ad4e005484ec
+catering-y-organizadores-de-eventos  photo-1555244162-803834f70033
+alquiler-de-kayaks-paddle-y-material-de-playa  photo-1617083001984-9bced23d3086
+yoga-retiros-y-bienestar  photo-1544367567-0f2fcb009e0b
+guias-turisticos-y-free-tours  photo-1759150509658-5bf20a013598
+lavanderias-y-tintorerias  photo-1775380900537-51cbb8ea9888
+coworkings-y-salas  photo-1770816307817-2fa6131e3a9b
+floristerias  photo-1589244159943-460088ed5c92
+fotografos-y-estudios  photo-1471341971476-ae15ff5dd4ea
