@@ -96,6 +96,8 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 
 ## Pendientes
 1. Email de contacto: `info@favent.es` (confirmado el 4 dic 2026). Valorar uno del dominio propio (p. ej. `info@faventsolutions.com`, ya hay Private Email).
-2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
+2. Páginas legales: ya escritas (`build_legal()`: `/aviso-legal/` y `/privacidad/`, que incluye cookies: la web no usa ninguna). Se generan y se enlazan en el pie solo cuando estén rellenos `titular`, `nif` y `domicilio` en `LEGAL` (`_src/build.py`). Faltan esos datos del dueño.
+5. Analítica sin cookies: poner en `GOATCOUNTER` el código de la cuenta de GoatCounter cuando el dueño la cree; la privacidad lo menciona sola.
+6. Versión en inglés y en polaco (pedida el 6 dic 2026).
 3. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC. El dueño las generará con Higgsfield.
 4. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.

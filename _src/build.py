@@ -18,6 +18,14 @@ MAIL = 'info@favent.es'
 ZRES = 'https://zafiro-reservas.vercel.app/?lang=es'  # la web de reservas de Zafiro Boat (proyecto real)
 HOY = '2026-12-06'
 
+# Datos de la empresa para el aviso legal y la privacidad. Mientras falte alguno, las páginas legales no se
+# generan ni se enlazan (no se publica un aviso legal con huecos). Los da el dueño.
+LEGAL = {'titular': '', 'nif': '', 'domicilio': '', 'registro': ''}  # registro: datos registrales (opcional)
+LEGAL_OK = all(LEGAL[k] for k in ('titular', 'nif', 'domicilio'))
+# Analítica sin cookies con GoatCounter: el código de la cuenta (p. ej. 'faventsolutions' para
+# faventsolutions.goatcounter.com). Vacío = sin analítica.
+GOATCOUNTER = ''
+
 
 def read(*p):
     return io.open(os.path.join(*p), encoding='utf-8').read()
@@ -171,7 +179,7 @@ def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa
         <ul><li><a href="/piezas/">Piezas NFC y QR</a></li><li><a href="https://www.favent.app" target="_blank" rel="noopener" translate="no">Favent<span class="sr" translate="yes"> (se abre en otra pestaña)</span></a></li><li><a href="{contact}">Contacto</a></li><li><a href="{wa}" target="_blank" rel="noopener">WhatsApp {wa_txt}{new_tab}</a></li><li><a href="mailto:{mail}">{mail}</a></li></ul>
       </div>
     </div>
-    <div class="ft-bot"><span>© <span id="yr">2026</span> Favent Solutions</span><span>Hecho en casa, como todo lo que hacemos.</span></div>
+    <div class="ft-bot"><span>© <span id="yr">2026</span> Favent Solutions</span>{legal}<span>Hecho en casa, como todo lo que hacemos.</span></div>
   </div>
 </footer>
 
@@ -180,12 +188,14 @@ def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa
 {mt}  <a href="{contact}">Contacto</a>
 </nav>
 
-<script src="/assets/site.js?v={js}"></script>
+<script src="/assets/site.js?v={js}"></script>{gc}
 </body>
 </html>
 '''.format(title=e(title), desc=e(desc), url=url, css=css, js=js, logo=LOGO, nav=nav, mt=mt, body=body.rstrip('\n'),
            contact=contact, top=top, toplabel='volver arriba' if home else 'inicio', sect_links=sect_links,
            wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '', site=SITE,
+           gc=('\n<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' % GOATCOUNTER) if GOATCOUNTER else '',
+           legal='<span class="ft-legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad y cookies</a></span>' if LEGAL_OK else '',
            robots='<meta name="robots" content="noindex">\n' if noindex else '<link rel="canonical" href="%s">\n' % url,
            ld='\n<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False) if ld else '')
     # WhatsApp con el mensaje ya escrito, que dice desde qué página escribe el cliente
@@ -811,6 +821,47 @@ def build_piezas():
 
 
 # ================================================================ SITEMAP
+def legal_page(rel, title, h1, lead, sections):
+    body = phero(None, h1, lead)
+    body += '''
+  <section class="band first" aria-label="%s">
+    <div class="wrap legal">%s
+      <p class="legal-upd">Última actualización: %s.</p>
+    </div>
+  </section>
+''' % (e(h1), ''.join('\n      <h2>%s</h2>%s' % (e(t), ''.join('<p>%s</p>' % x for x in ps)) for t, ps in sections), HOY_TXT)
+    return page(rel, title + ' | Favent Solutions', lead, '', body)
+
+
+HOY_TXT = '6 de diciembre de 2026'
+
+
+def build_legal():
+    L = {k: e(v) for k, v in LEGAL.items()}
+    who = '%s, con NIF %s y domicilio en %s%s' % (L['titular'], L['nif'], L['domicilio'], ('. ' + L['registro']) if L['registro'] else '')
+    mail = '<a href="mailto:%s">%s</a>' % (MAIL, MAIL)
+    u1 = legal_page('aviso-legal/index.html', 'Aviso legal', 'Aviso legal', 'Quién está detrás de esta web y las condiciones para usarla.', [
+        ('Titular de la web', ['En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), te informamos de que esta web, www.faventsolutions.com, pertenece a %s.' % who,
+                               'Contacto: %s y WhatsApp %s.' % (mail, WA_TXT)]),
+        ('Uso de la web', ['La web da información sobre nuestros servicios de digitalización: webs, software y piezas con QR y NFC. Usarla implica aceptar estas condiciones.',
+                           'Las pantallas dibujadas y los datos que aparecen en ellas son de ejemplo y van marcados como tales. Las capturas de proyectos reales se enseñan con permiso de sus titulares.']),
+        ('Propiedad intelectual', ['Los textos, el diseño, el logotipo y el código de esta web son de Favent Solutions o se usan con licencia. Las marcas y capturas de los proyectos pertenecen a sus titulares. Las fotos de referencia son de Pexels y Unsplash, con su licencia.',
+                                   'No se permite copiar ni reutilizar el contenido sin autorización por escrito.']),
+        ('Enlaces', ['Esta web enlaza con otras (por ejemplo, las de nuestros proyectos y WhatsApp). No somos responsables de su contenido ni de sus condiciones.']),
+        ('Ley aplicable', ['Estas condiciones se rigen por la ley española.'])])
+    u2 = legal_page('privacidad/index.html', 'Privacidad y cookies', 'Privacidad y cookies', 'Qué datos recogemos, para qué y cómo puedes ejercer tus derechos. Esta web no usa cookies.', [
+        ('Responsable', ['El responsable del tratamiento de tus datos es %s. Puedes escribirnos a %s.' % (who, mail)]),
+        ('Qué datos tratamos y para qué', ['Cuando nos envías el formulario de contacto tratamos tu nombre, tu email y, si los das, tu empresa, tu teléfono, tu sector, lo que te interesa y tu comentario. Los usamos solo para responderte y prepararte una propuesta.',
+                                          'Si nos escribes por WhatsApp o por email, tratamos los datos que nos mandes, con la misma finalidad.']),
+        ('Base legal', ['Tratamos estos datos porque nos los pides tú para recibir información o una propuesta (medidas precontractuales, art. 6.1.b del RGPD) y con tu consentimiento al enviarlos (art. 6.1.a).']),
+        ('Cuánto tiempo los guardamos', ['Mientras dure la conversación y, si llegamos a trabajar juntos, durante la relación y los plazos que exija la ley. Si no, los borramos como máximo un año después del último contacto.']),
+        ('Quién más los ve', ['No vendemos ni cedemos tus datos. El formulario se envía con Web3Forms, que nos lo hace llegar por email; la web está alojada en GitHub Pages. Ambos actúan como encargados del tratamiento.' + (' Para contar visitas usamos GoatCounter, que no usa cookies ni guarda datos que te identifiquen.' if GOATCOUNTER else ''),
+                              'Algunos de estos servicios están fuera de la Unión Europea y trabajan con las garantías que prevé el RGPD.']),
+        ('Tus derechos', ['Puedes pedir acceder a tus datos, corregirlos, borrarlos, limitar u oponerte a su uso y llevártelos, escribiendo a %s. Si crees que no los tratamos bien, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).' % mail]),
+        ('Cookies', ['Esta web no usa cookies: ni de publicidad, ni de análisis, ni propias. Por eso no te pedimos que las aceptes.' + (' Las visitas se cuentan con GoatCounter, sin cookies.' if GOATCOUNTER else '')])])
+    return [u1, u2]
+
+
 def build_404():
     body = phero(None, 'No encontramos esta página', 'Puede que la dirección haya cambiado. Desde aquí llegas a todo lo que hacemos.',
                  '\n      <div class="row-cta"><a class="btn btn-sig" href="/">Ir al inicio</a><a class="btn btn-ghost" href="/sectores/">Ver los sectores</a><a class="btn btn-ghost" href="/webs/">Ver las webs</a></div>')
@@ -828,6 +879,8 @@ def main():
     urls = [build_home(), build_webs(), build_sectores()]
     urls += [build_sector(*s) for s in SECT]
     urls += [build_proyectos(), build_piezas(), build_pdfs()]
+    if LEGAL_OK:
+        urls += build_legal()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
