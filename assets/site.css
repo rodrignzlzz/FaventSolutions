@@ -878,6 +878,7 @@ footer{padding:64px 0 40px;border-top:1px solid var(--line)}
   .exs{grid-template-columns:minmax(0,1fr) 34%}
 }
 @media (pointer:coarse){
+  .proj-id a,.proj-d .uses a{display:inline-block;padding:12px 0}
   .crumb a{display:inline-flex;align-items:center;min-height:44px}
   .crumb{align-items:center}
 }

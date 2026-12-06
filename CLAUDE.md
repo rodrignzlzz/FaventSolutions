@@ -28,6 +28,13 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
 - Se envía con **Web3Forms** a `info@favent.es` (clave pública en `assets/site.js`, la misma cuenta que favent.app). Si el envío falla, aparece el mismo mensaje ya escrito para mandarlo por WhatsApp o por email. Campo trampa `botcheck` contra robots.
 - Al publicar la política de privacidad, mencionar Web3Forms como encargado del tratamiento.
 
+## Detalles técnicos (6 dic 2026)
+- Cada página lleva `og:image` (`img/og-image.jpg`, 1200×630, captura del inicio con el logotipo), `twitter:card`, icono de Apple (`img/apple-touch-icon.png`) y `site.webmanifest` (iconos `img/icon-192.png` e `img/icon-512.png`, sacados de `favicon.svg`). Si cambian, subir el `?v=` en `page()` de `_src/build.py`.
+- La portada lleva datos estructurados (`ORG`, `ProfessionalService`, zona Mallorca). `404.html` es la página de «no encontrada» (sin indexar).
+- Todos los enlaces de WhatsApp llevan el mensaje ya escrito con la página desde la que se escribe (`wa_link()`; `page()` los cambia solos).
+- Títulos de sector cortos para Google: «Software para … | Favent Solutions».
+- La portada ya no repite los proyectos (salen en «Webs» y en `/proyectos/`).
+
 ## Diseño: identidad «Señal» (rediseño del 5 dic 2026, paleta «Latón» del 6 dic 2026)
 Parte de la base nocturna de favent.app, pero con identidad propia. Sistema definido en los tokens de `:root` de `assets/site.css`; no añadir valores sueltos.
 - **Color: paleta «Latón»** (elegida por el dueño el 6 dic 2026 entre cuatro, porque el azul le parecía chillón; **no volver al azul `#2F81FF`**). Carbón neutro `#0F1114` (`--canvas`) y un solo acento, **latón `#C9A76B`** (`--sig`; al pasar el ratón `#D9BC88`; en texto pequeño `#DCC394`, `--sig-soft`). Texto `#EEEBE5` / `#CFCBC3` / `#A9A49A` / `#8C877D`. Sobre el latón, el texto va oscuro (`--sig-deep` `#1A1509`). En las pantallas claras el acento es `--s-accent` `#86662B` sobre `--s-tint` `#F3ECDD`. El **rosa `#FF4F9A`** (`--fv-pink`) solo aparece en la tarjeta del producto Favent (`.feat-prod`); `.logo-w` es la palabra «favent.» de Favent, no la de Solutions.
@@ -93,7 +100,6 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 ## Pendientes
 1. Email de contacto: `info@favent.es` (confirmado el 4 dic 2026). Valorar uno del dominio propio (p. ej. `info@faventsolutions.com`, ya hay Private Email).
 2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
-3. Imagen social (`og:image`) e iconos PNG para Apple/Android a partir de `favicon.svg`.
 4. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC.
 5. Confirmar con el dueño si se puede nombrar y enseñar al cliente del proyecto de transporte de vehículos. Si dice que sí: poner sus capturas en la página y en el PDF de transporte y añadirlo a Proyectos.
 6. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.

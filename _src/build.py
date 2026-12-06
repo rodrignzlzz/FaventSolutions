@@ -6,6 +6,7 @@ Uso (desde la raíz del repositorio):  python _src/build.py
 Los textos del catálogo no se reescriben aquí: salen de catalogo.json.
 Estilos y script: assets/site.css y assets/site.js (se enlazan con un sello de versión).
 """
+import urllib.parse
 import hashlib, html, io, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -82,7 +83,19 @@ def cur(k, current):
     return ' aria-current="page"' if k == current else ''
 
 
-def page(rel, title, desc, current, body, home=False):
+def wa_link(where=''):
+    txt = 'Hola, vengo de la web de Favent Solutions%s y quiero información.' % ((' (%s)' % where) if where else '')
+    return WA + '?text=' + urllib.parse.quote(txt)
+
+
+ORG = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'Favent Solutions', 'url': SITE + '/',
+       'logo': SITE + '/img/icon-512.png', 'image': SITE + '/img/og-image.jpg',
+       'description': 'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC.',
+       'email': MAIL, 'telephone': '+34633952154', 'areaServed': {'@type': 'Place', 'name': 'Mallorca'},
+       'sameAs': ['https://www.favent.app']}
+
+
+def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa_from=None):
     css, js = ver('assets/site.css'), ver('assets/site.js')
     url = SITE + '/' + (rel[:-10] if rel.endswith('index.html') else rel)
     contact = '#contacto' if home else '/#contacto'
@@ -104,8 +117,15 @@ def page(rel, title, desc, current, body, home=False):
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="es_ES">
-<link rel="canonical" href="{url}">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<meta property="og:site_name" content="Favent Solutions">
+<meta property="og:image" content="{site}/img/og-image.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Favent Solutions: digitalizamos tu empresa">
+<meta name="twitter:card" content="summary_large_image">
+{robots}<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=1">
+<link rel="manifest" href="/site.webmanifest?v=1">{ld}
 <link rel="preload" href="/fonts/funnel-display-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/michroma-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={css}">
@@ -165,7 +185,11 @@ def page(rel, title, desc, current, body, home=False):
 </html>
 '''.format(title=e(title), desc=e(desc), url=url, css=css, js=js, logo=LOGO, nav=nav, mt=mt, body=body.rstrip('\n'),
            contact=contact, top=top, toplabel='volver arriba' if home else 'inicio', sect_links=sect_links,
-           wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '')
+           wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '', site=SITE,
+           robots='<meta name="robots" content="noindex">\n' if noindex else '<link rel="canonical" href="%s">\n' % url,
+           ld='\n<script type="application/ld+json">%s</script>' % json.dumps(ld, ensure_ascii=False) if ld else '')
+    # WhatsApp con el mensaje ya escrito, que dice desde qué página escribe el cliente
+    out = out.replace('href="%s"' % WA, 'href="%s"' % wa_link(wa_from if wa_from is not None else title.split(' | ')[0]))
     write(rel, out)
     return url
 
@@ -340,7 +364,7 @@ def drawn(panel_html, phone_html, what):
             % (panel_html, phone_html, tag('Vista de ejemplo'), e(what)))
 
 
-ZRES_LINK = '<a class="more" style="margin:0;min-height:0" href="%s" target="_blank" rel="noopener">Abrir la web de reservas%s</a>' % (ZRES, NEW_TAB)
+ZRES_LINK = '<a class="more" style="margin:0" href="%s" target="_blank" rel="noopener">Abrir la web de reservas%s</a>' % (ZRES, NEW_TAB)
 
 AGENDA = drawn(
     panel('panel.tumarca.com', 'Agenda de hoy', 'Sáb 17', [('Salidas', '3'), ('Personas', '14'), ('De la web', '2')],
@@ -507,17 +531,6 @@ def build_home():
     </div>
   </section>
 
-  <section class="band" id="proyectos" aria-labelledby="h-proj">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="h-proj">Proyectos reales<span class="dot"></span></h2>
-        <p class="lead">Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.</p>
-      </div>
-      <div class="caps-2">
-''' + ''.join('        <a class="pcard" href="/proyectos/#%s">%s<div class="pcard-t"><h3 translate="no">%s</h3><p>%s</p></div></a>\n' % (p['id'], win(p['shots'][0]), e(p['nombre']), e(p['tipo'])) for p in PROJ) + '''      </div>
-      <div class="row-cta"><a class="btn btn-light" href="/proyectos/">Ver los proyectos</a>''' + pdf_btn(PDF_PROJ) + '''</div>
-    </div>
-  </section>
 
   <section class="band" id="piezas" aria-labelledby="h-piezas">
     <div class="wrap">
@@ -533,7 +546,7 @@ def build_home():
 ''' + PART['favent'] + '\n' + PART['proceso'] + '\n' + PART['faq'] + '\n' + contacto
     return page('index.html', 'Favent Solutions: digitalizamos tu empresa',
                 'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.',
-                'inicio', body, home=True)
+                'inicio', body, home=True, ld=ORG, wa_from='')
 
 
 # ================================================================ WEBS
@@ -662,7 +675,7 @@ def build_sector(key, path, short, para, pdf):
     if pdf:
         body += downloads([(pdf, '%s: un producto por página' % short)])
     body += cta_band(sector=path)
-    return page(path + '/index.html', '%s: %s | Favent Solutions' % (short, s['titular'][0].lower() + s['titular'][1:]),
+    return page(path + '/index.html', 'Software para %s | Favent Solutions' % para,
                 '%s %s' % (s['subtitulo'], counts(s).capitalize() + '.'), 'sectores', body)
 
 
@@ -787,13 +800,26 @@ def build_piezas():
     body += '\n' + pz + '\n' + PART['statement'] + '\n' + PART['digitalizacion']
     body += downloads([PDF_PIEZAS])
     body += cta_band('Hablemos de tus piezas', 'Dinos qué negocio tienes y dónde irían las piezas. Te respondemos con una propuesta.')
-    return page('piezas/index.html', 'Piezas con QR y NFC en madera, metal, aluminio y PVC | Favent Solutions',
+    return page('piezas/index.html', 'Piezas con QR y NFC | Favent Solutions',
                 'Tarjetas de visita NFC, placas de reseñas y cartas con QR, diseñadas con tu marca y fabricadas en madera, metal, aluminio o PVC.',
                 'piezas', body)
 
 
 # ================================================================ SITEMAP
+def build_404():
+    body = phero(None, 'No encontramos esta página', 'Puede que la dirección haya cambiado. Desde aquí llegas a todo lo que hacemos.',
+                 '\n      <div class="row-cta"><a class="btn btn-sig" href="/">Ir al inicio</a><a class="btn btn-ghost" href="/sectores/">Ver los sectores</a><a class="btn btn-ghost" href="/webs/">Ver las webs</a></div>')
+    page('404.html', 'Página no encontrada | Favent Solutions', 'Esta página no existe o ha cambiado de dirección.', '', body, noindex=True)
+
+
+MANIFEST = {'name': 'Favent Solutions', 'short_name': 'Favent Solutions', 'start_url': '/', 'display': 'browser',
+            'background_color': '#0F1114', 'theme_color': '#0F1114', 'lang': 'es',
+            'icons': [{'src': '/img/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/img/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}
+
+
 def main():
+    build_404()
+    write('site.webmanifest', json.dumps(MANIFEST, ensure_ascii=False, indent=1) + '\n')
     urls = [build_home(), build_webs(), build_sectores()]
     urls += [build_sector(*s) for s in SECT]
     urls += [build_proyectos(), build_piezas(), build_pdfs()]
