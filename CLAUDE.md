@@ -19,7 +19,7 @@ Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (
   - `assets/site.css` y `assets/site.js`: estilos y script comunes. El generador les pone un sello `?v=` para que el navegador no use una copia vieja.
 - Rutas siempre desde la raíz (`/assets/…`, `/img/…`, `/fonts/…`).
 - `_src/` no se publica (GitHub Pages ignora las carpetas que empiezan por `_`), pero **el repositorio es público**: no guardar en él nada que no se pueda enseñar.
-- Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF descargables en `pdf/` (hoy, los de náutica, restaurantes y alojamientos).
+- Capturas de los proyectos en `img/cap/*.webp` (escritorio 1200×750, móvil 520×1125). PDF en `pdf/` (ver «PDF»).
 
 ## Diseño: identidad «Señal» (rediseño del 5 dic 2026, paleta «Latón» del 6 dic 2026)
 Parte de la base nocturna de favent.app, pero con identidad propia. Sistema definido en los tokens de `:root` de `assets/site.css`; no añadir valores sueltos.
@@ -38,7 +38,7 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - Referencias de diseño usadas (skills instaladas en `~/.claude/skills` y `~/.claude/commands`): `frontend-design`, `ui-ux-pro-max`, `impeccable`, `web-interface-guidelines` y `emil-design-eng`.
 
 ## Estructura de la web (6 dic 2026)
-- Páginas: `/` inicio · `/webs/` (las 9 piezas de web, antes y ahora, con su captura) · `/sectores/` (los cuatro sectores con catálogo y los 30 de «más sectores») · `/nautica/`, `/restaurantes/`, `/alojamientos/`, `/transporte-de-vehiculos/` (problemas, por dónde empezar, productos y packs) · `/proyectos/` · `/piezas/` (piezas físicas y qué es digitalizar).
+- Páginas: `/` inicio · `/pdf/` (catálogos en PDF) · `/webs/` (las 9 piezas de web, antes y ahora, con su captura) · `/sectores/` (los cuatro sectores con catálogo y los 30 de «más sectores») · `/nautica/`, `/restaurantes/`, `/alojamientos/`, `/transporte-de-vehiculos/` (problemas, por dónde empezar, productos y packs) · `/proyectos/` · `/piezas/` (piezas físicas y qué es digitalizar).
 - Menú: Webs, Sectores, Proyectos, Piezas y el botón «Hablemos». Barra del móvil: Webs, Sectores, Proyectos, Contacto. La web se usa **para enseñarla en el móvil durante una visita** y para que el cliente la vea después: comprobar siempre a 375 y 320 px.
 - Inicio: titular y placa → recorrido del restaurante (`#stage`) → `#webs` → `#sectores` → `#proyectos` → `#piezas` (fotos de referencia) → `#favent` → `#proceso` → `#faq` → `#contacto`.
 - Página de sector: cada producto es una fila que se abre (problema → mejora, y dentro tiempo, control, ventas y el detalle en tres puntos) con su etiqueta. Los packs no llevan precio (el catálogo no trae precios).
@@ -46,7 +46,7 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 
 ## Ejemplos de web con reservas: Zafiro Boat (6 dic 2026)
 - **El ejemplo de web con reservas es la de Zafiro Boat**, que es real y funciona entera (lo pidió el dueño): `https://zafiro-reservas.vercel.app/?lang=es` (constante `ZRES` en `_src/build.py`; se llega desde «Reservar ahora» en zafiroboat.com). Calendario con los días libres, horarios con precio, señal del 50 % con tarjeta (Stripe) y tres idiomas.
-- **El dueño mandó quitar los conceptos de diseño (Marea Alta, Pedal Norte) y la demo «Lumen Boats» porque le parecen muy feos. No volver a ponerlos** en la web: ni sus páginas (`/conceptos/`, `/demo-reservas/`), ni sus capturas. Por eso tampoco se ofrecen los tres PDF que los traen (`Favent-Landings.pdf`, `Favent-Webs-cliente.pdf` y `Favent-Webs-con-reservas.pdf`): se quitaron de `pdf/` y de la página de Webs el 6 dic 2026, hasta que el dueño tenga una versión sin ellos. Están en la carpeta del encargo.
+- **El dueño mandó quitar los conceptos de diseño (Marea Alta, Pedal Norte) y la demo «Lumen Boats» porque le parecen muy feos. No volver a ponerlos** en la web: ni sus páginas (`/conceptos/`, `/demo-reservas/`), ni sus capturas. Tampoco los PDF del encargo que los traen: se sustituyeron por los nuevos (ver «PDF»).
 - Piezas de `/webs/`: la 5 (diseño a medida) enseña la portada de Zafiro; la 6, sus excursiones; la 7 y la 8, su web de reservas (`img/cap/zres-*.webp`: día y horarios, y pago de la señal); la 9 (agenda) va con una pantalla dibujada («Vista de ejemplo»), porque la agenda de Zafiro es privada y tiene datos de sus clientes. El campo `ejemplo` de `_src/catalogo.json` se cambió para que cada etiqueta diga lo que se ve.
 - Las capturas `zres-*` se hicieron con Chrome sin ventana, eligiendo día y horario en la página y **sin enviar el formulario**. Es la web de un cliente: no hacer reservas de prueba en ella.
 
@@ -56,11 +56,18 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - **El cliente del proyecto de transporte de vehículos**: el software es un proyecto real, pero **el dueño no ha confirmado que se pueda nombrar ni enseñar**. Su nombre está en el `ENCARGO.md` del 6 dic 2026 (carpeta del encargo, fuera del repositorio). Hasta que lo confirme:
   - No nombrarlo en la web ni en ningún archivo del repositorio, tampoco aquí ni en los mensajes de commit: el repositorio es público. En `_src/catalogo.json` la nota que lo citaba dice «un proyecto real de transporte de vehículos».
   - La página de transporte va con pantallas dibujadas («Vista de ejemplo»).
-  - No publicar `Favent-Vehiculos-cliente.pdf` (lo nombra y trae sus capturas) ni `Favent-Mas-sectores.pdf` (lo nombra una vez). `Favent-Mas-sectores-2.pdf` es la segunda parte y se guarda hasta poder publicar las dos. Los tres están en la carpeta del encargo, fuera del repositorio.
+  - No publicar los PDF del encargo `Favent-Vehiculos-cliente.pdf` (lo nombra y trae sus capturas) ni `Favent-Mas-sectores.pdf` (lo nombra una vez). Los PDF nuevos de transporte y de más sectores no lo nombran y sí se publican.
 - North Luxury Transfers va sin enlace: el encargo no trae su dirección web.
 - **Fotos**: solo propias o con licencia. No usar fotos de North Luxury Transfers ni de Zafiro Boat fuera de sus capturas: son de esos clientes.
 - **Vocabulario**: «quien recomienda» y «quien presta el servicio». No usar «comisionista», «prescriptor» ni «proveedor».
-- Los PDF de `pdf/` llevan la marca de favent.app (rosa) y se ofrecen como descarga tal cual.
+
+## PDF (6 dic 2026)
+- El dueño pidió **PDF nuevos y que todos se puedan ver o descargar desde la web**. Los seis de `pdf/` (`Favent-Solutions-Webs`, `-Nautica`, `-Restaurantes`, `-Alojamientos`, `-Transporte-de-vehiculos` y `-Mas-sectores`) los genera **`python _src/pdfs.py`** desde `_src/catalogo.json`, con la identidad de la web (carbón y latón). Sustituyen a los nueve PDF del encargo (marca rosa de favent.app), que siguen en la carpeta del encargo, fuera del repositorio.
+- Formato: diapositivas de 1280 × 720 px (16:9, igual que los del encargo). Sector: portada, «lo que pasa hoy y por dónde empezar», índice, un producto por página, packs y contacto. Webs: una pieza por página con su captura. Más sectores: tres sectores por página.
+- Cómo funciona: `pdfs.py` escribe páginas HTML temporales en `_src/_print/` (ignorada por git) con `assets/site.css` más sus propios estilos (constante `CSS`), las sirve en local e imprime con Chrome sin ventana. Hacen falta Chrome y Pillow. Las clases propias no deben chocar con las de la web (pasó con `.pn`).
+- **Orden**: `python _src/pdfs.py` y después `python _src/build.py`, porque la web lee de cada PDF sus páginas y su tamaño. Regenerar los PDF al cambiar el catálogo, las capturas o los estilos que comparten.
+- En la web cada PDF es una fila `.dls` con dos botones: «Ver» (pestaña nueva) y «Descargar» (`download`). Están en la página de cada sector, en `/webs/`, en `/sectores/` y todos juntos en **`/pdf/`** («Catálogos en PDF», enlazada desde el pie). La lista es `PDFS` en `_src/build.py`.
+- Para revisar un PDF de verdad (no el HTML) se pueden pasar sus páginas a PNG con el lector de PDF de Windows (`Windows.Data.Pdf` desde PowerShell).
 
 ## Posicionamiento y contenido (5 dic 2026)
 - **Lo principal es la digitalización de negocios y el aspecto premium de las piezas físicas ligadas a ella** (tarjetas NFC, placas de reseñas, cartas y catálogos con QR). Software, webs y apps son «lo que hay detrás de cada pieza», no el titular.
@@ -81,5 +88,5 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
 3. Imagen social (`og:image`) e iconos PNG para Apple/Android a partir de `favicon.svg`.
 4. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC.
-5. Confirmar con el dueño si se puede nombrar y enseñar al cliente del proyecto de transporte de vehículos. Si dice que sí: publicar los tres PDF guardados, poner sus capturas en la página de transporte y añadirlo a Proyectos.
+5. Confirmar con el dueño si se puede nombrar y enseñar al cliente del proyecto de transporte de vehículos. Si dice que sí: poner sus capturas en la página y en el PDF de transporte y añadirlo a Proyectos.
 6. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.

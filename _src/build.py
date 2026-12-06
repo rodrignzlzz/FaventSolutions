@@ -61,12 +61,16 @@ NEW_TAB = '<span class="sr"> (se abre en otra pestaña)</span>'
 
 # ---------------------------------------------------------------- sectores
 SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
-    ('nautica', 'nautica', 'Náutica', 'náutica', 'Favent-Nautica-cliente.pdf'),
-    ('restaurantes', 'restaurantes', 'Restaurantes', 'restaurantes', 'Favent-Restaurantes-cliente.pdf'),
-    ('alojamientos', 'alojamientos', 'Alojamientos', 'alojamientos', 'Favent-Alojamientos-cliente.pdf'),
-    # Sin PDF: el de vehículos nombra un proyecto que el dueño aún no ha confirmado que se pueda enseñar.
-    ('vehiculos', 'transporte-de-vehiculos', 'Transporte de vehículos', 'transporte de vehículos', None),
+    ('nautica', 'nautica', 'Náutica', 'náutica', 'Favent-Solutions-Nautica.pdf'),
+    ('restaurantes', 'restaurantes', 'Restaurantes', 'restaurantes', 'Favent-Solutions-Restaurantes.pdf'),
+    ('alojamientos', 'alojamientos', 'Alojamientos', 'alojamientos', 'Favent-Solutions-Alojamientos.pdf'),
+    ('vehiculos', 'transporte-de-vehiculos', 'Transporte de vehículos', 'transporte de vehículos', 'Favent-Solutions-Transporte-de-vehiculos.pdf'),
 ]
+
+# Los PDF de pdf/ los genera _src/pdfs.py con este mismo catálogo.
+PDF_WEBS = ('Favent-Solutions-Webs.pdf', 'Webs: las nueve piezas, con capturas de proyectos reales')
+PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Más sectores: 30 sectores, paso a paso')
+PDFS = [PDF_WEBS] + [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
 
 NAV = [('webs', '/webs/', 'Webs'), ('sectores', '/sectores/', 'Sectores'), ('proyectos', '/proyectos/', 'Proyectos'), ('piezas', '/piezas/', 'Piezas')]
 
@@ -133,7 +137,7 @@ def page(rel, title, desc, current, body, home=False):
       </div>
       <div>
         <h2 class="ft-h">Webs</h2>
-        <ul><li><a href="/webs/">Landings</a></li><li><a href="/webs/#reservas">Webs con reservas</a></li><li><a href="/proyectos/">Proyectos reales</a></li></ul>
+        <ul><li><a href="/webs/">Landings</a></li><li><a href="/webs/#reservas">Webs con reservas</a></li><li><a href="/proyectos/">Proyectos reales</a></li><li><a href="/pdf/">Catálogos en PDF</a></li></ul>
       </div>
       <div>
         <h2 class="ft-h">Sectores</h2>
@@ -261,23 +265,33 @@ def tcv(p, vertical=False):
             % (' tcv-v' if vertical else '', e(p['tiempo']), e(p['control']), e(p['ventas'])))
 
 
+def pdf_info(fname):
+    with open(os.path.join(ROOT, 'pdf', fname), 'rb') as f:
+        b = f.read()
+    return len(re.findall(rb'/Type\s*/Page[^s]', b)), len(b) / 1048576.0
+
+
 def pdf_row(fname, name):
-    size = os.path.getsize(os.path.join(ROOT, 'pdf', fname)) / 1048576.0
-    return '<li><a href="/pdf/%s">%s<span>PDF, %s MB</span>%s</a></li>' % (fname, e(name), ('%.1f' % size).replace('.', ','), I_DOWN)
+    pages, mb = pdf_info(fname)
+    return ('<li><div class="dl-n"><b>%s</b><span>PDF, %d páginas, %s MB</span></div>'
+            '<a class="btn btn-ghost btn-sm" href="/pdf/%s" target="_blank" rel="noopener">Ver<span class="sr"> el PDF «%s» (se abre en otra pestaña)</span></a>'
+            '<a class="btn btn-ghost btn-sm" href="/pdf/%s" download>%sDescargar<span class="sr"> el PDF «%s»</span></a></li>'
+            % (e(name), pages, ('%.1f' % mb).replace('.', ','), fname, e(name), fname, I_DOWN, e(name)))
 
 
-def downloads(rows, hid='h-dl', title='Para llevar'):
+def downloads(rows, hid='h-dl', title='Para llevar', more=True):
     return '''
   <section class="band" aria-labelledby="%s">
     <div class="wrap">
       <div class="head">
         <h2 class="h2" id="%s">%s<span class="dot"></span></h2>
-        <p class="lead">El mismo contenido en PDF, para enseñarlo o enviarlo. Los PDF llevan la marca de Favent, nuestro producto.</p>
+        <p class="lead">El mismo contenido en PDF, para enseñarlo en una visita o enviarlo después. Se puede ver en el navegador o descargar.</p>
       </div>
-      <ul class="dls">%s</ul>
+      <ul class="dls">%s</ul>%s
     </div>
   </section>
-''' % (hid, hid, e(title), ''.join(pdf_row(f, n) for f, n in rows))
+''' % (hid, hid, e(title), ''.join(pdf_row(f, n) for f, n in rows),
+       '\n      <a class="more" href="/pdf/">Ver todos los PDF</a>' if more else '')
 
 
 def counts(s):
@@ -518,6 +532,7 @@ def build_webs():
     </div>
   </section>
 ''' % (''.join(piece(p) for p in w[:5]), real, ''.join(piece(p) for p in w[5:]))
+    body += downloads([PDF_WEBS])
     body += cta_band('Hablemos de tu web', 'Cuéntanos qué tienes hoy y qué te gustaría que hiciera tu web. Te respondemos con una propuesta.')
     return page('webs/index.html', 'Webs y landings con reservas | Favent Solutions',
                 'Nueve piezas para tu web: de la landing esencial a la web con reservas, pago de la señal y agenda. Con proyectos reales.',
@@ -557,7 +572,7 @@ def build_sector(key, path, short, para, pdf):
     legend = '<ul class="legend">' + ('<li>%s%s</li>' % (tag('Ya funciona', True), ok_txt) if has_ok else '') + '<li>%s%s</li></ul>' % (
         tag('A medida'), 'Lo construimos para tu negocio.' if has_ok else 'Todos los productos de este sector se construyen para tu negocio.')
     extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>%s</div>' % (
-        WA, I_WA, NEW_TAB, '<a class="btn btn-ghost" href="/pdf/%s">Descargar el PDF</a>' % pdf if pdf else '')
+        WA, I_WA, NEW_TAB, '<a class="btn btn-ghost" href="/pdf/%s" target="_blank" rel="noopener">Ver el PDF%s</a>' % (pdf, NEW_TAB) if pdf else '')
     body = phero([('Sectores', '/sectores/'), (short, None)], s['titular'], s['subtitulo'], extra)
     body += '''
   <section class="band first" aria-labelledby="h-hoy">
@@ -630,6 +645,7 @@ def build_sectores():
     </div>
   </section>
 ''' % (sector_rows(), len(mas), tag('Ya funciona', True), rows)
+    body += downloads(PDFS[1:], more=False)
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
                 'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más con su camino paso a paso.' % len(mas),
@@ -685,6 +701,23 @@ def build_proyectos():
                 'proyectos', body)
 
 
+# ================================================================ PDF
+def build_pdfs():
+    body = phero([('PDF', None)], 'Catálogos en PDF',
+                 'Todo el catálogo en %d PDF, para enseñarlo en una visita o enviarlo después. Se pueden ver en el navegador o descargar.' % len(PDFS))
+    body += '''
+  <section class="band first" aria-label="Catálogos en PDF">
+    <div class="wrap">
+      <ul class="dls">%s</ul>
+    </div>
+  </section>
+''' % ''.join(pdf_row(f, n) for f, n in PDFS)
+    body += cta_band()
+    return page('pdf/index.html', 'Catálogos en PDF | Favent Solutions',
+                'Los catálogos de Favent Solutions en PDF: webs, náutica, restaurantes, alojamientos, transporte de vehículos y más sectores. Para ver o descargar.',
+                '', body)
+
+
 # ================================================================ PIEZAS
 def build_piezas():
     pz = PART['piezas'].replace('src="img/', 'src="/img/')
@@ -704,7 +737,7 @@ def build_piezas():
 def main():
     urls = [build_home(), build_webs(), build_sectores()]
     urls += [build_sector(*s) for s in SECT]
-    urls += [build_proyectos(), build_piezas()]
+    urls += [build_proyectos(), build_piezas(), build_pdfs()]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)

@@ -3,3 +3,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Páginas temporales con las que _src/pdfs.py imprime los PDF
+_src/_print/
