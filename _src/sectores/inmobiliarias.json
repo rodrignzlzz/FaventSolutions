@@ -1,0 +1,200 @@
+{
+ "sector": "Inmobiliarias",
+ "titular": "Tu escaparate vende también de noche",
+ "subtitulo": "Para agencias inmobiliarias, agentes independientes y promotoras que venden o alquilan viviendas.",
+ "para": "inmobiliarias",
+ "problemas": [
+  {
+   "titulo": "Visitas",
+   "texto": "Se cuadran con diez mensajes entre comprador y propietario"
+  },
+  {
+   "titulo": "Escaparate",
+   "texto": "Fichas en papel que no sirven con la agencia cerrada"
+  },
+  {
+   "titulo": "Compradores",
+   "texto": "Lo que busca cada uno está en la cabeza del agente"
+  },
+  {
+   "titulo": "Propietarios",
+   "texto": "Llaman para saber si alguien ha ido a ver su piso"
+  }
+ ],
+ "por_donde_empezar": "Una página por vivienda con su QR en el escaparate y las visitas reservadas online: quien pasa por delante pide visita aunque la agencia esté cerrada.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Solo te ven en los portales",
+   "mejora": "Que te busquen a ti, no solo al piso",
+   "que_cambia": "Tu agencia, tus viviendas y tu zona en una web propia, en español e inglés.",
+   "tiempo": "Menos llamadas para preguntar lo que ya está en la web.",
+   "control": "Tu marca y tus viviendas, como tú las quieres enseñar.",
+   "ventas": "Propietarios y compradores te encuentran en Google.",
+   "detalle": [
+    "Viviendas destacadas, zonas y equipo",
+    "En español e inglés, y preparada para Google",
+    "Botón de WhatsApp y formulario para vender"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Una página por vivienda con QR en el escaparate",
+   "estado": "A medida",
+   "antes": "El escaparate no contesta cuando cierras",
+   "mejora": "Cada cartel lleva a la vivienda entera",
+   "que_cambia": "Cada vivienda tiene su página con fotos, plano y precio, y un QR en el cartel.",
+   "tiempo": "No repites metros, planta y gastos por teléfono.",
+   "control": "Cambias el precio una vez y se ve en todas partes.",
+   "ventas": "Quien pasa de noche o en domingo puede pedir visita.",
+   "detalle": [
+    "Fotos, plano, metros y precio de cada vivienda",
+    "QR en el cartel del escaparate y del balcón",
+    "Vendida o reservada: se marca con un toque"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Visitas reservadas online",
+   "estado": "A medida",
+   "antes": "Diez mensajes para cuadrar una visita",
+   "mejora": "El comprador elige hora y queda apuntada",
+   "que_cambia": "Desde la página de la vivienda se pide visita en las horas que tú abres.",
+   "tiempo": "Sin ida y vuelta de mensajes para fijar una hora.",
+   "control": "Ningún agente con dos visitas a la vez.",
+   "ventas": "Más visitas en la semana con el mismo equipo.",
+   "detalle": [
+    "Horas libres de cada agente y cada vivienda",
+    "La visita entra sola en la agenda",
+    "Confirmación al comprador por email"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Recordatorios de la visita",
+   "estado": "A medida",
+   "antes": "Agentes esperando en el portal a quien no viene",
+   "mejora": "Quien pide visita, se presenta",
+   "que_cambia": "Confirmación, dirección y recordatorio salen solos antes de cada visita.",
+   "tiempo": "Sin llamar la víspera para confirmar.",
+   "control": "Sabes qué visitas siguen en pie y cuáles se caen.",
+   "ventas": "El hueco de quien cancela se ofrece a otro comprador.",
+   "detalle": [
+    "Confirmación con la dirección y el agente",
+    "Recordatorio la víspera, con opción de cambiar",
+    "Aviso al agente si se cancela"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Ficha de cada comprador",
+   "estado": "A medida",
+   "antes": "Lo que busca cada uno, en la cabeza del agente",
+   "mejora": "Sabes qué busca cada comprador",
+   "que_cambia": "Zona, presupuesto y viviendas vistas de cada comprador, en una ficha.",
+   "tiempo": "Cualquier agente retoma la conversación al momento.",
+   "control": "Los contactos son de la agencia, no de un móvil.",
+   "ventas": "Entra una vivienda y sabes a quién llamar primero.",
+   "detalle": [
+    "Zona, presupuesto y lo que necesita",
+    "Viviendas visitadas y qué le parecieron",
+    "Aviso cuando entra una vivienda que le encaja"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Aviso al propietario de cada visita",
+   "estado": "A medida",
+   "antes": "El propietario llama para saber si hay visitas",
+   "mejora": "El propietario lo sabe sin llamarte",
+   "que_cambia": "Tras cada visita, el propietario recibe un aviso con lo que comentó el comprador.",
+   "tiempo": "Menos llamadas de propietarios impacientes.",
+   "control": "Queda escrito qué se hizo por cada vivienda.",
+   "ventas": "Con las visitas a la vista, es más fácil hablar de precio.",
+   "detalle": [
+    "Aviso tras cada visita, con el comentario",
+    "Resumen de visitas e interesados del mes",
+    "El propietario lo ve desde su móvil"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Hoja de visita firmada en el móvil",
+   "estado": "A medida",
+   "antes": "Hojas de visita en papel que se pierden",
+   "mejora": "Cada visita queda firmada en el momento",
+   "que_cambia": "El comprador firma la hoja de visita en el móvil del agente, en la puerta.",
+   "tiempo": "Sin imprimir, escanear ni archivar papeles.",
+   "control": "Cada visita, con su firma, su fecha y su vivienda.",
+   "ventas": "Tu trabajo queda acreditado ante el propietario.",
+   "detalle": [
+    "Firma con el dedo en el móvil o la tableta",
+    "Copia en PDF para el comprador y la agencia",
+    "Guardada en la ficha de la vivienda"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Informes por vivienda",
+   "estado": "A medida",
+   "antes": "Sin saber qué vivienda despierta interés",
+   "mejora": "Ves qué viviendas interesan y cuáles no",
+   "que_cambia": "Lecturas del QR, visitas y contactos de cada vivienda, mes a mes.",
+   "tiempo": "El resumen para el propietario sale solo.",
+   "control": "Sabes qué vivienda lleva semanas sin visitas.",
+   "ventas": "Pones en el escaparate lo que más se mira.",
+   "detalle": [
+    "Lecturas del QR y visitas por vivienda",
+    "Contactos por agente y por origen",
+    "Resumen mensual para cada propietario"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Placa de reseñas con NFC",
+   "estado": "A medida",
+   "antes": "Clientes contentos que nunca dejan su reseña",
+   "mejora": "La reseña se pide el día de la firma",
+   "que_cambia": "Una placa en la mesa: acercan el móvil y se abre tu ficha de Google.",
+   "tiempo": "Sin mandar enlaces ni explicar dónde opinar.",
+   "control": "La pides en el mejor momento, con las llaves en la mano.",
+   "ventas": "Más opiniones a la vista de quien busca agencia.",
+   "detalle": [
+    "Placa de madera, metal, aluminio o PVC",
+    "Con NFC y QR, lleva a tu ficha de Google",
+    "Con tu marca, lista para la mesa de firmas"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Escaparate abierto",
+   "texto": "Que te encuentren y pidan visita.",
+   "incluye": [
+    "Landing",
+    "Una página por vivienda con QR en el escaparate",
+    "Visitas reservadas online"
+   ]
+  },
+  {
+   "nombre": "Visitas en orden",
+   "texto": "Cada visita confirmada, firmada y contada.",
+   "incluye": [
+    "Recordatorios de la visita",
+    "Ficha de cada comprador",
+    "Aviso al propietario de cada visita",
+    "Hoja de visita firmada en el móvil"
+   ]
+  },
+  {
+   "nombre": "Agencia conectada",
+   "texto": "Datos de cada vivienda y más reseñas.",
+   "incluye": [
+    "Informes por vivienda",
+    "Placa de reseñas con NFC"
+   ]
+  }
+ ]
+}

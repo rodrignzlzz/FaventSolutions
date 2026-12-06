@@ -1,0 +1,176 @@
+{
+ "sector": "Yoga, retiros y bienestar",
+ "titular": "Tus clases y retiros, con plazas claras",
+ "subtitulo": "Para estudios de yoga y pilates, centros de bienestar, profesores por libre y organizadores de retiros.",
+ "para": "yoga, retiros y bienestar",
+ "problemas": [
+  {"titulo": "Plazas", "texto": "Se apuntan por mensajes y nadie sabe cuántas quedan"},
+  {"titulo": "Bonos", "texto": "En una libreta, con dudas sobre las clases que quedan"},
+  {"titulo": "Bajas", "texto": "Avisan tarde y la esterilla se queda vacía"},
+  {"titulo": "Retiros", "texto": "Señales por transferencia y datos de cada persona por correo"}
+ ],
+ "por_donde_empezar": "Las clases y retiros con plazas: el alumno ve lo que queda y se apunta solo. Después, el pago y los bonos, para que cada plaza llegue cobrada.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Te buscan en Google y no ven tu horario",
+   "mejora": "Que te encuentren y vengan a probar",
+   "que_cambia": "Clases, profesores, horario y retiros en una web propia, en español e inglés.",
+   "tiempo": "Menos mensajes para preguntar horarios y precios.",
+   "control": "Tu estilo, tus fotos y tu horario, siempre al día.",
+   "ventas": "Quien busca yoga en tu zona te escribe a ti.",
+   "detalle": [
+    "Clases, horario, profesores y retiros",
+    "En español e inglés, pensada para Google",
+    "Botón de WhatsApp y de clase de prueba"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Clases y retiros con plazas",
+   "estado": "Ya funciona",
+   "antes": "Listas de apuntados en un grupo de WhatsApp",
+   "mejora": "Cada clase, con sus plazas a la vista",
+   "que_cambia": "El alumno ve las plazas libres de cada clase o retiro y se apunta desde el móvil.",
+   "tiempo": "Sin contar nombres en el chat antes de cada clase.",
+   "control": "Ninguna clase con más gente que esterillas.",
+   "ventas": "Se apuntan a cualquier hora, también de noche.",
+   "detalle": [
+    "Plazas por clase, taller y retiro",
+    "El alumno se apunta y se borra solo",
+    "Lista de asistentes para cada profesor"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Pago y bonos",
+   "estado": "A medida",
+   "antes": "Bonos en una libreta y cobros en mano",
+   "mejora": "Cada plaza, pagada al apuntarse",
+   "que_cambia": "Clase suelta, bono o cuota se pagan con tarjeta, y el bono descuenta solo.",
+   "tiempo": "Sin cobrar en la puerta ni apuntar bonos a mano.",
+   "control": "Sabes las clases que le quedan a cada alumno.",
+   "ventas": "El bono se renueva desde el móvil cuando se acaba.",
+   "detalle": [
+    "Clase suelta, bono de clases y cuota mensual",
+    "Señal para guardar plaza en un retiro",
+    "Pago con tarjeta, Apple Pay o Google Pay"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Lista de espera",
+   "estado": "A medida",
+   "antes": "Clase llena y una baja que nadie cubre",
+   "mejora": "La plaza libre se ocupa sola",
+   "que_cambia": "Si alguien se borra, el primero de la lista recibe el aviso y entra.",
+   "tiempo": "Sin escribir uno por uno para llenar un hueco.",
+   "control": "Nadie discute a quién le toca la plaza.",
+   "ventas": "Menos esterillas vacías en las clases más pedidas.",
+   "detalle": [
+    "El alumno se apunta a la espera con un toque",
+    "Aviso al móvil cuando queda una plaza",
+    "Si no confirma, la plaza pasa al siguiente"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Avisos a los alumnos",
+   "estado": "Ya funciona",
+   "antes": "Cambios de sala o de hora por mensajes sueltos",
+   "mejora": "Todos avisados a la vez",
+   "que_cambia": "Confirmación, recordatorio y cambios de hora o de profesor salen solos.",
+   "tiempo": "Sin avisar a cada alumno cuando cambia una clase.",
+   "control": "Nadie llega a una clase cancelada.",
+   "ventas": "Menos ausencias sin avisar.",
+   "detalle": [
+    "Confirmación al apuntarse",
+    "Recordatorio el día antes de la clase",
+    "Aviso si cambia la hora, la sala o el profesor"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Check-in con QR en la sala",
+   "estado": "A medida",
+   "antes": "Pasar lista en papel antes de empezar",
+   "mejora": "Entran, escanean y a la esterilla",
+   "que_cambia": "Cada alumno enseña su QR al llegar y la asistencia queda apuntada.",
+   "tiempo": "La clase empieza a su hora, sin pasar lista.",
+   "control": "Sabes quién vino y quién dejó la plaza vacía.",
+   "ventas": "El bono descuenta la clase al entrar.",
+   "detalle": [
+    "QR del alumno en su móvil",
+    "El profesor lo escanea con la cámara",
+    "Asistencia de cada clase, guardada"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Ficha del alumno y condiciones",
+   "estado": "A medida",
+   "antes": "Hojas de inscripción en papel en recepción",
+   "mejora": "Datos y normas, antes de la primera clase",
+   "que_cambia": "El alumno rellena su ficha, dice su nivel y acepta las normas en el móvil.",
+   "tiempo": "La primera clase no empieza con papeles.",
+   "control": "El profesor sabe de cada lesión antes de la clase.",
+   "ventas": "Imagen cuidada desde la inscripción.",
+   "detalle": [
+    "Datos de contacto y nivel de práctica",
+    "Normas y condiciones aceptadas en el móvil",
+    "Ficha de cada participante de un retiro"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Venta a través de hoteles",
+   "estado": "A medida",
+   "antes": "Quien está de vacaciones no sabe que existes",
+   "mejora": "Hoteles y alojamientos te traen alumnos",
+   "que_cambia": "Tus clases y retiros en el QR de los hoteles que te recomiendan, con comisión pactada.",
+   "tiempo": "Sin repartir folletos ni cuadrar comisiones a mano.",
+   "control": "Cada reserva, ligada a quien la recomendó.",
+   "ventas": "Llenas clases con gente que está de paso.",
+   "detalle": [
+    "Tus clases en el catálogo QR del alojamiento",
+    "Comisión pactada con quien recomienda",
+    "Se reparte sola cuando el alumno asiste"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por clase y profesor",
+   "estado": "A medida",
+   "antes": "Sin saber qué clases se llenan",
+   "mejora": "Sabes qué horario funciona",
+   "que_cambia": "Asistencia, ingresos y bonos de cada clase, profesor y retiro, mes a mes.",
+   "tiempo": "El resumen del mes, sin sumar libretas.",
+   "control": "Decides el horario con datos, no a ojo.",
+   "ventas": "Pones más clases donde hay lista de espera.",
+   "detalle": [
+    "Asistencia por clase, día y profesor",
+    "Ingresos por bonos, cuotas y retiros",
+    "Resumen del mes para la gestoría"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Primeras clases",
+   "texto": "Que te encuentren y se apunten solos.",
+   "incluye": ["Landing", "Clases y retiros con plazas", "Avisos a los alumnos"]
+  },
+  {
+   "nombre": "Sala llena y cobrada",
+   "texto": "Cada plaza, pagada y ocupada.",
+   "incluye": ["Pago y bonos", "Lista de espera", "Check-in con QR en la sala"]
+  },
+  {
+   "nombre": "Estudio conectado",
+   "texto": "Más alumnos y los números claros.",
+   "incluye": ["Ficha del alumno y condiciones", "Venta a través de hoteles", "Informes por clase y profesor"]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "sector": "Lavanderías y tintorerías",
+ "titular": "Cada encargo, localizado y avisado",
+ "subtitulo": "Para lavanderías, tintorerías, autoservicios y lavanderías que trabajan para hoteles y apartamentos.",
+ "para": "lavanderías y tintorerías",
+ "problemas": [
+  {"titulo": "Teléfono", "texto": "«¿Está ya lo mío?», a todas horas y en plena faena"},
+  {"titulo": "Resguardos", "texto": "Papelitos que se pierden y prendas que cuesta encontrar"},
+  {"titulo": "Reparto", "texto": "Recogidas y entregas apuntadas en la libreta de la furgoneta"},
+  {"titulo": "Hoteles", "texto": "Albaranes a mano y facturas que se cuadran a fin de mes"}
+ ],
+ "por_donde_empezar": "El resguardo con QR y el aviso de «listo para recoger»: cada encargo tiene su estado y el cliente se entera solo, sin llamar.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Te buscan en Google y no ven tus precios",
+   "mejora": "Que te encuentren y sepan qué haces",
+   "que_cambia": "Servicios, tarifas, horario y zona de reparto en una web propia.",
+   "tiempo": "Menos llamadas para preguntar precios y horario.",
+   "control": "Tus tarifas y tus servicios, siempre al día.",
+   "ventas": "Quien busca tintorería en tu zona te encuentra.",
+   "detalle": [
+    "Servicios, tarifas, horario y cómo llegar",
+    "Preparada para que te encuentren en Google",
+    "Botón de WhatsApp y de pedir recogida"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Resguardo con QR",
+   "estado": "A medida",
+   "antes": "Resguardos de papel que se pierden",
+   "mejora": "Cada encargo, con su QR y su estado",
+   "que_cambia": "Al dejar la ropa se crea el encargo con sus prendas y el cliente recibe su QR.",
+   "tiempo": "Encuentras el encargo escaneando, sin rebuscar.",
+   "control": "Sabes qué entró, qué está listo y qué se entregó.",
+   "ventas": "Un mostrador ágil, también en hora punta.",
+   "detalle": [
+    "Encargo con prendas, servicio y fecha prevista",
+    "QR en el móvil del cliente y en la bolsa",
+    "Entrega escaneando en el mostrador"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Recogida y entrega a domicilio",
+   "estado": "A medida",
+   "antes": "Recogidas apuntadas en una libreta",
+   "mejora": "Te piden la recogida desde el móvil",
+   "que_cambia": "El cliente elige dirección, día y franja, y entra en la ruta del repartidor.",
+   "tiempo": "Sin llamadas para cuadrar cuándo pasas.",
+   "control": "Cada parada, con su dirección y su encargo.",
+   "ventas": "Llegas a quien no puede pasar por la tienda.",
+   "detalle": [
+    "Dirección, día y franja de recogida",
+    "Lista de paradas en el móvil del repartidor",
+    "Entrega marcada con foto o firma"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Aviso de «listo para recoger»",
+   "estado": "A medida",
+   "antes": "«¿Está ya lo mío?» por teléfono",
+   "mejora": "El cliente se entera sin llamar",
+   "que_cambia": "Cuando marcas el encargo como listo, el aviso le llega al móvil.",
+   "tiempo": "El teléfono deja de sonar para preguntar.",
+   "control": "Ves qué lleva días esperando en el perchero.",
+   "ventas": "La ropa sale antes y deja sitio a más encargos.",
+   "detalle": [
+    "Aviso al móvil cuando está listo",
+    "Recordatorio si no pasa a recogerlo",
+    "Estado del encargo al abrir su QR"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Pago online",
+   "estado": "Ya funciona",
+   "antes": "Cobrar en la puerta, si hay alguien en casa",
+   "mejora": "El encargo, pagado antes de salir",
+   "que_cambia": "El cliente paga con tarjeta al pedir o con un enlace cuando está listo.",
+   "tiempo": "Sin cambio ni datáfono en cada reparto.",
+   "control": "Cada pago, ligado a su encargo.",
+   "ventas": "Las entregas a domicilio llegan ya cobradas.",
+   "detalle": [
+    "Con tarjeta, Apple Pay o Google Pay",
+    "Enlace de pago que mandas por WhatsApp",
+    "Pago al pedir o al estar listo"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Clientes de empresa: hoteles y apartamentos",
+   "estado": "A medida",
+   "antes": "Sacas de ropa contadas a mano",
+   "mejora": "Cada hotel, con su cuenta y sus pedidos",
+   "que_cambia": "Hoteles y apartamentos piden la recogida y ven el estado de cada entrega desde su cuenta.",
+   "tiempo": "Sin llamadas de recepción para pedir o reclamar.",
+   "control": "Lo que entra y lo que sale de cada cliente, contado.",
+   "ventas": "Un servicio serio para ganar cuentas de temporada.",
+   "detalle": [
+    "Cuenta para cada hotel o gestora",
+    "Pedido de recogida con sus piezas",
+    "Tarifas propias por cliente"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Albaranes y facturas mensuales",
+   "estado": "A medida",
+   "antes": "Albaranes en papel y fin de mes facturando",
+   "mejora": "La factura sale de lo entregado",
+   "que_cambia": "Cada entrega genera su albarán firmado y a fin de mes se junta todo en una factura.",
+   "tiempo": "Facturar deja de llevarte un día entero.",
+   "control": "Nada entregado se queda sin facturar.",
+   "ventas": "Cobras antes y sin discutir albaranes.",
+   "detalle": [
+    "Albarán con piezas y firma de quien recibe",
+    "Factura mensual por cliente",
+    "Resumen de facturas para la gestoría"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Tarjeta de cliente",
+   "estado": "A medida",
+   "antes": "Tarjetas de cartón con sellos",
+   "mejora": "Que vuelvan con la siguiente colada",
+   "que_cambia": "Cada encargo suma puntos en el móvil del cliente, y tú decides el premio.",
+   "tiempo": "Sin tarjetas que se pierden ni sellos que poner.",
+   "control": "Sabes quién repite y quién dejó de venir.",
+   "ventas": "Más encargos de tus clientes de siempre.",
+   "detalle": [
+    "Puntos por encargo en el móvil",
+    "El premio lo eliges tú",
+    "Ves quién repite"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes del negocio",
+   "estado": "A medida",
+   "antes": "Sin saber qué servicio deja dinero",
+   "mejora": "Sabes qué entra y qué deja",
+   "que_cambia": "Encargos e ingresos por servicio, por cliente y por mes.",
+   "tiempo": "El cierre del mes, sin sumar tickets.",
+   "control": "Ves los días fuertes y ajustas turnos.",
+   "ventas": "Potencias los servicios y clientes que más dejan.",
+   "detalle": [
+    "Encargos e ingresos por servicio",
+    "Tienda, domicilio y empresas, por separado",
+    "Días fuertes y encargos sin recoger"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Mostrador al día",
+   "texto": "Cada encargo, con su estado y su aviso.",
+   "incluye": ["Landing", "Resguardo con QR", "Aviso de «listo para recoger»"]
+  },
+  {
+   "nombre": "A domicilio y cobrado",
+   "texto": "Recoges, entregas y cobras sin llamadas.",
+   "incluye": ["Recogida y entrega a domicilio", "Pago online", "Tarjeta de cliente"]
+  },
+  {
+   "nombre": "Hoteles y cuentas",
+   "texto": "Empresas, facturas y números claros.",
+   "incluye": ["Clientes de empresa: hoteles y apartamentos", "Albaranes y facturas mensuales", "Informes del negocio"]
+  }
+ ]
+}

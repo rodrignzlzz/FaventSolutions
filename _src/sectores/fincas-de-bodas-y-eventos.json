@@ -1,0 +1,200 @@
+{
+ "sector": "Fincas de bodas y eventos",
+ "titular": "De la fecha libre al día del evento",
+ "subtitulo": "Para fincas y espacios que acogen bodas, celebraciones y eventos de empresa.",
+ "para": "fincas de bodas y eventos",
+ "problemas": [
+  {
+   "titulo": "Fechas",
+   "texto": "«¿Está libre ese sábado?», contestado correo a correo"
+  },
+  {
+   "titulo": "Presupuestos",
+   "texto": "Un documento por pareja y cambios en correos sueltos"
+  },
+  {
+   "titulo": "Pagos",
+   "texto": "Señal y plazos apuntados en una hoja aparte"
+  },
+  {
+   "titulo": "El día",
+   "texto": "Catering, música y flores, cada uno con su horario"
+  }
+ ],
+ "por_donde_empezar": "La propuesta y presupuesto online: la pareja la ve en el móvil y la acepta. Con la landing de fechas libres delante, te escribe quien ya sabe que su fecha está libre.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con fechas libres",
+   "estado": "A medida",
+   "antes": "Correos solo para saber si la fecha está libre",
+   "mejora": "La pareja ve las fechas libres antes de escribir",
+   "que_cambia": "La finca con fotos, espacios y un calendario que enseña qué fechas quedan.",
+   "tiempo": "Dejas de contestar por fechas que ya están cogidas.",
+   "control": "Un solo calendario de fechas, siempre al día.",
+   "ventas": "Te escribe quien tiene fecha y le encaja la finca.",
+   "detalle": [
+    "Fotos de la finca, espacios y aforo",
+    "Calendario con las fechas libres de la temporada",
+    "Formulario con fecha, tipo de evento e invitados"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Visitas a la finca con cita",
+   "estado": "A medida",
+   "antes": "Visitas cuadradas con diez mensajes",
+   "mejora": "La pareja elige cuándo viene a verla",
+   "que_cambia": "Enseñas los huecos de visita y cada pareja reserva el suyo desde el móvil.",
+   "tiempo": "Sin cadena de mensajes para quedar.",
+   "control": "Ninguna visita encima de un montaje o de un evento.",
+   "ventas": "La visita se cierra mientras dura el interés.",
+   "detalle": [
+    "Huecos de visita que decides tú",
+    "Confirmación y recordatorio con cómo llegar",
+    "La visita entra sola en la agenda"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Propuesta y presupuesto online",
+   "estado": "Ya funciona",
+   "antes": "Presupuestos en PDF que se pierden en el correo",
+   "mejora": "Una propuesta que se acepta desde el móvil",
+   "que_cambia": "Espacios, servicios y precio en una página personal para cada pareja o empresa.",
+   "tiempo": "Cambias una partida y la propuesta se actualiza.",
+   "control": "Una sola versión, la última, para todos.",
+   "ventas": "Aceptar es un botón, no un correo más.",
+   "detalle": [
+    "Propuesta a medida con fotos y precio",
+    "La pareja la acepta desde el móvil",
+    "Chat para dudas y cambios"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Contrato firmado en el móvil",
+   "estado": "A medida",
+   "antes": "Contratos impresos, escaneados y reenviados",
+   "mejora": "Firmado el mismo día que dicen que sí",
+   "que_cambia": "El contrato sale de la propuesta aceptada y se firma desde el móvil.",
+   "tiempo": "Sin imprimir, escanear ni perseguir firmas.",
+   "control": "Condiciones y horarios aceptados por escrito.",
+   "ventas": "La fecha queda cerrada sin esperas.",
+   "detalle": [
+    "Contrato con los datos de la propuesta",
+    "Firma de las dos partes en el móvil",
+    "Copia guardada con el evento"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Pagos por plazos",
+   "estado": "A medida",
+   "antes": "Perseguir transferencias plazo a plazo",
+   "mejora": "Cada plazo se cobra en su fecha",
+   "que_cambia": "Señal al firmar y plazos con fecha; el aviso y el enlace de pago salen solos.",
+   "tiempo": "Sin recordar pagos por mensaje.",
+   "control": "Ves qué evento está al día y cuál no.",
+   "ventas": "Llegas al día del evento con todo cobrado.",
+   "detalle": [
+    "Señal y plazos con fecha, los fijas tú",
+    "Aviso y enlace de pago antes de cada plazo",
+    "Pago con tarjeta y justificante al momento"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Lista de invitados",
+   "estado": "A medida",
+   "antes": "Listas en hojas que cambian cada semana",
+   "mejora": "Los invitados confirman solos",
+   "que_cambia": "Cada invitado confirma, indica alergias y si necesita transporte, desde un enlace.",
+   "tiempo": "La pareja deja de mandarte listas nuevas.",
+   "control": "Número final y alergias, sin sorpresas.",
+   "ventas": "Un servicio más que ofrecer con la finca.",
+   "detalle": [
+    "Confirmación de asistencia desde el móvil",
+    "Alergias, menú infantil y transporte",
+    "Recuento final para cocina y montaje"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Guía del evento con QR",
+   "estado": "A medida",
+   "antes": "Invitados que preguntan cómo llegar y aparcar",
+   "mejora": "Todo lo del día, en un QR",
+   "que_cambia": "Cómo llegar, aparcamiento, horarios y normas de la finca, en el móvil del invitado.",
+   "tiempo": "Menos llamadas a la pareja y a la finca ese día.",
+   "control": "Normas de ruido y de horario, claras para todos.",
+   "ventas": "Un detalle cuidado que los invitados recuerdan.",
+   "detalle": [
+    "Cómo llegar, dónde aparcar y horarios del día",
+    "QR para la invitación y para la entrada",
+    "Cartel en madera, metal, aluminio o PVC"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Equipos del evento en una agenda",
+   "estado": "A medida",
+   "antes": "Catering, flores y música, cada uno por su lado",
+   "mejora": "Todos con el mismo horario del día",
+   "que_cambia": "Montaje, catering, música y limpieza en una agenda, con hora de entrada y de salida.",
+   "tiempo": "Sin llamadas la víspera para repasar horarios.",
+   "control": "Sabes quién entra, cuándo y por dónde.",
+   "ventas": "Dos eventos seguidos sin que se pisen.",
+   "detalle": [
+    "Horario de montaje, evento y desmontaje",
+    "Cada equipo ve su parte desde el móvil",
+    "Aviso a todos si cambia una hora"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por temporada",
+   "estado": "A medida",
+   "antes": "Cuentas de la temporada hechas en invierno",
+   "mejora": "Sabes cómo va el año, fecha a fecha",
+   "que_cambia": "Fechas ocupadas, propuestas enviadas y aceptadas, e ingresos por tipo de evento.",
+   "tiempo": "El resumen del año, sin repasar correos.",
+   "control": "Ves qué meses se llenan y cuáles se quedan sueltos.",
+   "ventas": "Ajustas precios y fechas donde hay más demanda.",
+   "detalle": [
+    "Fechas ocupadas y libres por mes",
+    "Propuestas enviadas, aceptadas y perdidas",
+    "Ingresos por tipo de evento"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Enseñar la finca",
+   "texto": "Fechas a la vista y visitas con cita.",
+   "incluye": [
+    "Landing con fechas libres",
+    "Visitas a la finca con cita"
+   ]
+  },
+  {
+   "nombre": "Cerrar la fecha",
+   "texto": "Propuesta, contrato y pagos en orden.",
+   "incluye": [
+    "Propuesta y presupuesto online",
+    "Contrato firmado en el móvil",
+    "Pagos por plazos"
+   ]
+  },
+  {
+   "nombre": "El día del evento",
+   "texto": "Invitados, equipos y números claros.",
+   "incluye": [
+    "Lista de invitados",
+    "Guía del evento con QR",
+    "Equipos del evento en una agenda",
+    "Informes por temporada"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "sector": "Alquiler de kayaks, paddle y material de playa",
+ "titular": "Sin cola en la arena, más tablas en el agua",
+ "subtitulo": "Para alquiler de kayaks, tablas de paddle surf, hidropedales, hamacas y material de playa por horas.",
+ "para": "alquiler de kayaks, paddle y material de playa",
+ "problemas": [
+  {
+   "titulo": "Colas",
+   "texto": "Gente esperando en la arena mientras rellenas papeles"
+  },
+  {
+   "titulo": "Material",
+   "texto": "No sabes qué tabla está fuera ni a qué hora vuelve"
+  },
+  {
+   "titulo": "Plantones",
+   "texto": "Reservan por mensaje y luego no aparecen"
+  },
+  {
+   "titulo": "Hoteles",
+   "texto": "Te mandan clientes y las comisiones van de memoria"
+  }
+ ],
+ "por_donde_empezar": "La reserva por horas con señal: el cliente llega con su hora pagada y tú sabes qué material sale y cuándo vuelve.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con reservas",
+   "estado": "A medida",
+   "antes": "Solo te encuentra quien pasa por tu playa",
+   "mejora": "Reservan antes de bajar a la playa",
+   "que_cambia": "Tu material, tus precios por hora y tu playa en una web que reserva.",
+   "tiempo": "Menos mensajes para preguntar precio y sitio.",
+   "control": "Tus precios y tus normas, claros desde el principio.",
+   "ventas": "Quien busca kayak o paddle en Google reserva contigo.",
+   "detalle": [
+    "Material, precios por hora y cómo llegar",
+    "En español e inglés, y preparada para Google",
+    "Botón de reservar y de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Reserva por horas",
+   "estado": "Ya funciona",
+   "antes": "Horas apuntadas en una libreta con arena",
+   "mejora": "Cada tabla, con su hora de salida y de vuelta",
+   "que_cambia": "El cliente elige material, día y franja, y solo ve lo que queda libre.",
+   "tiempo": "Sin ir y venir de mensajes para dar una hora.",
+   "control": "Imposible alquilar la misma tabla dos veces.",
+   "ventas": "Las franjas flojas se ven y se pueden llenar.",
+   "detalle": [
+    "Franjas y duraciones que decides tú",
+    "Unidades disponibles de cada material",
+    "Reservas de web, teléfono y playa en un sitio"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Señal al reservar",
+   "estado": "Ya funciona",
+   "antes": "Reservan por mensaje y no aparecen",
+   "mejora": "Quien reserva, viene",
+   "que_cambia": "El cliente paga la señal con tarjeta al reservar, o el alquiler entero.",
+   "tiempo": "En la playa solo entregas, sin cobrar ni dar cambio.",
+   "control": "Menos efectivo en la caseta.",
+   "ventas": "No guardas material para quien no viene.",
+   "detalle": [
+    "Con tarjeta, Apple Pay o Google Pay",
+    "Señal o alquiler entero, lo eliges tú",
+    "Enlace de pago para quien reserva por mensaje"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Avisos antes de salir al agua",
+   "estado": "A medida",
+   "antes": "Clientes que no encuentran tu punto en la playa",
+   "mejora": "Llegan a su hora y al sitio correcto",
+   "que_cambia": "Confirmación, punto de encuentro y recordatorio salen solos antes de cada alquiler.",
+   "tiempo": "Nadie llama para preguntar dónde estás.",
+   "control": "Si cierras por viento, avisas a todos de una vez.",
+   "ventas": "Quien llega puntual aprovecha su hora y repite.",
+   "detalle": [
+    "Confirmación con el punto de encuentro",
+    "Recordatorio con qué traer",
+    "Aviso de cambio si el mar no acompaña"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Condiciones firmadas en el móvil",
+   "estado": "A medida",
+   "antes": "Hojas de responsabilidad mojadas y sin firmar",
+   "mejora": "Todo aceptado antes de tocar el agua",
+   "que_cambia": "Cada cliente deja sus datos y acepta normas y condiciones desde su móvil.",
+   "tiempo": "La entrega no se para por un papel.",
+   "control": "Datos y aceptación de cada alquiler, guardados.",
+   "ventas": "Imagen seria desde la reserva.",
+   "detalle": [
+    "Datos del cliente al reservar",
+    "Normas de seguridad y condiciones aceptadas",
+    "Guardado junto a cada alquiler"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Entrega y devolución con QR",
+   "estado": "Ya funciona",
+   "antes": "No sabes qué material está fuera",
+   "mejora": "Escanear al salir y al volver",
+   "que_cambia": "El cliente enseña su QR, lo escaneas al entregar y al devolver, y queda registrado.",
+   "tiempo": "Entregas en segundos, sin buscar en una lista.",
+   "control": "Sabes qué ha salido, con quién y si ha vuelto.",
+   "ventas": "Material de vuelta a tiempo para el siguiente.",
+   "detalle": [
+    "Cada reserva llega con su QR al email",
+    "Se escanea con la cámara del móvil",
+    "Queda anotado quién no vino"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Cartel con QR en la playa",
+   "estado": "A medida",
+   "antes": "Quien pasea por la orilla mira y sigue andando",
+   "mejora": "Reservan desde la toalla",
+   "que_cambia": "Un cartel o una placa con QR en tu punto: ven lo libre, reservan y pagan.",
+   "tiempo": "Mientras atiendes a uno, otros reservan solos.",
+   "control": "Las reservas de la playa entran en la misma agenda.",
+   "ventas": "La cola se convierte en reservas para más tarde.",
+   "detalle": [
+    "Cartel o placa en madera, metal, aluminio o PVC",
+    "Lleva a tu material libre de hoy",
+    "Sabes cuántas reservas llegan del cartel"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Venta en hoteles con comisión",
+   "estado": "Ya funciona",
+   "antes": "Recepciones que te recomiendan de palabra",
+   "mejora": "Hoteles de la zona venden por ti",
+   "que_cambia": "Pactas una comisión, el hotel recomienda tu alquiler con su QR y se reparte sola.",
+   "tiempo": "Sin liquidar comisiones a mano a fin de mes.",
+   "control": "Sabes qué hotel trajo cada reserva.",
+   "ventas": "Más puntos de venta sin montar otra caseta.",
+   "detalle": [
+    "Comisión pactada con cada hotel",
+    "QR del hotel en recepción y habitaciones",
+    "Se reparte sola al entregar el material"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por material",
+   "estado": "A medida",
+   "antes": "Cuentas a ojo al acabar el verano",
+   "mejora": "Sabes qué material te da dinero",
+   "que_cambia": "Alquileres, horas en el agua e ingresos de cada tipo de material, mes a mes.",
+   "tiempo": "El extracto para la gestoría sale solo.",
+   "control": "Ves qué franjas se llenan y cuáles se quedan vacías.",
+   "ventas": "Compras más de lo que más sale la próxima temporada.",
+   "detalle": [
+    "Ingresos por kayak, tabla y hamaca",
+    "Franjas y días más fuertes",
+    "Reservas por canal: web, playa y hoteles"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Reservar en la playa",
+   "texto": "Te reservan y pagan antes de llegar.",
+   "incluye": [
+    "Landing con reservas",
+    "Reserva por horas",
+    "Señal al reservar"
+   ]
+  },
+  {
+   "nombre": "Entrega sin colas",
+   "texto": "Del aviso a la devolución, sin papeles.",
+   "incluye": [
+    "Avisos antes de salir al agua",
+    "Condiciones firmadas en el móvil",
+    "Entrega y devolución con QR"
+   ]
+  },
+  {
+   "nombre": "Playa conectada",
+   "texto": "Más puntos de venta y números claros.",
+   "incluye": [
+    "Cartel con QR en la playa",
+    "Venta en hoteles con comisión",
+    "Informes por material"
+   ]
+  }
+ ]
+}

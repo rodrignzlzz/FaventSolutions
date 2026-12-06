@@ -1,0 +1,176 @@
+{
+  "sector": "Ciclismo",
+  "titular": "Cada bici, con su talla y su reserva",
+  "subtitulo": "Para alquiler de bicis de carretera, gravel y eléctricas, tours guiados y tiendas con taller.",
+  "para": "ciclismo",
+  "problemas": [
+    {"titulo": "Tallas", "texto": "La bici apartada no es de la talla del cliente"},
+    {"titulo": "Primavera", "texto": "Llegan los grupos a la vez y las reservas van por correo"},
+    {"titulo": "Entregas", "texto": "Bicis repartidas por hoteles, apuntadas en una hoja"},
+    {"titulo": "Daños", "texto": "Un cuadro rozado a la vuelta y ninguna foto de la salida"}
+  ],
+  "por_donde_empezar": "La reserva de bici por talla y fechas: el cliente elige modelo y talla, ve lo que queda libre esos días y tú preparas cada bici sin correos de ida y vuelta.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing con reservas",
+      "estado": "A medida",
+      "antes": "Reservas por correo, modelo a modelo",
+      "mejora": "Te encuentran y reservan su bici en la web",
+      "que_cambia": "Modelos, tallas, tarifas y tours en una web propia, con la reserva en la misma página.",
+      "tiempo": "Menos correos para preguntar modelos y precios.",
+      "control": "Tu flota y tus tarifas, explicadas una sola vez.",
+      "ventas": "El ciclista reserva al planear el viaje, no al llegar.",
+      "detalle": [
+        "Modelos con cuadro, grupo y tallas",
+        "Tarifas por día y por semana",
+        "En español e inglés, pensada para Google"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Reserva de bici por talla y fechas",
+      "estado": "Ya funciona",
+      "antes": "«¿Tenéis una 56 del 10 al 17?», por correo",
+      "mejora": "Cada cliente, con su talla asegurada",
+      "que_cambia": "El cliente pone fechas y talla y ve solo las bicis libres, con el precio de la estancia.",
+      "tiempo": "Sin cruzar a mano el calendario con la lista de tallas.",
+      "control": "Ninguna bici prometida a dos clientes.",
+      "ventas": "Te reservan también con la tienda cerrada.",
+      "detalle": [
+        "Modelo, talla y fechas, sin escribir un correo",
+        "Pedales, casco y medidas del cliente al reservar",
+        "Calendario de cada bici, una a una"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Señal y fianza con tarjeta",
+      "estado": "A medida",
+      "antes": "Bicis apartadas para quien luego no viene",
+      "mejora": "Reserva pagada y fianza sin efectivo",
+      "que_cambia": "El cliente paga la señal al reservar y la fianza queda retenida en su tarjeta hasta la vuelta.",
+      "tiempo": "Sin cobrar ni devolver fianzas en el mostrador.",
+      "control": "Cada fianza, ligada a su bici y a su reserva.",
+      "ventas": "La bici apartada es una bici pagada.",
+      "detalle": [
+        "Pago con tarjeta, Apple Pay o Google Pay",
+        "Señal o total al reservar, lo decides tú",
+        "Fianza retenida, que se libera a la vuelta"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Tours guiados en agenda",
+      "estado": "Ya funciona",
+      "antes": "Las salidas guiadas, en la cabeza del guía",
+      "mejora": "Cada salida, con su guía y sus plazas",
+      "que_cambia": "Rutas por nivel con día, guía y plazas, que se reservan en la web junto con la bici.",
+      "tiempo": "Sin listas aparte para cada salida.",
+      "control": "Sabes cuántos van en cada grupo y con qué guía.",
+      "ventas": "Quien alquila la bici se apunta también a la ruta.",
+      "detalle": [
+        "Rutas por nivel, kilómetros y desnivel",
+        "Plazas por salida y guía asignado",
+        "Punto de salida y hora, con recordatorio"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Entrega y recogida en el hotel",
+      "estado": "A medida",
+      "antes": "Furgoneta de hotel en hotel con una hoja",
+      "mejora": "La bici le espera en su hotel",
+      "que_cambia": "El cliente elige hotel y hora y el equipo ve la ruta de entregas y recogidas del día.",
+      "tiempo": "El reparto del día, ordenado por zona.",
+      "control": "Sabes qué bici está en qué hotel.",
+      "ventas": "Alquilas a quien se aloja lejos de la tienda.",
+      "detalle": [
+        "Hotel y franja horaria elegidos al reservar",
+        "Lista de entregas y recogidas para la furgoneta",
+        "Aviso al cliente cuando la bici está en el hotel"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Entrega con fotos y firma",
+      "estado": "A medida",
+      "antes": "Contratos en papel en la puerta del hotel",
+      "mejora": "El estado de la bici, firmado al entregar",
+      "que_cambia": "Fotos de la bici, condiciones y firma del cliente en el móvil, al entregar y al recoger.",
+      "tiempo": "La entrega se cierra en el sitio, sin papeles.",
+      "control": "Cada golpe, con su foto y su fecha.",
+      "ventas": "Menos discusiones por la fianza y mejores reseñas.",
+      "detalle": [
+        "Fotos de cuadro, ruedas y cambio",
+        "Condiciones del alquiler aceptadas con firma",
+        "Copia al email del cliente"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Taller y revisiones",
+      "estado": "A medida",
+      "antes": "La bici vuelve y sale otra vez sin revisar",
+      "mejora": "Cada bici sale revisada",
+      "que_cambia": "Revisión entre alquileres y avisos por uso; la bici en el taller no se puede reservar.",
+      "tiempo": "El mecánico ve qué bicis toca preparar hoy.",
+      "control": "Historial de cada bici: cadena, cubiertas y frenos.",
+      "ventas": "Menos bicis paradas en las semanas fuertes.",
+      "detalle": [
+        "Lista de bicis por revisar antes de cada entrega",
+        "Cambios de cadena, cubiertas y pastillas, apuntados",
+        "La bici en el taller se bloquea en la web"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Venta en hoteles con comisión",
+      "estado": "Ya funciona",
+      "antes": "El hotel manda ciclistas y nadie lleva la cuenta",
+      "mejora": "Los hoteles alquilan tus bicis por ti",
+      "que_cambia": "Un QR en recepción con tus bicis y rutas; la comisión de quien recomienda se reparte sola.",
+      "tiempo": "Sin liquidar a mano con cada hotel.",
+      "control": "Sabes qué hotel te trae más ciclistas.",
+      "ventas": "Tu flota, a la vista en los hoteles de ciclistas.",
+      "detalle": [
+        "QR o tarjeta NFC para la recepción",
+        "Comisión pactada con cada hotel",
+        "La reserva entra en tu calendario de bicis"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Informes por bici",
+      "estado": "A medida",
+      "antes": "No sabes qué modelos se quedan en la tienda",
+      "mejora": "Sabes qué bicis y qué tallas rinden",
+      "que_cambia": "Días alquilados e ingresos por bici, modelo y talla, y ventas de cada tour.",
+      "tiempo": "El resumen de la temporada, sin hojas de cálculo.",
+      "control": "Ves qué tallas faltan y cuáles sobran.",
+      "ventas": "Compras para la próxima temporada con datos.",
+      "detalle": [
+        "Ocupación por modelo y por talla",
+        "Ingresos por mes y por canal de venta",
+        "Ventas de los tours guiados"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Reservar la bici",
+      "texto": "Su talla y sus fechas, desde la web.",
+      "incluye": ["Landing con reservas", "Reserva de bici por talla y fechas", "Señal y fianza con tarjeta"]
+    },
+    {
+      "nombre": "Entregar y rodar",
+      "texto": "Hoteles, firma, fotos y rutas guiadas.",
+      "incluye": ["Tours guiados en agenda", "Entrega y recogida en el hotel", "Entrega con fotos y firma"]
+    },
+    {
+      "nombre": "Flota al día",
+      "texto": "Taller, hoteles que venden y cuentas.",
+      "incluye": ["Taller y revisiones", "Venta en hoteles con comisión", "Informes por bici"]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "sector": "Puertos deportivos y varaderos",
+  "titular": "Amarres y varadero, en una sola pantalla",
+  "subtitulo": "Para puertos deportivos, clubes náuticos, marinas secas y varaderos con taller.",
+  "para": "puertos deportivos y varaderos",
+  "problemas": [
+    {"titulo": "Tránsitos", "texto": "Piden amarre por teléfono y se apunta en un plano de papel"},
+    {"titulo": "Llegadas", "texto": "Papeles del barco y del seguro fotocopiados en la oficina"},
+    {"titulo": "Varadero", "texto": "Los turnos de la grúa y la explanada, en una pizarra"},
+    {"titulo": "Trabajos", "texto": "El armador llama para saber cómo va su barco"}
+  ],
+  "por_donde_empezar": "La reserva de amarres online con el plano en vivo: el barco en tránsito pide amarre por eslora y fechas y la oficina ve qué queda libre sin coger el teléfono.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing",
+      "estado": "A medida",
+      "antes": "Tarifas y servicios, solo por teléfono",
+      "mejora": "Tu puerto, explicado antes de que llamen",
+      "que_cambia": "Servicios, tarifas por eslora, plano y contacto del puerto en una web, en español e inglés.",
+      "tiempo": "Menos llamadas para preguntar calado y tarifas.",
+      "control": "La información del puerto, al día y en un solo sitio.",
+      "ventas": "Quien prepara la travesía encuentra tu puerto.",
+      "detalle": [
+        "Esloras, calado y servicios en el pantalán",
+        "Varadero: grúa, explanada y talleres",
+        "En español e inglés, preparada para buscadores"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Reserva de amarres online",
+      "estado": "A medida",
+      "antes": "Amarres de tránsito pedidos por teléfono",
+      "mejora": "El patrón pide su amarre desde el barco",
+      "que_cambia": "Pone eslora, manga y fechas y ve si hay amarre libre y lo que cuesta la estancia.",
+      "tiempo": "Sin devolver llamadas para confirmar un tránsito.",
+      "control": "Cada solicitud llega con las medidas del barco.",
+      "ventas": "Los amarres libres se ocupan sin una llamada.",
+      "detalle": [
+        "Eslora, manga, calado y fechas",
+        "La oficina confirma y asigna el amarre",
+        "Confirmación con pantalán y número de amarre"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Cobro online del amarre",
+      "estado": "A medida",
+      "antes": "Tránsitos reservados que no llegan a puerto",
+      "mejora": "La estancia, pagada antes de amarrar",
+      "que_cambia": "El patrón paga la señal o la estancia con tarjeta al confirmar, y los extras al salir.",
+      "tiempo": "Menos cola en la oficina para pagar.",
+      "control": "Cada cobro, ligado a su barco y a su amarre.",
+      "ventas": "No guardas amarres a quien no viene.",
+      "detalle": [
+        "Pago con tarjeta, Apple Pay o Google Pay",
+        "Señal o estancia completa, lo decides tú",
+        "Enlace de pago para el patrón que llama por radio"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Plano de amarres en vivo",
+      "estado": "A medida",
+      "antes": "Un plano en la pared, con chinchetas",
+      "mejora": "Oficina y marinería ven el mismo plano",
+      "que_cambia": "Cada amarre con su barco, sus fechas y su estado, en el ordenador y en el móvil.",
+      "tiempo": "Nadie pregunta por radio si un amarre está libre.",
+      "control": "Sabes qué barco de base está fuera y hasta cuándo.",
+      "ventas": "Aprovechas los amarres vacíos para tránsitos.",
+      "detalle": [
+        "Plano por pantalanes, con libres y ocupados",
+        "Salidas y vueltas de los barcos de base",
+        "Usuarios para oficina y marinería"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Llegada del barco con QR",
+      "estado": "A medida",
+      "antes": "El patrón, de la oficina al pantalán con papeles",
+      "mejora": "Llega, enseña su QR y amarra",
+      "que_cambia": "El patrón recibe un QR con su amarre; marinería lo escanea y la llegada queda registrada.",
+      "tiempo": "La entrada se hace en el pantalán, no en el mostrador.",
+      "control": "Sabes qué barcos han entrado y cuáles faltan.",
+      "ventas": "Buena primera impresión nada más amarrar.",
+      "detalle": [
+        "QR con amarre, pantalán y fechas",
+        "Documentos del barco y seguro, subidos antes",
+        "Hora de llegada y de salida registradas"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Varada y botadura en agenda",
+      "estado": "A medida",
+      "antes": "Los turnos de la grúa, en una pizarra",
+      "mejora": "Cada varada, con día, hora y sitio",
+      "que_cambia": "Agenda de la grúa y plano de la explanada: qué barco sube, cuál baja y dónde queda.",
+      "tiempo": "El día de la grúa, ordenado sin llamadas.",
+      "control": "Sabes qué barcos hay en tierra y desde cuándo.",
+      "ventas": "Ves los huecos de la explanada y los ocupas.",
+      "detalle": [
+        "Turnos de grúa por día y hora",
+        "Sitio de cada barco en la explanada",
+        "Aviso al armador con su turno"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Partes de trabajos con fotos",
+      "estado": "A medida",
+      "antes": "Trabajos encargados de palabra en el varadero",
+      "mejora": "Cada trabajo, con su parte y sus fotos",
+      "que_cambia": "Antifouling, pulido o motor: cada encargo con horas, materiales y fotos de antes y después.",
+      "tiempo": "El parte se rellena en el barco, con el móvil.",
+      "control": "Horas y materiales de cada barco, apuntados.",
+      "ventas": "Nada de lo trabajado se queda sin facturar.",
+      "detalle": [
+        "Encargo aceptado por el armador en el móvil",
+        "Horas, materiales y fotos de cada trabajo",
+        "Industriales externos con su propio acceso"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Avisos al armador",
+      "estado": "A medida",
+      "antes": "«¿Cómo va mi barco?», por teléfono",
+      "mejora": "El armador sabe cómo va su barco",
+      "que_cambia": "Avisos al móvil: turno de varada, trabajo terminado, barco en el agua y amarre que vence.",
+      "tiempo": "La oficina deja de contestar la misma llamada.",
+      "control": "Cada aviso queda registrado con su fecha.",
+      "ventas": "Renovaciones y varadas que se piden a tiempo.",
+      "detalle": [
+        "Estado de los trabajos, con fotos",
+        "Recordatorio de renovación del amarre",
+        "Aviso de temporal para reforzar amarras"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Ocupación e informes",
+      "estado": "A medida",
+      "antes": "La ocupación del año, calculada a mano",
+      "mejora": "Sabes qué se ocupa y qué factura",
+      "que_cambia": "Ocupación de amarres y explanada, tránsitos e ingresos del varadero, mes a mes.",
+      "tiempo": "El informe del mes sale solo.",
+      "control": "Ves qué esloras se llenan y cuáles quedan vacías.",
+      "ventas": "Ajustas las tarifas de tránsito con datos.",
+      "detalle": [
+        "Ocupación por pantalán y por eslora",
+        "Tránsitos por mes y días de estancia",
+        "Trabajos e ingresos del varadero"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Abrir el puerto",
+      "texto": "Información, amarres y cobro online.",
+      "incluye": ["Landing", "Reserva de amarres online", "Cobro online del amarre"]
+    },
+    {
+      "nombre": "Pantalán y explanada",
+      "texto": "Plano, llegadas y grúa en el móvil.",
+      "incluye": ["Plano de amarres en vivo", "Llegada del barco con QR", "Varada y botadura en agenda"]
+    },
+    {
+      "nombre": "Varadero conectado",
+      "texto": "Trabajos, avisos al armador y cuentas.",
+      "incluye": ["Partes de trabajos con fotos", "Avisos al armador", "Ocupación e informes"]
+    }
+  ]
+}

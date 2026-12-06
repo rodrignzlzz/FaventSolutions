@@ -1,0 +1,200 @@
+{
+ "sector": "Veterinarias",
+ "titular": "Vacunas al día y citas sin llamadas",
+ "subtitulo": "Para clínicas y hospitales veterinarios, consultas a domicilio y peluquerías caninas con cita.",
+ "para": "clínicas veterinarias",
+ "problemas": [
+  {
+   "titulo": "Vacunas",
+   "texto": "Se pasan de fecha porque nadie avisa al dueño"
+  },
+  {
+   "titulo": "Teléfono",
+   "texto": "Suena para pedir cita en mitad de una consulta"
+  },
+  {
+   "titulo": "Fichas",
+   "texto": "La cartilla en casa y los datos, en la cabeza del veterinario"
+  },
+  {
+   "titulo": "Ausencias",
+   "texto": "Citas reservadas que no vienen y dejan la consulta vacía"
+  }
+ ],
+ "por_donde_empezar": "Las citas online con el aviso de vacunas y revisiones: el dueño recibe el mensaje cuando toca y pide cita desde el mismo aviso, sin llamar.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Buscan veterinario cerca y encuentran a otro",
+   "mejora": "Que te encuentren y sepan qué atiendes",
+   "que_cambia": "Servicios, equipo, horario y qué hacer en una urgencia, en una web propia.",
+   "tiempo": "Menos llamadas para preguntar horario y servicios.",
+   "control": "Tu clínica y tu equipo, enseñados como tú quieres.",
+   "ventas": "Quien llega al barrio con mascota te encuentra en Google.",
+   "detalle": [
+    "Servicios, equipo y fotos de la clínica",
+    "Horario y teléfono de urgencias",
+    "Botón de cita, de llamada y de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Citas online",
+   "estado": "A medida",
+   "antes": "El teléfono suena en mitad de la consulta",
+   "mejora": "El dueño pide cita desde el móvil",
+   "que_cambia": "Elige mascota, motivo y hora entre los huecos libres, y la cita entra sola en la agenda.",
+   "tiempo": "El auxiliar atiende la sala, no el teléfono.",
+   "control": "Cada motivo de visita ocupa el tiempo que necesita.",
+   "ventas": "Te piden cita a cualquier hora, también en festivo.",
+   "detalle": [
+    "Vacuna, revisión, consulta o peluquería",
+    "Huecos libres por veterinario",
+    "Confirmación y recordatorio la víspera"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Aviso de vacunas y revisiones",
+   "estado": "A medida",
+   "antes": "La vacuna se pasa de fecha y nadie se acuerda",
+   "mejora": "El aviso sale solo cuando toca",
+   "que_cambia": "Cada vacuna, desparasitación o revisión deja su próxima fecha, y el mensaje sale a tiempo.",
+   "tiempo": "Sin repasar fichas para llamar a quien le toca.",
+   "control": "Ves qué avisos salen este mes y quién ha pedido cita.",
+   "ventas": "Los dueños vuelven cuando toca, año tras año.",
+   "detalle": [
+    "Vacunas, desparasitaciones y revisiones",
+    "Mensaje con botón de pedir cita",
+    "Un aviso por mascota, no por dueño"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Ficha de cada mascota",
+   "estado": "A medida",
+   "antes": "La cartilla se queda en casa el día de la cita",
+   "mejora": "Cada mascota, con sus fechas y sus citas",
+   "que_cambia": "Nombre, especie, chip, fechas de vacunas, citas y documentos de cada animal, en una ficha.",
+   "tiempo": "La ficha aparece al escribir el nombre o el chip.",
+   "control": "Varias mascotas de una familia, cada una con lo suyo.",
+   "ventas": "Con las fechas delante, propones la próxima visita.",
+   "detalle": [
+    "Especie, raza, edad y número de chip",
+    "Fechas de vacunas y próximos avisos",
+    "Citas y documentos firmados"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Pago al reservar",
+   "estado": "Ya funciona",
+   "antes": "Reservan cirugía o peluquería y no aparecen",
+   "mejora": "La cita queda pagada o con señal",
+   "que_cambia": "El dueño paga con tarjeta al pedir cita: la señal o el importe, en los servicios que elijas.",
+   "tiempo": "Menos cola en el mostrador a la salida.",
+   "control": "Una hora reservada es una hora comprometida.",
+   "ventas": "Menos huecos vacíos en peluquería y cirugías.",
+   "detalle": [
+    "Tarjeta, Apple Pay y Google Pay",
+    "Señal o importe completo, por servicio",
+    "Enlace de pago para mandar por mensaje"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Agenda del equipo",
+   "estado": "A medida",
+   "antes": "Consulta, quirófano y peluquería, por separado",
+   "mejora": "Todo el día de la clínica, en una pantalla",
+   "que_cambia": "Citas de web, teléfono y mostrador en un calendario, por veterinario y por sala.",
+   "tiempo": "Nadie pregunta si el quirófano está libre el martes.",
+   "control": "Ni dos citas a la vez ni cirugías pisando consultas.",
+   "ventas": "Ves los huecos del día y encajas una urgencia.",
+   "detalle": [
+    "Un color por veterinario o por sala",
+    "Consulta, quirófano y peluquería",
+    "Turnos, guardias y vacaciones"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Consentimientos firmados en el móvil",
+   "estado": "A medida",
+   "antes": "Papeles que firmar con el animal en brazos",
+   "mejora": "Todo firmado antes de llegar a la clínica",
+   "que_cambia": "El dueño recibe un enlace y firma presupuestos y consentimientos desde su móvil.",
+   "tiempo": "La cirugía empieza a su hora, sin papeleo previo.",
+   "control": "Cada documento firmado, guardado en la ficha.",
+   "ventas": "Un presupuesto se acepta desde casa, con calma.",
+   "detalle": [
+    "Presupuesto aceptado con un toque",
+    "Consentimiento de cirugía y anestesia",
+    "Copia al email del dueño"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Placa de reseñas con NFC",
+   "estado": "A medida",
+   "antes": "Dueños agradecidos que no dejan su opinión",
+   "mejora": "La reseña, al acercar el móvil a la placa",
+   "que_cambia": "Una placa en el mostrador con NFC y QR que abre tu ficha de Google para opinar.",
+   "tiempo": "Sin explicar a nadie dónde se deja una reseña.",
+   "control": "La placa lleva tu nombre y tus colores.",
+   "ventas": "Más opiniones recientes para quien busca veterinario.",
+   "detalle": [
+    "Placa de madera, metal, aluminio o PVC",
+    "NFC y QR, sin instalar nada",
+    "Lleva directo a tu ficha de Google"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes de la clínica",
+   "estado": "A medida",
+   "antes": "Sin saber cuántos avisos acaban en cita",
+   "mejora": "Sabes qué servicios llenan la agenda",
+   "que_cambia": "Citas por servicio y por veterinario, avisos enviados y citas que salen de ellos.",
+   "tiempo": "El resumen del mes, sin contar a mano.",
+   "control": "Ves las citas anuladas y las no presentadas.",
+   "ventas": "Refuerzas los días y servicios con más demanda.",
+   "detalle": [
+    "Citas por servicio y por veterinario",
+    "Avisos enviados y citas que traen",
+    "Anuladas y no presentadas"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Citas y vacunas",
+   "texto": "Piden cita solos y vuelven cuando toca.",
+   "incluye": [
+    "Landing",
+    "Citas online",
+    "Aviso de vacunas y revisiones"
+   ]
+  },
+  {
+   "nombre": "Clínica ordenada",
+   "texto": "Fichas, agenda y cobro en un sitio.",
+   "incluye": [
+    "Ficha de cada mascota",
+    "Pago al reservar",
+    "Agenda del equipo"
+   ]
+  },
+  {
+   "nombre": "Todo conectado",
+   "texto": "Sin papeles, con reseñas y con números.",
+   "incluye": [
+    "Consentimientos firmados en el móvil",
+    "Placa de reseñas con NFC",
+    "Informes de la clínica"
+   ]
+  }
+ ]
+}

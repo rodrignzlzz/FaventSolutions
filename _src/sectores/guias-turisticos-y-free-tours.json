@@ -1,0 +1,176 @@
+{
+ "sector": "Guías turísticos y free tours",
+ "titular": "Tus grupos, cerrados antes de salir",
+ "subtitulo": "Para guías oficiales, free tours, rutas a pie o en bici y visitas con grupos pequeños.",
+ "para": "guías turísticos y free tours",
+ "problemas": [
+  {"titulo": "Grupos", "texto": "Se apuntan en un papel en la plaza y no sabes cuántos vendrán"},
+  {"titulo": "Idiomas", "texto": "Grupos mezclados porque nadie eligió idioma al apuntarse"},
+  {"titulo": "Ausencias", "texto": "Reservan, no vienen y otros se quedaron sin plaza"},
+  {"titulo": "Cuentas", "texto": "Lo que hace cada guía y lo que trae cada hotel, a ojo"}
+ ],
+ "por_donde_empezar": "Las plazas por salida con la entrada con QR: cada tour sale con su grupo cerrado y sabes quién vino. Después, la landing en varios idiomas.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing en varios idiomas",
+   "estado": "A medida",
+   "antes": "El viajero te busca en su idioma y no te ve",
+   "mejora": "Te encuentran antes de llegar a la ciudad",
+   "que_cambia": "Tus rutas, horarios, idiomas y punto de encuentro en una web propia.",
+   "tiempo": "Menos mensajes para preguntar hora y lugar.",
+   "control": "Tus rutas y tus fotos, sin depender de un portal.",
+   "ventas": "Quien prepara el viaje reserva contigo desde casa.",
+   "detalle": [
+    "Rutas, duración, idiomas y punto de encuentro",
+    "En los idiomas de tus tours, preparada para Google",
+    "Botón de WhatsApp y de reservar plaza"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Plazas por salida",
+   "estado": "Ya funciona",
+   "antes": "Lista en papel y grupos que se desbordan",
+   "mejora": "Cada salida, con su grupo cerrado",
+   "que_cambia": "Cada tour tiene sus plazas por hora e idioma, y el viajero se apunta desde el móvil.",
+   "tiempo": "Sin contar gente en la plaza antes de empezar.",
+   "control": "Ningún grupo por encima de lo que puedes llevar.",
+   "ventas": "Cuando una salida se llena, ofreces la siguiente.",
+   "detalle": [
+    "Plazas por día, hora e idioma",
+    "El viajero dice cuántos vienen",
+    "Lista del grupo en el móvil del guía"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Pago y propina con tarjeta",
+   "estado": "A medida",
+   "antes": "Solo efectivo, y el viajero no lleva",
+   "mejora": "Cobras el tour y la propina con el móvil",
+   "que_cambia": "Los tours de pago se cobran al reservar y la propina se deja con un QR al acabar.",
+   "tiempo": "Sin buscar cambio ni contar monedas.",
+   "control": "Cada cobro, ligado a su salida y a su guía.",
+   "ventas": "Quien no lleva efectivo también paga.",
+   "detalle": [
+    "Pago con tarjeta al reservar un tour de pago",
+    "QR del guía para la propina al acabar",
+    "Tarjeta, Apple Pay o Google Pay en su móvil"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Avisos y punto de encuentro",
+   "estado": "A medida",
+   "antes": "«¿Dónde quedamos?» justo antes de empezar",
+   "mejora": "Llegan a la hora y al sitio",
+   "que_cambia": "Confirmación con mapa del punto de encuentro y recordatorio, en su idioma.",
+   "tiempo": "Sin contestar mensajes mientras reúnes al grupo.",
+   "control": "Si cambia la hora o llueve, se enteran todos.",
+   "ventas": "Menos gente que se pierde y no llega.",
+   "detalle": [
+    "Confirmación con mapa y foto del punto de encuentro",
+    "Recordatorio antes de la salida",
+    "Aviso si la salida se cambia o se cancela"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Entrada con QR",
+   "estado": "Ya funciona",
+   "antes": "Pasar lista a gritos en la plaza",
+   "mejora": "Escanear y empezar a caminar",
+   "que_cambia": "Cada reserva trae su QR; el guía lo escanea y el grupo queda registrado.",
+   "tiempo": "El tour empieza a su hora.",
+   "control": "Sabes quién vino y quién dejó la plaza vacía.",
+   "ventas": "Quien llega sin reserva entra si queda hueco.",
+   "detalle": [
+    "QR de la reserva en el email",
+    "El guía la canjea con la cámara del móvil",
+    "Apunta quién reservó y no vino"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Venta en hoteles con comisión",
+   "estado": "Ya funciona",
+   "antes": "Folletos en recepción que nadie cuenta",
+   "mejora": "Hoteles y hostales llenan tus grupos",
+   "que_cambia": "El alojamiento recomienda tus tours con un QR y su comisión se reparte sola.",
+   "tiempo": "Sin liquidar comisiones a mano a fin de mes.",
+   "control": "Cada reserva, ligada al hotel que la recomendó.",
+   "ventas": "Cada recepción es un punto de venta más.",
+   "detalle": [
+    "Tus tours en el QR de cada alojamiento",
+    "Comisión pactada con quien recomienda",
+    "Se reparte sola al canjear la entrada"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Acceso para cada guía",
+   "estado": "A medida",
+   "antes": "Todas las reservas en el móvil de uno",
+   "mejora": "Cada guía ve sus salidas",
+   "que_cambia": "Cada guía entra con su usuario y ve sus grupos, sus listas y sus cambios.",
+   "tiempo": "Nadie te llama para saber cuántos lleva.",
+   "control": "Cobros y cuentas, solo para quien los lleva.",
+   "ventas": "Abres más salidas con guías colaboradores.",
+   "detalle": [
+    "Administrador, coordinador y guía",
+    "Cada guía ve solo sus salidas",
+    "Entrada con verificación en dos pasos"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Informes por guía",
+   "estado": "Ya funciona",
+   "antes": "Liquidar a cada guía con notas sueltas",
+   "mejora": "Sabes qué ruta y qué guía llenan",
+   "que_cambia": "Salidas, asistentes y ventas por guía, ruta e idioma, mes a mes.",
+   "tiempo": "La liquidación de cada guía, sin hojas de cálculo.",
+   "control": "Ves qué salidas van llenas y cuáles no.",
+   "ventas": "Refuerzas las rutas y los idiomas con más demanda.",
+   "detalle": [
+    "Asistentes y ventas por guía y por ruta",
+    "Reservas que llegan de cada hotel",
+    "Resumen de cada mes para la gestoría"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Reseñas con NFC al acabar",
+   "estado": "A medida",
+   "antes": "«Ponednos una reseña» y nadie la pone",
+   "mejora": "La reseña, antes de que se vayan",
+   "que_cambia": "El guía acerca su tarjeta NFC o enseña un QR y se abre tu ficha de Google.",
+   "tiempo": "Sin deletrear el nombre ni mandar enlaces.",
+   "control": "Cada guía lleva su tarjeta.",
+   "ventas": "Quien elige tour mira las reseñas antes que nada.",
+   "detalle": [
+    "Tarjeta NFC con QR para cada guía",
+    "Abre tu ficha de Google para opinar",
+    "En madera, metal, aluminio o PVC"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Primera salida",
+   "texto": "Que te reserven antes de llegar.",
+   "incluye": ["Landing en varios idiomas", "Plazas por salida", "Avisos y punto de encuentro"]
+  },
+  {
+   "nombre": "Tour redondo",
+   "texto": "Entrada, cobro y reseña en el móvil.",
+   "incluye": ["Entrada con QR", "Pago y propina con tarjeta", "Reseñas con NFC al acabar"]
+  },
+  {
+   "nombre": "Equipo y hoteles",
+   "texto": "Más guías, más hoteles, cuentas claras.",
+   "incluye": ["Venta en hoteles con comisión", "Acceso para cada guía", "Informes por guía"]
+  }
+ ]
+}

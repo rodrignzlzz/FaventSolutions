@@ -1,0 +1,176 @@
+{
+ "sector": "Fotógrafos y estudios",
+ "titular": "De la reserva a la galería, en un sitio",
+ "subtitulo": "Para fotógrafos de bodas, familia y retrato, estudios y fotógrafos de producto o de empresa.",
+ "para": "fotógrafos y estudios",
+ "problemas": [
+  {"titulo": "Fechas", "texto": "Se cierran por mensajes y a veces se pisan"},
+  {"titulo": "Señales", "texto": "Por transferencia, con el justificante que nunca llega"},
+  {"titulo": "Entrega", "texto": "Enlaces de descarga que caducan y fotos que hay que reenviar"},
+  {"titulo": "Cobros", "texto": "El resto del pago se reclama cuando las fotos ya están"}
+ ],
+ "por_donde_empezar": "La reserva de sesión con la señal al reservar: el cliente elige fecha entre tus huecos y la bloquea pagando. Sin señal no hay fecha.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con portfolio",
+   "estado": "A medida",
+   "antes": "Tu trabajo solo se ve en redes sociales",
+   "mejora": "Tu portfolio, en tu propia casa",
+   "que_cambia": "Tus mejores trabajos por tipo de sesión, con tarifas y un botón para reservar.",
+   "tiempo": "Menos mensajes para preguntar precios.",
+   "control": "Tú eliges qué fotos te representan y en qué orden.",
+   "ventas": "Quien busca fotógrafo en tu zona te encuentra.",
+   "detalle": [
+    "Galerías por tipo: boda, familia, retrato, producto",
+    "Tarifas y qué incluye cada sesión",
+    "Preparada para Google, con botón de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Reserva de sesión",
+   "estado": "Ya funciona",
+   "antes": "Fechas que se cierran por mensajes",
+   "mejora": "El cliente elige entre tus huecos",
+   "que_cambia": "Tipo de sesión, día y hora desde la web, y la reserva entra sola en tu agenda.",
+   "tiempo": "Sin ida y vuelta para cuadrar una fecha.",
+   "control": "Imposible dar dos veces el mismo día.",
+   "ventas": "Te reservan mientras estás en otra sesión.",
+   "detalle": [
+    "Tipo de sesión, duración, día y hora",
+    "Estudio, exterior o a domicilio",
+    "Sincronizada con tu Google Calendar"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Señal al reservar",
+   "estado": "Ya funciona",
+   "antes": "Fechas guardadas de palabra que se caen",
+   "mejora": "Sin señal no hay fecha",
+   "que_cambia": "El cliente paga la señal con tarjeta al reservar y la fecha queda bloqueada.",
+   "tiempo": "Sin perseguir transferencias ni justificantes.",
+   "control": "Una fecha solo se bloquea cuando está pagada.",
+   "ventas": "Cada fecha ocupada es una fecha con señal.",
+   "detalle": [
+    "Con tarjeta, Apple Pay o Google Pay",
+    "Importe de la señal por tipo de sesión",
+    "Enlace de pago que mandas por WhatsApp"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Contrato y cesión de imagen",
+   "estado": "A medida",
+   "antes": "Contratos en PDF que vuelven sin firmar",
+   "mejora": "Todo firmado antes de disparar",
+   "que_cambia": "El cliente firma en el móvil el contrato y la autorización de uso de las fotos.",
+   "tiempo": "Sin imprimir, escanear ni reenviar papeles.",
+   "control": "Sabes qué fotos puedes enseñar y cuáles no.",
+   "ventas": "Imagen seria ante parejas y empresas.",
+   "detalle": [
+    "Contrato de la sesión con firma en el móvil",
+    "Autorización de uso de imagen",
+    "Copia guardada con cada reserva"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Avisos antes de la sesión",
+   "estado": "A medida",
+   "antes": "Llegan tarde o sin saber qué traer",
+   "mejora": "Llegan a la hora y preparados",
+   "que_cambia": "Confirmación, lugar exacto y consejos de vestuario salen solos antes de la sesión.",
+   "tiempo": "Sin escribir lo mismo a cada cliente.",
+   "control": "Menos sesiones que empiezan tarde.",
+   "ventas": "Buena experiencia desde antes de la primera foto.",
+   "detalle": [
+    "Confirmación con lugar y hora",
+    "Recordatorio la víspera con qué traer",
+    "Aviso si cambia la fecha por mal tiempo"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Galería privada para el cliente",
+   "estado": "A medida",
+   "antes": "Enlaces de descarga que caducan",
+   "mejora": "Sus fotos, en una galería con su nombre",
+   "que_cambia": "Cada cliente entra con su enlace o su QR a una galería privada y descarga sus fotos.",
+   "tiempo": "Sin reenviar fotos ni enlaces caducados.",
+   "control": "Solo entra quien tiene el acceso.",
+   "ventas": "La enseñan a familia y amigos, con tu nombre.",
+   "detalle": [
+    "Acceso con enlace privado o QR",
+    "Descarga en alta calidad",
+    "Tarjeta con QR para entregar en mano"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Selección de fotos y extras",
+   "estado": "A medida",
+   "antes": "La selección llega en una lista de números",
+   "mejora": "Eligen sus fotos y piden más",
+   "que_cambia": "El cliente marca sus favoritas en la galería y añade fotos extra, copias o álbum.",
+   "tiempo": "Sin descifrar listas de números de archivo.",
+   "control": "Sabes qué retocar y qué ha pedido cada uno.",
+   "ventas": "Vendes fotos extra, copias y álbumes.",
+   "detalle": [
+    "Favoritas marcadas en la propia galería",
+    "Fotos extra, copias y álbum con precio",
+    "Se suman al pago final"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Pago del resto al entregar",
+   "estado": "A medida",
+   "antes": "Fotos entregadas y el resto sin cobrar",
+   "mejora": "La descarga se abre al pagar",
+   "que_cambia": "Las fotos finales se pueden descargar cuando el cliente paga lo pendiente.",
+   "tiempo": "Sin reclamar pagos semanas después.",
+   "control": "Ves qué sesiones están cobradas del todo.",
+   "ventas": "Cobras cada trabajo al entregarlo.",
+   "detalle": [
+    "Aviso con el importe pendiente",
+    "Pago con tarjeta desde la galería",
+    "La descarga se activa al pagar"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Venta a través de fincas y hoteles",
+   "estado": "A medida",
+   "antes": "Te recomiendan de palabra y nadie lo apunta",
+   "mejora": "Fincas y hoteles te traen sesiones",
+   "que_cambia": "Quien recomienda enseña tus sesiones con un QR y recibe su comisión pactada.",
+   "tiempo": "Sin cuentas a mano con cada colaborador.",
+   "control": "Cada reserva, ligada a quien la recomendó.",
+   "ventas": "Bodas y sesiones de vacaciones que no buscabas.",
+   "detalle": [
+    "Tus sesiones en el QR de la finca o del hotel",
+    "Comisión pactada con quien recomienda",
+    "Se reparte sola al hacerse la sesión"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Agenda llena",
+   "texto": "Que te encuentren y reserven con señal.",
+   "incluye": ["Landing con portfolio", "Reserva de sesión", "Señal al reservar"]
+  },
+  {
+   "nombre": "Sesión redonda",
+   "texto": "Firmado, avisado y entregado en su galería.",
+   "incluye": ["Contrato y cesión de imagen", "Avisos antes de la sesión", "Galería privada para el cliente"]
+  },
+  {
+   "nombre": "Entrega y cobro",
+   "texto": "Extras, pago final y quien te recomienda.",
+   "incluye": ["Selección de fotos y extras", "Pago del resto al entregar", "Venta a través de fincas y hoteles"]
+  }
+ ]
+}

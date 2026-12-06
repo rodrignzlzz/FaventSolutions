@@ -1,0 +1,200 @@
+{
+ "sector": "Catering y organizadores de eventos",
+ "titular": "Cada evento, cerrado antes del gran día",
+ "subtitulo": "Para caterings, organizadores de bodas y eventos de empresa, y cocinas que sirven fuera.",
+ "para": "catering y organizadores de eventos",
+ "problemas": [
+  {
+   "titulo": "Presupuestos",
+   "texto": "Van y vienen por correo y nadie sabe cuál es el bueno"
+  },
+  {
+   "titulo": "Cambios",
+   "texto": "Invitados y menús que cambian hasta la víspera"
+  },
+  {
+   "titulo": "Pagos",
+   "texto": "Señales y plazos apuntados en una hoja aparte"
+  },
+  {
+   "titulo": "Equipo",
+   "texto": "Camareros y cocina avisados por un grupo de mensajes"
+  }
+ ],
+ "por_donde_empezar": "La propuesta y presupuesto online: el cliente la ve en el móvil, pide cambios y acepta, y de ahí salen los pagos y el equipo.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Te piden presupuesto sin haber visto tu trabajo",
+   "mejora": "Que lleguen sabiendo lo que haces",
+   "que_cambia": "Tus eventos, menús y forma de trabajar en una web propia, con fotos tuyas.",
+   "tiempo": "Menos correos para explicar lo básico.",
+   "control": "Enseñas el tipo de evento que quieres hacer.",
+   "ventas": "Las peticiones llegan con fecha, lugar e invitados.",
+   "detalle": [
+    "Fotos de eventos, menús y servicios",
+    "En español e inglés, y preparada para Google",
+    "Formulario con fecha, lugar e invitados"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Propuesta y presupuesto online",
+   "estado": "Ya funciona",
+   "antes": "Presupuestos en PDF que van y vienen",
+   "mejora": "Una propuesta clara que se acepta en el móvil",
+   "que_cambia": "Cada cliente recibe su propuesta con menú, servicios y precio, y la acepta online.",
+   "tiempo": "Sin rehacer el documento con cada cambio.",
+   "control": "Una sola versión, la última, a la vista de los dos.",
+   "ventas": "Respondes antes y el cliente decide antes.",
+   "detalle": [
+    "Propuesta a medida para cada cliente",
+    "Menú, servicios y precio en una página",
+    "Se acepta desde el móvil"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Contrato firmado en el móvil",
+   "estado": "A medida",
+   "antes": "Contratos impresos, firmados y escaneados",
+   "mejora": "Aceptan y firman el mismo día",
+   "que_cambia": "Al aceptar la propuesta, el cliente firma las condiciones desde su móvil.",
+   "tiempo": "Sin imprimir, escanear ni quedar para firmar.",
+   "control": "Fecha, condiciones y cancelación, por escrito.",
+   "ventas": "La fecha queda cerrada sin esperar al papeleo.",
+   "detalle": [
+    "Condiciones y política de cancelación",
+    "Firma con el dedo, desde cualquier móvil",
+    "Copia en PDF para las dos partes"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Pagos por plazos",
+   "estado": "A medida",
+   "antes": "Plazos apuntados en una hoja y recordados a mano",
+   "mejora": "Cada plazo se cobra en su fecha",
+   "que_cambia": "Señal al aceptar y el resto en los plazos que pactes, con tarjeta y aviso.",
+   "tiempo": "No escribes a nadie para reclamar un pago.",
+   "control": "Ves qué evento está al día y cuál no.",
+   "ventas": "Compras género con el evento ya cobrado.",
+   "detalle": [
+    "Señal y plazos con la fecha que tú pactas",
+    "Aviso al cliente antes de cada plazo",
+    "Pago con tarjeta desde un enlace"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Equipo del evento en agenda",
+   "estado": "Ya funciona",
+   "antes": "El equipo, avisado por un grupo de mensajes",
+   "mejora": "Cada uno sabe dónde y a qué hora",
+   "que_cambia": "Cada evento en el calendario con su lugar, su horario y el equipo asignado.",
+   "tiempo": "Sin llamar uno por uno para confirmar el servicio.",
+   "control": "Nadie asignado a dos eventos el mismo día.",
+   "ventas": "Ves qué fechas puedes aceptar todavía.",
+   "detalle": [
+    "Calendario de eventos por día, semana y mes",
+    "Equipo asignado a cada evento",
+    "Sincronizado con Google Calendar"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Lista de invitados y menús",
+   "estado": "A medida",
+   "antes": "Hojas de cálculo que cambian hasta la víspera",
+   "mejora": "Invitados, menús y alergias, cerrados a tiempo",
+   "que_cambia": "El cliente rellena invitados, menú de cada uno y alergias en una lista compartida.",
+   "tiempo": "Nadie copia la lista de un correo a otro.",
+   "control": "Cocina recibe el recuento final por menú y alergia.",
+   "ventas": "Menos sobras y menos imprevistos el día del evento.",
+   "detalle": [
+    "Invitados por mesa, con su menú",
+    "Alergias e intolerancias de cada uno",
+    "Fecha límite de cambios que marcas tú"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Menú del evento con QR en la mesa",
+   "estado": "A medida",
+   "antes": "Minutas impresas que cambian a última hora",
+   "mejora": "El menú y los alérgenos, en cada mesa",
+   "que_cambia": "Una pieza con QR en cada mesa abre el menú del evento, con alérgenos e idiomas.",
+   "tiempo": "Un cambio de plato no obliga a reimprimir.",
+   "control": "Sala e invitados leen el mismo menú.",
+   "ventas": "Tu marca, en la mesa de cada invitado.",
+   "detalle": [
+    "Soporte de mesa en madera, metal, aluminio o PVC",
+    "Menú con alérgenos, en varios idiomas",
+    "Reutilizable: cambia el menú, no la pieza"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Fincas y hoteles que te recomiendan",
+   "estado": "A medida",
+   "antes": "Recomendaciones de palabra y comisiones a ojo",
+   "mejora": "Quien te recomienda, cobra su parte sin líos",
+   "que_cambia": "Pactas una comisión con fincas y hoteles, y cada evento queda ligado a quien lo trajo.",
+   "tiempo": "Sin cuentas a mano al cerrar cada evento.",
+   "control": "Sabes qué finca u hotel te trae cada cliente.",
+   "ventas": "Más sitios recomendándote sin contratar comerciales.",
+   "detalle": [
+    "Comisión pactada con cada finca u hotel",
+    "Enlace o QR propio para quien recomienda",
+    "Cada evento, ligado a quien lo trajo"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por evento",
+   "estado": "A medida",
+   "antes": "Cuentas de cada evento repartidas en hojas",
+   "mejora": "Las cuentas de cada evento, a la vista",
+   "que_cambia": "Presupuestado, cobrado y pendiente de cada evento, por tipo y por mes.",
+   "tiempo": "El cierre de temporada, sin sumar a mano.",
+   "control": "Ningún plazo pendiente se queda olvidado.",
+   "ventas": "Ves qué tipo de evento te piden más y lo destacas.",
+   "detalle": [
+    "Presupuestado, cobrado y pendiente",
+    "Por tipo de evento y por mes",
+    "Extracto mensual para la gestoría"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Propuestas que se aceptan",
+   "texto": "Del primer contacto a la fecha cerrada.",
+   "incluye": [
+    "Landing",
+    "Propuesta y presupuesto online",
+    "Contrato firmado en el móvil"
+   ]
+  },
+  {
+   "nombre": "Evento bajo control",
+   "texto": "Cobros, equipo e invitados en orden.",
+   "incluye": [
+    "Pagos por plazos",
+    "Equipo del evento en agenda",
+    "Lista de invitados y menús"
+   ]
+  },
+  {
+   "nombre": "Temporada completa",
+   "texto": "Más canales, piezas en mesa y números.",
+   "incluye": [
+    "Menú del evento con QR en la mesa",
+    "Fincas y hoteles que te recomiendan",
+    "Informes por evento"
+   ]
+  }
+ ]
+}

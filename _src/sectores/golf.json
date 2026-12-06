@@ -1,0 +1,200 @@
+{
+ "sector": "Golf",
+ "titular": "Tus salidas al tee, reservadas solas",
+ "subtitulo": "Para campos de golf, clubes con green fee abierto, pitch and putt y campos de prácticas.",
+ "para": "campos de golf",
+ "problemas": [
+  {
+   "titulo": "Salidas",
+   "texto": "Se piden por teléfono y email, y la hoja se rehace a mano"
+  },
+  {
+   "titulo": "Green fees",
+   "texto": "Reservados sin pagar, y la partida no aparece en el tee"
+  },
+  {
+   "titulo": "Buggies",
+   "texto": "Se piden al llegar y a media mañana ya no quedan"
+  },
+  {
+   "titulo": "Hoteles",
+   "texto": "Mandan jugadores y la comisión se apunta en una libreta"
+  }
+ ],
+ "por_donde_empezar": "La reserva de salidas con pago online: el jugador elige su hora, paga el green fee y la hoja de salidas se llena sola, sin teléfono.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "El jugador que viaja busca campo y no ve el tuyo",
+   "mejora": "Que vean tu campo y quieran jugarlo",
+   "que_cambia": "El recorrido, las tarifas de green fee y los servicios del club, en una web en varios idiomas.",
+   "tiempo": "Menos correos para preguntar tarifas y normas.",
+   "control": "Tu campo, enseñado con tus fotos y tus condiciones.",
+   "ventas": "El jugador que planea su viaje te encuentra en Google.",
+   "detalle": [
+    "Recorrido hoyo a hoyo, con fotos",
+    "Green fees, normas de etiqueta y hándicap exigido",
+    "En varios idiomas, preparada para Google"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Reserva de salidas (tee times)",
+   "estado": "A medida",
+   "antes": "La hoja de salidas, a lápiz y por teléfono",
+   "mejora": "El jugador elige su hora y entra en la hoja",
+   "que_cambia": "La web enseña las salidas libres por día y hora; cada reserva entra en la hoja de salidas.",
+   "tiempo": "El caddie master deja de pasar el día al teléfono.",
+   "control": "Ninguna salida dada dos veces ni partidas de más.",
+   "ventas": "Te reservan de noche y desde otro país.",
+   "detalle": [
+    "Día, hora, jugadores y 9 o 18 hoyos",
+    "Intervalo entre salidas que decides tú",
+    "Horas de socios y de torneo, bloqueadas"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Pago online",
+   "estado": "Ya funciona",
+   "antes": "Reservan salida y luego no aparecen",
+   "mejora": "El green fee, pagado al reservar",
+   "que_cambia": "El jugador paga con tarjeta al elegir su salida: una señal o el green fee entero.",
+   "tiempo": "Sin cobrar en el mostrador con la partida esperando.",
+   "control": "Una salida reservada es una salida pagada.",
+   "ventas": "Menos huecos vacíos en las mejores horas.",
+   "detalle": [
+    "Tarjeta, Apple Pay y Google Pay",
+    "Señal o importe completo, lo eliges tú",
+    "Enlace de pago para grupos y agencias"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Alquiler de buggies y palos",
+   "estado": "Ya funciona",
+   "antes": "Buggies pedidos al llegar, y a veces no quedan",
+   "mejora": "Buggy y palos, reservados con la salida",
+   "que_cambia": "Al reservar se añaden buggy, carrito o juego de palos, y solo se ofrece lo que queda libre.",
+   "tiempo": "El cuarto de palos sabe qué preparar para cada hora.",
+   "control": "Ningún buggy prometido a dos partidas.",
+   "ventas": "Más alquileres, porque se piden al reservar.",
+   "detalle": [
+    "Buggies, carritos y juegos de palos",
+    "Disponibilidad por hora de salida",
+    "Se cobran junto con el green fee"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Check-in con QR en el caddie master",
+   "estado": "A medida",
+   "antes": "Cola en el mostrador antes de salir al tee",
+   "mejora": "Enseñar el QR y al tee del 1",
+   "que_cambia": "Cada jugador llega con su QR; se escanea y queda marcado quién ha salido y quién no.",
+   "tiempo": "La llegada se resuelve sin buscar nombres en la hoja.",
+   "control": "El starter ve en su móvil qué partida toca.",
+   "ventas": "Una salida que no se presenta se puede volver a ofrecer.",
+   "detalle": [
+    "QR en el email de confirmación",
+    "Se escanea con la cámara del móvil",
+    "Marca las partidas que no se presentan"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Avisos al jugador",
+   "estado": "A medida",
+   "antes": "Llamar uno a uno si el campo cierra por lluvia",
+   "mejora": "Cada jugador, avisado sin una llamada",
+   "que_cambia": "Confirmación, recordatorio la víspera y aviso si cambia el estado del campo.",
+   "tiempo": "Un cierre por tormenta se comunica en un mensaje.",
+   "control": "Todos reciben las mismas normas antes de venir.",
+   "ventas": "Quien recibe el recordatorio llega a su hora.",
+   "detalle": [
+    "Confirmación con hora de salida y normas",
+    "Recordatorio la víspera",
+    "Aviso de campo cerrado o greenes pinchados"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Venta en hoteles con comisión",
+   "estado": "Ya funciona",
+   "antes": "El conserje llama para pedir hora y nadie apunta",
+   "mejora": "Los hoteles venden tus salidas y cobran solos",
+   "que_cambia": "El hotel reserva para su huésped con un QR y la comisión pactada se reparte sola.",
+   "tiempo": "Sin liquidar comisiones a mano a fin de mes.",
+   "control": "Cada comisión va ligada a su reserva.",
+   "ventas": "Cada recepción que te recomienda es un punto de venta.",
+   "detalle": [
+    "Comisión pactada con cada hotel",
+    "QR o tarjeta NFC en la recepción",
+    "Se reparte al presentarse el jugador"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Usuarios del equipo",
+   "estado": "A medida",
+   "antes": "Una sola clave para todo el club",
+   "mejora": "Cada puesto del club, con su acceso",
+   "que_cambia": "Caddie master, tienda, starter y dirección entran con su usuario y ven lo que les toca.",
+   "tiempo": "El equipo resuelve sin pasar por dirección.",
+   "control": "Tarifas y cobros, solo para quien debe verlos.",
+   "ventas": "Más gente puede dar una salida con las mismas reglas.",
+   "detalle": [
+    "Dirección, caddie master, tienda y starter",
+    "Cada uno ve lo que le toca",
+    "Verificación en dos pasos"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes de ocupación",
+   "estado": "A medida",
+   "antes": "Sin saber qué horas se quedan vacías",
+   "mejora": "Sabes qué salidas se llenan y de dónde vienen",
+   "que_cambia": "Ocupación por día y franja, green fees por canal y alquileres, mes a mes.",
+   "tiempo": "El cierre del mes, sin contar hojas de salidas.",
+   "control": "Ves qué hoteles te mandan jugadores y cuáles no.",
+   "ventas": "Ajustas tarifas en las horas que se quedan vacías.",
+   "detalle": [
+    "Ocupación por día y por franja horaria",
+    "Green fees por web, hoteles y mostrador",
+    "Alquiler de buggies y palos"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Salidas online",
+   "texto": "Que te encuentren y reserven su hora.",
+   "incluye": [
+    "Landing",
+    "Reserva de salidas (tee times)",
+    "Pago online"
+   ]
+  },
+  {
+   "nombre": "El día de juego",
+   "texto": "Buggies, llegada y avisos en orden.",
+   "incluye": [
+    "Alquiler de buggies y palos",
+    "Check-in con QR en el caddie master",
+    "Avisos al jugador"
+   ]
+  },
+  {
+   "nombre": "Campo conectado",
+   "texto": "Hoteles que venden y números claros.",
+   "incluye": [
+    "Venta en hoteles con comisión",
+    "Usuarios del equipo",
+    "Informes de ocupación"
+   ]
+  }
+ ]
+}

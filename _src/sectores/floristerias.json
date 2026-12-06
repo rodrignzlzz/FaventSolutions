@@ -1,0 +1,176 @@
+{
+ "sector": "Floristerías",
+ "titular": "Cada ramo, pedido, pagado y en ruta",
+ "subtitulo": "Para floristerías de barrio, talleres florales y floristas de bodas y eventos.",
+ "para": "floristerías",
+ "problemas": [
+  {"titulo": "Pedidos", "texto": "Por teléfono y en notas, con la dedicatoria a medio apuntar"},
+  {"titulo": "Entregas", "texto": "Direcciones y horas en papel, y el reparto de memoria"},
+  {"titulo": "Campañas", "texto": "San Valentín y el Día de la Madre desbordan el mostrador"},
+  {"titulo": "Bodas", "texto": "Presupuestos en mensajes y señales que hay que perseguir"}
+ ],
+ "por_donde_empezar": "La landing con catálogo y el pedido con entrega a fecha: el cliente elige el ramo, el día y la dirección, y el encargo te llega completo.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con catálogo",
+   "estado": "A medida",
+   "antes": "Tus ramos solo se ven en el escaparate",
+   "mejora": "Tu escaparate, abierto a todas horas",
+   "que_cambia": "Ramos, centros y plantas con foto y precio en una web propia.",
+   "tiempo": "Menos fotos mandadas una a una por mensaje.",
+   "control": "Enseñas solo lo que puedes hacer esta temporada.",
+   "ventas": "Quien busca flores en tu zona ve las tuyas.",
+   "detalle": [
+    "Ramos, centros y plantas con foto y precio",
+    "Por ocasión: cumpleaños, nacimiento, pésame",
+    "Preparada para Google, con botón de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Pedido con entrega a fecha",
+   "estado": "A medida",
+   "antes": "Pedidos por teléfono con datos que faltan",
+   "mejora": "El encargo llega completo",
+   "que_cambia": "El cliente elige ramo, día, franja, dirección y dedicatoria desde el móvil.",
+   "tiempo": "Sin llamar de vuelta para pedir la dirección.",
+   "control": "Ves los encargos de cada día antes de comprar flor.",
+   "ventas": "Te encargan flores también con la tienda cerrada.",
+   "detalle": [
+    "Día y franja de entrega, o recogida en tienda",
+    "Dedicatoria para la tarjeta",
+    "Tope de pedidos por día en fechas fuertes"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Pago online",
+   "estado": "Ya funciona",
+   "antes": "Encargos que se cobran al entregar, o después",
+   "mejora": "Cada ramo sale pagado",
+   "que_cambia": "El pedido se paga con tarjeta al hacerlo, o con un enlace que mandas tú.",
+   "tiempo": "Sin cobrar en la puerta de quien recibe el ramo.",
+   "control": "No preparas encargos que luego nadie paga.",
+   "ventas": "Quien regala desde lejos paga desde su móvil.",
+   "detalle": [
+    "Pago con tarjeta, Apple Pay o Google Pay",
+    "Enlace de pago para pedidos por teléfono",
+    "Cada pago, ligado a su pedido"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Avisos del pedido y la entrega",
+   "estado": "A medida",
+   "antes": "«¿Ha llegado ya el ramo?»",
+   "mejora": "Quien regala sabe que ha llegado",
+   "que_cambia": "Confirmación del pedido, aviso de salida y de entrega, sin escribir a nadie.",
+   "tiempo": "Menos llamadas para saber si llegó.",
+   "control": "Cada entrega queda marcada con su hora.",
+   "ventas": "Quien se queda tranquilo vuelve a encargar.",
+   "detalle": [
+    "Confirmación al hacer el pedido",
+    "Aviso cuando sale a reparto",
+    "Aviso de entregado, con foto si quieres"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Ruta de entregas",
+   "estado": "A medida",
+   "antes": "Direcciones en papeles en el salpicadero",
+   "mejora": "El reparto del día, ordenado",
+   "que_cambia": "Las entregas del día salen en una lista por zonas, con dirección y franja.",
+   "tiempo": "Menos vueltas y menos llamadas al taller.",
+   "control": "Sabes qué se ha entregado y qué falta.",
+   "ventas": "Aceptas más entregas en los días fuertes.",
+   "detalle": [
+    "Paradas del día por zona y franja",
+    "Dirección en el mapa del móvil",
+    "Entregado con un toque, con foto o firma"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Recordatorio de fechas señaladas",
+   "estado": "A medida",
+   "antes": "El aniversario se recuerda el mismo día",
+   "mejora": "El cliente se acuerda a tiempo, y de ti",
+   "que_cambia": "El cliente guarda sus fechas y recibe un aviso unos días antes para encargar.",
+   "tiempo": "Menos encargos de última hora.",
+   "control": "Sabes qué fechas vienen y preparas la compra.",
+   "ventas": "Clientes que repiten cada año.",
+   "detalle": [
+    "Cumpleaños, aniversarios y otras fechas",
+    "Aviso con enlace para repetir el pedido",
+    "Solo a quien ha pedido recibirlo"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Presupuesto para bodas y eventos",
+   "estado": "Ya funciona",
+   "antes": "Presupuestos de boda en mensajes sueltos",
+   "mejora": "Una propuesta clara que se acepta en el móvil",
+   "que_cambia": "Ramo, ceremonia, mesas y montaje en un presupuesto por partidas que se acepta en línea.",
+   "tiempo": "Sin rehacer el presupuesto en cada cambio.",
+   "control": "Lo acordado queda por escrito, partida a partida.",
+   "ventas": "Respondes antes y con mejor imagen.",
+   "detalle": [
+    "Partidas: ramo, ceremonia, mesas y montaje",
+    "El cliente acepta desde el móvil",
+    "Los cambios quedan en el mismo presupuesto"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Agenda y señal de eventos",
+   "estado": "A medida",
+   "antes": "Dos bodas el mismo sábado y nadie lo vio",
+   "mejora": "Cada fecha, reservada con su señal",
+   "que_cambia": "Bodas y eventos en un calendario, con la señal cobrada al aceptar el presupuesto.",
+   "tiempo": "Sin perseguir transferencias para bloquear la fecha.",
+   "control": "Ves la carga de cada fin de semana.",
+   "ventas": "Fecha con señal, fecha asegurada.",
+   "detalle": [
+    "Calendario de bodas, eventos y montajes",
+    "Señal con tarjeta al aceptar",
+    "Recordatorio del pago del resto"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Venta a través de fincas y hoteles",
+   "estado": "A medida",
+   "antes": "Las fincas te recomiendan de palabra",
+   "mejora": "Fincas y hoteles te traen encargos",
+   "que_cambia": "Quien recomienda enseña tu catálogo con un QR y recibe su comisión pactada.",
+   "tiempo": "Sin apuntar a mano quién mandó a cada cliente.",
+   "control": "Cada encargo, ligado a quien lo recomendó.",
+   "ventas": "Bodas y detalles de habitación que no buscabas.",
+   "detalle": [
+    "Tu catálogo en el QR de la finca o del hotel",
+    "Comisión pactada con quien recomienda",
+    "Se liquida sola con cada encargo"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Escaparate abierto",
+   "texto": "Que te vean, te encarguen y te paguen.",
+   "incluye": ["Landing con catálogo", "Pedido con entrega a fecha", "Pago online"]
+  },
+  {
+   "nombre": "Reparto en orden",
+   "texto": "Cada entrega, avisada y en su ruta.",
+   "incluye": ["Avisos del pedido y la entrega", "Ruta de entregas", "Recordatorio de fechas señaladas"]
+  },
+  {
+   "nombre": "Bodas y eventos",
+   "texto": "Presupuesto, fecha, señal y fincas.",
+   "incluye": ["Presupuesto para bodas y eventos", "Agenda y señal de eventos", "Venta a través de fincas y hoteles"]
+  }
+ ]
+}

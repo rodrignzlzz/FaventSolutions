@@ -1,0 +1,200 @@
+{
+ "sector": "Comercio local y tiendas",
+ "titular": "Tu tienda, abierta también cuando cierras",
+ "subtitulo": "Para tiendas de barrio, moda, regalos, deporte, decoración, alimentación y comercios con escaparate.",
+ "para": "comercio local y tiendas",
+ "problemas": [
+  {
+   "titulo": "Escaparate",
+   "texto": "Gusta lo que se ve, pero la tienda está cerrada"
+  },
+  {
+   "titulo": "Catálogo",
+   "texto": "Nadie sabe lo que tienes hasta que entra"
+  },
+  {
+   "titulo": "Encargos",
+   "texto": "Apartados por WhatsApp que luego nadie recoge"
+  },
+  {
+   "titulo": "Clientes",
+   "texto": "Compran una vez y no vuelves a saber de ellos"
+  }
+ ],
+ "por_donde_empezar": "La landing con catálogo y el QR en el escaparate: quien pasa por delante ve lo que tienes y te escribe aunque la tienda esté cerrada.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con catálogo",
+   "estado": "A medida",
+   "antes": "No saben qué tienes hasta que entran",
+   "mejora": "Tu género, a la vista antes de venir",
+   "que_cambia": "Tus productos con foto y precio, tu horario y cómo llegar, en una web propia.",
+   "tiempo": "Menos mensajes de «¿tenéis esto?».",
+   "control": "Subes o quitas un producto desde el móvil.",
+   "ventas": "Quien busca en Google lo que vendes da con tu tienda.",
+   "detalle": [
+    "Productos por secciones, con foto y precio",
+    "Horario, cómo llegar y botón de WhatsApp",
+    "Preparada para Google y para el móvil"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Encargo y recogida en tienda",
+   "estado": "A medida",
+   "antes": "Apartados por WhatsApp que se olvidan",
+   "mejora": "Lo encargan hoy y lo recogen cuando pueden",
+   "que_cambia": "El cliente elige el producto en la web y pasa a recogerlo cuando está listo.",
+   "tiempo": "Preparas los encargos en los ratos tranquilos.",
+   "control": "Cada encargo con su nombre, su talla y su día.",
+   "ventas": "Vendes también fuera del horario de tienda.",
+   "detalle": [
+    "Encargo desde la web, con talla o variante",
+    "Aviso al cliente cuando está listo",
+    "Lista de encargos por recoger"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Pago al encargar",
+   "estado": "A medida",
+   "antes": "Guardas el género y no vienen a por él",
+   "mejora": "Lo apartado queda pagado",
+   "que_cambia": "El cliente paga con tarjeta al encargar, entero o solo una señal.",
+   "tiempo": "Sin perseguir a nadie para que venga a pagar.",
+   "control": "No guardas género para quien no vuelve.",
+   "ventas": "Cada encargo es una venta cerrada.",
+   "detalle": [
+    "Con tarjeta, Apple Pay o Google Pay",
+    "Pago completo o señal, lo decides tú",
+    "Enlace de pago para encargos por mensaje"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "QR en el escaparate",
+   "estado": "A medida",
+   "antes": "El escaparate gusta, pero la tienda está cerrada",
+   "mejora": "Tu escaparate vende a cualquier hora",
+   "que_cambia": "Un QR en el escaparate lleva a lo expuesto, con precio, tallas y encargo.",
+   "tiempo": "No hace falta poner cartel de precio a todo.",
+   "control": "Cambias el escaparate y el QR enseña lo nuevo.",
+   "ventas": "Quien pasea de noche puede encargar lo que ha visto.",
+   "detalle": [
+    "Placa con QR para el escaparate",
+    "Lleva a lo que hay en el escaparate",
+    "Sabes cuántas veces se ha leído"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Etiquetas con QR en el producto",
+   "estado": "A medida",
+   "antes": "Preguntas de talla, origen o cuidado, una a una",
+   "mejora": "Cada producto cuenta lo suyo",
+   "que_cambia": "Una etiqueta con QR o NFC abre la ficha: composición, tallas, uso y cuidados.",
+   "tiempo": "El cliente se informa solo mientras atiendes a otro.",
+   "control": "La misma información en la tienda y en la web.",
+   "ventas": "Un producto bien explicado se decide antes.",
+   "detalle": [
+    "Etiqueta con QR o NFC en el producto o el estante",
+    "Ficha con fotos, tallas, uso y cuidados",
+    "En español e inglés"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Tarjeta de cliente",
+   "estado": "A medida",
+   "antes": "Tarjetas de cartón que se quedan en un cajón",
+   "mejora": "Motivos para volver a tu tienda",
+   "que_cambia": "Sellos o puntos en el móvil del cliente y premios que eliges tú.",
+   "tiempo": "Sin sellar cartones ni buscar fichas.",
+   "control": "Sabes quién repite y cada cuánto.",
+   "ventas": "Tus clientes de siempre vuelven con un motivo.",
+   "detalle": [
+    "Sellos o puntos en el móvil, sin aplicación",
+    "Premios y condiciones que decides tú",
+    "Se suma al pagar, con un QR en el mostrador"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Avisos de novedades",
+   "estado": "A medida",
+   "antes": "Llega género nuevo y nadie se entera",
+   "mejora": "Tus clientes saben cuándo llega lo nuevo",
+   "que_cambia": "Avisas de novedades, rebajas y reposiciones a quien te dio permiso.",
+   "tiempo": "Un aviso para todos, en vez de mensaje a mensaje.",
+   "control": "Solo escribes a quien quiere recibirlo.",
+   "ventas": "La novedad llega a quien ya te compra.",
+   "detalle": [
+    "Avisos por email o al móvil",
+    "Alta con permiso y baja con un toque",
+    "Por gustos: solo lo que le interesa a cada uno"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Placa de reseñas con NFC",
+   "estado": "A medida",
+   "antes": "Clientes contentos que no dejan reseña",
+   "mejora": "La reseña se deja en el mostrador",
+   "que_cambia": "Una placa junto a la caja: acercan el móvil y se abre tu ficha de Google.",
+   "tiempo": "Sin explicar dónde ni cómo opinar.",
+   "control": "La pides en el momento, con la compra en la mano.",
+   "ventas": "Más opiniones a la vista de quien busca tienda.",
+   "detalle": [
+    "Placa de madera, metal, aluminio o PVC",
+    "Con NFC y QR, lleva a tu ficha de Google",
+    "Con tu marca, lista para el mostrador"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes de la tienda",
+   "estado": "A medida",
+   "antes": "Sin saber qué mira la gente y qué no",
+   "mejora": "Sabes qué se mira y qué se encarga",
+   "que_cambia": "Productos más vistos, encargos y lecturas de cada QR, mes a mes.",
+   "tiempo": "El resumen del mes, en una pantalla.",
+   "control": "Decides qué reponer con datos, no por intuición.",
+   "ventas": "Llevas al escaparate lo que más interesa.",
+   "detalle": [
+    "Productos más vistos y más encargados",
+    "Lecturas del QR del escaparate, por día",
+    "Clientes que repiten y premios canjeados"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Escaparate digital",
+   "texto": "Lo que tienes, a la vista de todos.",
+   "incluye": [
+    "Landing con catálogo",
+    "QR en el escaparate",
+    "Etiquetas con QR en el producto"
+   ]
+  },
+  {
+   "nombre": "Encargos sin líos",
+   "texto": "Encargan, pagan y recogen.",
+   "incluye": [
+    "Encargo y recogida en tienda",
+    "Pago al encargar"
+   ]
+  },
+  {
+   "nombre": "Clientes que vuelven",
+   "texto": "Fidelizar, avisar y medir.",
+   "incluye": [
+    "Tarjeta de cliente",
+    "Avisos de novedades",
+    "Placa de reseñas con NFC",
+    "Informes de la tienda"
+   ]
+  }
+ ]
+}

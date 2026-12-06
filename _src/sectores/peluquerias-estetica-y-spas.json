@@ -1,0 +1,183 @@
+{
+ "sector": "Peluquerías, estética y spas",
+ "titular": "Tu agenda llena, sin coger el teléfono",
+ "subtitulo": "Para peluquerías, barberías, centros de estética, uñas, masajes y spas.",
+ "para": "peluquerías, estética y spas",
+ "problemas": [
+  {
+   "titulo": "Citas",
+   "texto": "El teléfono suena con las manos en un tinte"
+  },
+  {
+   "titulo": "Huecos",
+   "texto": "Citas que no se presentan y dejan el sillón vacío"
+  },
+  {
+   "titulo": "Fichas",
+   "texto": "El color de cada clienta, en la memoria de quien la atiende"
+  },
+  {
+   "titulo": "Repetición",
+   "texto": "Nadie avisa al cliente cuando le toca volver"
+  }
+ ],
+ "por_donde_empezar": "La app de citas con tu marca, con recordatorio y señal: los clientes reservan solos, a cualquier hora, y el aviso del día anterior evita los olvidos.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Solo te encuentran en redes, si te siguen",
+   "mejora": "Que te encuentren y pidan cita",
+   "que_cambia": "Servicios, precios, equipo y fotos de tus trabajos, en una web propia.",
+   "tiempo": "Menos mensajes preguntando precios y horario.",
+   "control": "Tu carta de servicios, siempre al día.",
+   "ventas": "Clientes nuevos que llegan desde Google.",
+   "detalle": [
+    "Servicios con precio y duración",
+    "Fotos de tus trabajos y del salón",
+    "Botón de pedir cita y de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "App de citas con tu marca",
+   "estado": "A medida",
+   "antes": "Citas por teléfono, mensaje y redes",
+   "mejora": "El cliente reserva solo, a cualquier hora",
+   "que_cambia": "Elige servicio, profesional, día y hora, y solo ve los huecos que están libres.",
+   "tiempo": "El teléfono deja de cortar cada servicio.",
+   "control": "Cada servicio ocupa el tiempo que necesita.",
+   "ventas": "Citas que entran con el salón cerrado.",
+   "detalle": [
+    "Servicio, profesional, día y hora",
+    "Tu nombre, tu logotipo y tus colores",
+    "El cliente cambia o anula su cita él mismo"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Recordatorio y señal",
+   "estado": "Ya funciona",
+   "antes": "Citas olvidadas y una hora perdida",
+   "mejora": "Quien reserva, viene",
+   "que_cambia": "Recordatorio el día anterior y señal con tarjeta en los servicios largos.",
+   "tiempo": "Sin llamar a nadie para confirmar.",
+   "control": "Decides qué servicios piden señal.",
+   "ventas": "Menos sillones vacíos por un olvido.",
+   "detalle": [
+    "Recordatorio automático antes de la cita",
+    "Señal con tarjeta, Apple Pay o Google Pay",
+    "Queda marcado quién no vino"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Agenda del equipo",
+   "estado": "Ya funciona",
+   "antes": "Una libreta en recepción para todos",
+   "mejora": "Cada profesional, con su columna",
+   "que_cambia": "Citas de la app, del teléfono y del mostrador en un calendario por profesional.",
+   "tiempo": "Nadie pregunta «¿a qué hora tengo la siguiente?».",
+   "control": "Las citas de todo el equipo, a la vista.",
+   "ventas": "Los huecos del día se ven y se pueden llenar.",
+   "detalle": [
+    "Vista de día y de semana, un color por profesional",
+    "Citas de la app, del teléfono y del mostrador",
+    "Sincronizada con Google Calendar"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Ficha del cliente",
+   "estado": "A medida",
+   "antes": "La fórmula del color, en una libreta",
+   "mejora": "Todo lo de cada cliente, a mano",
+   "que_cambia": "Historial de servicios, fórmulas, alergias y notas, a la vista de quien le atiende.",
+   "tiempo": "No hay que preguntar qué se hizo la última vez.",
+   "control": "La ficha es del salón, no de quien se va.",
+   "ventas": "Un trato personal que hace volver.",
+   "detalle": [
+    "Historial de servicios y de productos",
+    "Fórmulas de color, alergias y notas",
+    "Fotos del resultado, si el cliente quiere"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Bonos y tarjetas regalo",
+   "estado": "A medida",
+   "antes": "Bonos de cartón y vales escritos a mano",
+   "mejora": "Bonos y regalos que se compran solos",
+   "que_cambia": "Bonos de sesiones y tarjetas regalo que se compran online y se canjean con QR.",
+   "tiempo": "Las sesiones se descuentan solas.",
+   "control": "Sabes qué bonos siguen abiertos y qué les queda.",
+   "ventas": "Cobras por adelantado y aseguras las visitas.",
+   "detalle": [
+    "Bonos de sesiones con fecha de caducidad",
+    "Tarjeta regalo para enviar por email o imprimir",
+    "Canje con QR en el mostrador"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Aviso de «te toca»",
+   "estado": "A medida",
+   "antes": "Clientes que alargan la vuelta sin darse cuenta",
+   "mejora": "El aviso llega cuando toca repetir",
+   "que_cambia": "Cada servicio tiene su plazo; al cumplirse, el cliente recibe un aviso para reservar.",
+   "tiempo": "Sin repasar la agenda para llamar a nadie.",
+   "control": "Tú decides el plazo de cada servicio.",
+   "ventas": "Citas que antes se dejaban pasar.",
+   "detalle": [
+    "Plazo por servicio: corte, color, depilación",
+    "Aviso con enlace para reservar",
+    "Solo a quien no tiene ya una cita"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Informes por profesional",
+   "estado": "Ya funciona",
+   "antes": "Sin saber qué servicio deja más",
+   "mejora": "Sabes qué rinde cada sillón",
+   "que_cambia": "Ventas, citas y ocupación por profesional y por servicio, mes a mes.",
+   "tiempo": "El cierre del mes, sin sumar tickets.",
+   "control": "Comparas días, servicios y profesionales.",
+   "ventas": "Refuerzas los servicios y las horas que más dejan.",
+   "detalle": [
+    "Ventas y citas por profesional",
+    "Servicios más pedidos y horas fuertes",
+    "Resumen para la gestoría"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Citas solas",
+   "texto": "Que te encuentren y reserven sin llamar.",
+   "incluye": [
+    "Landing",
+    "App de citas con tu marca",
+    "Recordatorio y señal"
+   ]
+  },
+  {
+   "nombre": "El salón en orden",
+   "texto": "Agenda y fichas para todo el equipo.",
+   "incluye": [
+    "Agenda del equipo",
+    "Ficha del cliente"
+   ]
+  },
+  {
+   "nombre": "Clientes que repiten",
+   "texto": "Bonos, avisos y los números del salón.",
+   "incluye": [
+    "Bonos y tarjetas regalo",
+    "Aviso de «te toca»",
+    "Informes por profesional"
+   ]
+  }
+ ]
+}

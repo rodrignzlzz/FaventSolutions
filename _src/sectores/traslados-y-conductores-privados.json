@@ -1,0 +1,200 @@
+{
+ "sector": "Traslados y conductores privados",
+ "titular": "Cada recogida, a su hora y a la vista",
+ "subtitulo": "Para traslados de aeropuerto, conductores privados, chóferes de eventos y servicios a disposición.",
+ "para": "traslados y conductores privados",
+ "problemas": [
+  {
+   "titulo": "Reservas",
+   "texto": "Recogidas repartidas entre mensajes, llamadas y correos"
+  },
+  {
+   "titulo": "Precios",
+   "texto": "Cada trayecto se presupuesta a mano, uno por uno"
+  },
+  {
+   "titulo": "Llegadas",
+   "texto": "El cliente sale de la terminal y no ve a su conductor"
+  },
+  {
+   "titulo": "Cuentas",
+   "texto": "Comisiones de hoteles y facturas, cuadradas a fin de mes"
+  }
+ ],
+ "por_donde_empezar": "La landing con precio al momento y la solicitud con pago: el cliente ve lo que cuesta su trayecto, reserva y paga solo, y la recogida te llega con todos sus datos.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con precio al momento",
+   "estado": "A medida",
+   "antes": "Presupuestos por mensaje, trayecto a trayecto",
+   "mejora": "El cliente ve el precio antes de escribirte",
+   "que_cambia": "Origen, destino y tipo de coche, y la web da el precio cerrado con tus tarifas.",
+   "tiempo": "Dejas de contestar «¿cuánto cuesta al aeropuerto?».",
+   "control": "Tus tarifas y tus mínimos, iguales para todos.",
+   "ventas": "Quien compara precios reserva contigo en el momento.",
+   "detalle": [
+    "Precio por trayecto, tipo de coche y pasajeros",
+    "En español e inglés, pensada para Google",
+    "Botón de reservar y de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Solicitud y pago online",
+   "estado": "A medida",
+   "antes": "Vuelo, hora y maletas pedidos por mensajes",
+   "mejora": "La recogida llega completa y ya pagada",
+   "que_cambia": "El cliente pone vuelo, hora, pasajeros y equipaje, y paga con tarjeta al reservar.",
+   "tiempo": "Sin cadena de mensajes para cerrar un traslado.",
+   "control": "Cada servicio, con su vuelo, su hora y su pago.",
+   "ventas": "Te reservan a cualquier hora, también de madrugada.",
+   "detalle": [
+    "Número de vuelo, pasajeros, maletas y sillitas",
+    "Pago con tarjeta, Apple Pay o Google Pay",
+    "Confirmación al cliente con los datos del servicio"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Agenda de servicios y conductores",
+   "estado": "A medida",
+   "antes": "Los servicios del día, en una libreta y un grupo",
+   "mejora": "Cada conductor sabe qué le toca y cuándo",
+   "que_cambia": "Todas las recogidas en un calendario, con su conductor y su coche asignados.",
+   "tiempo": "Repartes los servicios del día en un momento.",
+   "control": "Ningún conductor con dos recogidas a la misma hora.",
+   "ventas": "Ves los huecos del día y aceptas más servicios.",
+   "detalle": [
+    "Vista de día, semana y mes, un color por conductor",
+    "Cada servicio, con su coche y su conductor",
+    "Aviso al móvil del conductor con cada cambio"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Seguimiento del coche y aviso al cliente",
+   "estado": "Ya funciona",
+   "antes": "«¿Dónde está mi conductor?», desde la terminal",
+   "mejora": "El cliente ve llegar su coche en el mapa",
+   "que_cambia": "Mapa en vivo del coche y avisos que salen solos: asignado, en camino y esperando.",
+   "tiempo": "Nadie llama para preguntar por dónde va el coche.",
+   "control": "La oficina ve cada servicio y cada retraso al momento.",
+   "ventas": "Un cliente tranquilo repite y te recomienda.",
+   "detalle": [
+    "Mapa en vivo con la hora prevista de llegada",
+    "Avisos al cliente en cada paso del servicio",
+    "Los retrasos llegan a la oficina con su motivo"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Fotos y firma en la entrega",
+   "estado": "Ya funciona",
+   "antes": "Reclamaciones sin nada que enseñar",
+   "mejora": "Cada servicio se cierra con su prueba",
+   "que_cambia": "Al terminar, el conductor hace las fotos y recoge la firma en su móvil.",
+   "tiempo": "El servicio se cierra en el sitio, sin papeles.",
+   "control": "Fotos y firma guardadas por si hay una reclamación.",
+   "ventas": "Hoteles y agencias ven que cada servicio se cumple.",
+   "detalle": [
+    "Fotos del coche y del equipaje al terminar",
+    "Firma del cliente en el móvil del conductor",
+    "También sin cobertura: se sincroniza después"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Venta en hoteles con comisión",
+   "estado": "Ya funciona",
+   "antes": "Comisiones de recepción apuntadas a mano",
+   "mejora": "Hoteles y villas reservan tus traslados por ti",
+   "que_cambia": "Pactas una comisión con quien recomienda; reserva con su QR y se reparte sola.",
+   "tiempo": "Fin de mes sin repasar comisiones una a una.",
+   "control": "Cada comisión, unida a su traslado.",
+   "ventas": "Cada recepción es un punto de venta más.",
+   "detalle": [
+    "Comisión pactada con cada hotel o agencia",
+    "QR o enlace propio para quien recomienda",
+    "La comisión se reparte sola al hacer el servicio"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Factura automática por servicio",
+   "estado": "A medida",
+   "antes": "Fin de mes facturando servicio a servicio",
+   "mejora": "La factura sale sola de cada traslado",
+   "que_cambia": "Cada servicio genera su factura; a hoteles y agencias, una sola con todo el mes.",
+   "tiempo": "Facturar deja de llevarte una tarde entera.",
+   "control": "Ningún servicio se queda sin facturar.",
+   "ventas": "Cobras antes a hoteles, agencias y empresas.",
+   "detalle": [
+    "Factura por servicio o agrupada por cliente",
+    "Datos fiscales guardados de cada empresa",
+    "Envío por email al cerrar el servicio"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Reseñas con NFC en el coche",
+   "estado": "A medida",
+   "antes": "Clientes contentos que no dejan reseña",
+   "mejora": "La reseña, antes de bajar del coche",
+   "que_cambia": "Una placa con NFC y QR en el coche lleva directo a tu ficha de Google.",
+   "tiempo": "No hay que pedirla después por mensaje.",
+   "control": "Una placa por coche: sabes de dónde llega cada reseña.",
+   "ventas": "Con más reseñas, te eligen antes en Google.",
+   "detalle": [
+    "Placa en madera, metal, aluminio o PVC",
+    "Se acerca el móvil o se escanea el QR",
+    "Con tu marca, a la vista del pasajero"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por ruta y conductor",
+   "estado": "A medida",
+   "antes": "Sin saber qué trayecto te deja dinero",
+   "mejora": "Sabes qué rutas y qué horas rinden más",
+   "que_cambia": "Servicios, ingresos y comisiones por ruta, conductor y canal, mes a mes.",
+   "tiempo": "El resumen del mes sale solo.",
+   "control": "Ves qué hotel te trae más servicios.",
+   "ventas": "Refuerzas las rutas y las horas que más rinden.",
+   "detalle": [
+    "Servicios e ingresos por ruta y por conductor",
+    "Reservas por canal: web, hoteles y agencias",
+    "Resumen mensual para la gestoría"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Reservar sin llamar",
+   "texto": "Precio a la vista y traslado pagado.",
+   "incluye": [
+    "Landing con precio al momento",
+    "Solicitud y pago online"
+   ]
+  },
+  {
+   "nombre": "El día en marcha",
+   "texto": "Cada recogida, asignada y a la vista.",
+   "incluye": [
+    "Agenda de servicios y conductores",
+    "Seguimiento del coche y aviso al cliente",
+    "Fotos y firma en la entrega"
+   ]
+  },
+  {
+   "nombre": "Hoteles, facturas y números",
+   "texto": "Más canales de venta y cuentas claras.",
+   "incluye": [
+    "Venta en hoteles con comisión",
+    "Factura automática por servicio",
+    "Reseñas con NFC en el coche",
+    "Informes por ruta y conductor"
+   ]
+  }
+ ]
+}

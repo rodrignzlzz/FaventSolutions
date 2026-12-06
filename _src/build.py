@@ -56,6 +56,14 @@ def slug(s):
 
 
 CAT = json.loads(read(SRC, 'catalogo.json'))
+# Catálogo completo (problemas, productos y packs) de los sectores de «más sectores»: _src/sectores/<sector>.json,
+# con el mismo esquema que CAT['sectores']. Lo comprueba _src/valida_sectores.py. El sector que aún no lo tenga
+# sale con su camino en cinco pasos.
+FULL = {}
+for _m in CAT['mas_sectores']:
+    _p = os.path.join(SRC, 'sectores', slug(_m['sector']) + '.json')
+    if os.path.exists(_p):
+        FULL[slug(_m['sector'])] = json.loads(read(_p))
 PART = {n[:-5]: read(SRC, 'partes', n) for n in os.listdir(os.path.join(SRC, 'partes')) if n.endswith('.html')}
 
 # ---------------------------------------------------------------- iconos
@@ -82,7 +90,7 @@ SECT = [  # clave del catálogo, ruta, nombre corto, «para …», PDF
 
 # Los PDF de pdf/ los genera _src/pdfs.py con este mismo catálogo.
 PDF_WEBS = ('Favent-Solutions-Webs.pdf', 'Webs: las nueve piezas, con capturas de proyectos reales')
-PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Más sectores: 30 sectores, paso a paso')
+PDF_MAS = ('Favent-Solutions-Mas-sectores.pdf', 'Resumen: 30 sectores, cada uno en cinco pasos')
 PDF_PROJ = ('Favent-Solutions-Proyectos.pdf', 'Proyectos: cuatro webs publicadas y un software a medida, con sus capturas')
 PDF_PIEZAS = ('Favent-Solutions-Piezas.pdf', 'Piezas: tarjetas NFC, placas de reseñas y cartas con QR')
 PDFS_SECT = [(pdf, '%s: un producto por página' % short) for _, _, short, _, pdf in SECT] + [PDF_MAS]
@@ -193,7 +201,7 @@ def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa
       </div>
       <div>
         <h2 class="ft-h">Sectores</h2>
-        <ul>{sect_links}<li><a href="/sectores/#mas">Más sectores</a></li></ul>
+        <ul>{sect_links}<li><a href="/sectores/">Todos los sectores</a></li></ul>
       </div>
       <div>
         <h2 class="ft-h">Empresa</h2>
@@ -388,8 +396,9 @@ def sector_cards():
     return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + '</ul>'
 
 
-def mas_cards():
-    return '<ul class="scards s5">\n' + ''.join(
+def all_cards():
+    """Los 34 sectores en una sola rejilla, al mismo nivel: los cuatro primeros arriba y después el resto."""
+    return '<ul class="scards">\n' + ''.join(scard(short, path, pdf, '/%s/' % path) for _, path, short, _, pdf in SECT) + ''.join(
         scard(m['sector'], slug(m['sector']), 'sectores/Favent-Solutions-%s.pdf' % slug(m['sector']), '/sectores/%s/' % slug(m['sector']), anchor=True)
         for m in CAT['mas_sectores']) + '</ul>'
 
@@ -479,6 +488,12 @@ def form_data():
     mas = []
     for m in CAT['mas_sectores']:
         # Si hay PDF del nicho, sus pasos (más completos) sustituyen a los de mas_sectores
+        f = FULL.get(slug(m['sector']))
+        if f:
+            mas.append({'id': slug(m['sector']), 'n': m['sector'], 'g': 1,
+                        'start': [[F_START[0][0], F_START[0][1]]] + [[pk['nombre'], '%s %d productos.' % (pk['texto'], len(pk['incluye']))] for pk in f['packs']],
+                        'soft': soft((p['nombre'], False) for p in f['productos'])})
+            continue
         items = [(x['nombre'], x['ya_funciona']) for x in NICHOS_PDF.get(m['sector']) or m['pasos']]
         mas.append({'id': slug(m['sector']), 'n': m['sector'], 'g': 1, 'soft': soft(items)})
     mas.sort(key=lambda x: slug(x['n']))
@@ -492,8 +507,7 @@ def form_data():
 def form_select(data):
     def opts(g):
         return ''.join('<option value="%s">%s</option>' % (x['id'], e(x['n'])) for x in data['sectores'] if x['g'] == g)
-    return ('<option value="" disabled selected>Elige tu sector…</option>'
-            '<optgroup label="Con catálogo completo">%s</optgroup><optgroup label="Más sectores">%s</optgroup>%s') % (opts(0), opts(1), opts(2))
+    return '<option value="" disabled selected>Elige tu sector…</option>' + opts(0) + opts(1) + opts(2)  # sin grupos: todos al mismo nivel
 
 
 def build_home():
@@ -573,7 +587,7 @@ def build_home():
       </div>
       ''' + sector_cards() + '''
       ''' + FOTOS_SEC + '''
-      <div class="mores"><a class="more" href="/sectores/#mas">Ver los ''' + str(len(c['mas_sectores'])) + ''' sectores restantes</a><a class="more" href="/pdf/">Ver todos los catálogos en PDF</a></div>
+      <div class="mores"><a class="more" href="/sectores/">Ver los ''' + str(len(SECT) + len(c['mas_sectores'])) + ''' sectores</a><a class="more" href="/pdf/">Ver todos los catálogos en PDF</a></div>
     </div>
   </section>
 
@@ -669,8 +683,8 @@ def product(p):
                            ''.join('<li>%s</li>' % e(d) for d in p['detalle']), tcv(p, True))
 
 
-def build_sector(key, path, short, para, pdf):
-    s = CAT['sectores'][key]
+def build_sector(key, path, short, para, pdf, s=None, example=None, tail=''):
+    s = s or CAT['sectores'][key]
     by = {p['nombre']: p for p in s['productos']}
     used = set()
     packs = ''
@@ -713,10 +727,11 @@ def build_sector(key, path, short, para, pdf):
     </div>
   </section>
 ''' % (''.join('<article><h3>%s</h3><p>%s</p></article>' % (e(x['titulo']), e(x['texto'])) for x in s['problemas']),
-       e(s['por_donde_empezar']), EXAMPLE[key], e(para), packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
+       e(s['por_donde_empezar']), example or EXAMPLE[key], e(para), packs.replace('<div class="pack">', '<div class="pack" style="margin-top:0">', 1))
     if pdf:
         body += downloads([(pdf, '%s: un producto por página' % short)])
-    body += cta_band(sector=path)
+    body += tail
+    body += cta_band(sector=path.split('/')[-1])
     return page(path + '/index.html', 'Software para %s | Favent Solutions' % para,
                 '%s. %s %d productos.' % (s['titular'], s['subtitulo'], len(s['productos'])), 'sectores', body)
 
@@ -726,11 +741,25 @@ def lower1(t):
 
 
 def build_mas(k):
-    """La página de uno de los sectores de «más sectores»: el mismo contenido que su PDF, para que Google lo lea."""
+    """La página de uno de los 30 sectores. Con catálogo completo (FULL), la misma plantilla que los cuatro primeros;
+    si aún no lo tiene, su camino en cinco pasos."""
     mas = CAT['mas_sectores']
     m = mas[k]
     name, sl = m['sector'], slug(m['sector'])
     pdf = 'sectores/Favent-Solutions-%s.pdf' % sl
+    a, b = mas[k - 1], mas[(k + 1) % len(mas)]
+    otros = '''
+  <section class="band" aria-labelledby="h-otros">
+    <div class="wrap">
+      <h2 class="sub" id="h-otros">Otros sectores</h2>
+      <div class="mores"><a class="more" href="/sectores/%s/">%s</a><a class="more" href="/sectores/%s/">%s</a><a class="more" href="/sectores/">Ver todos los sectores</a></div>
+    </div>
+  </section>
+''' % (slug(a['sector']), e(a['sector']), slug(b['sector']), e(b['sector']))
+    if sl in FULL:
+        foto = ('<figure class="sfig"><img src="/img/sec/%s.webp" width="640" height="480" alt="%s, foto de referencia" decoding="async">'
+                '<figcaption class="ex">Foto de referencia, de Unsplash.</figcaption></figure>') % (sl, e(name))
+        return build_sector(sl, 'sectores/' + sl, name, FULL[sl]['para'], pdf, s=FULL[sl], example=foto, tail=otros)
     pasos = [x['nombre'] for x in m['pasos']]
     assert len(pasos) == 5, name
     extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a><a class="btn btn-ghost" href="/pdf/%s" target="_blank" rel="noopener">Ver el PDF%s</a></div>' % (
@@ -774,15 +803,7 @@ def build_mas(k):
   </section>
 '''
     body += downloads([(pdf, '%s: su camino en cinco pasos' % name)])
-    a, b = mas[k - 1], mas[(k + 1) % len(mas)]
-    body += '''
-  <section class="band" aria-labelledby="h-otros">
-    <div class="wrap">
-      <h2 class="sub" id="h-otros">Otros sectores</h2>
-      <div class="mores"><a class="more" href="/sectores/%s/">%s</a><a class="more" href="/sectores/%s/">%s</a><a class="more" href="/sectores/">Ver todos los sectores</a></div>
-    </div>
-  </section>
-''' % (slug(a['sector']), e(a['sector']), slug(b['sector']), e(b['sector']))
+    body += otros
     body += cta_band(sector=sl)
     desc = 'Software para %s. %s Cinco pasos: %s.' % (lower1(name), m['problema'], ', '.join(lower1(n) for n in pasos))
     if len(desc) > 165:  # Google corta la descripción hacia los 160 caracteres
@@ -791,33 +812,22 @@ def build_mas(k):
 
 
 def build_sectores():
-    mas = CAT['mas_sectores']
+    total = len(SECT) + len(CAT['mas_sectores'])
     body = phero([('Sectores', None)], 'Tu sector, paso a paso',
-                 'Cuatro sectores con su catálogo completo y %d más con su camino, de la landing a todo el negocio en el móvil. Cada tarjeta es su PDF: se puede ver o descargar.' % len(mas))
+                 '%d sectores, cada uno con su catálogo: lo que pasa hoy, por dónde empezar y sus productos. Cada tarjeta es su PDF: se puede ver o descargar.' % total)
     body += '''
-  <section class="band first" aria-labelledby="h-cuatro">
+  <section class="band first" id="mas" aria-label="Sectores">
     <div class="wrap">
-      <h2 class="sub" id="h-cuatro" style="margin-bottom:24px">Con catálogo completo</h2>
-      %s
-    </div>
-  </section>
-
-  <section class="band" id="mas" aria-labelledby="h-mas">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id="h-mas">%d sectores más<span class="dot"></span></h2>
-        <p class="lead">Todo negocio con clientes, reservas o equipo se puede digitalizar. Cada sector tiene su PDF, con su camino en cinco pasos.</p>
-      </div>
       %s
       %s
       <p class="note" style="margin-top:24px">¿No ves tu sector? Escríbenos igualmente: casi siempre se parte de una landing con reservas y una agenda.</p>
     </div>
   </section>
-''' % (sector_cards(), len(mas), mas_cards(), FOTOS_SEC)
-    body += downloads([PDF_MAS], title='Todos juntos')
+''' % (all_cards(), FOTOS_SEC)
+    body += downloads([PDF_MAS], title='En resumen')
     body += cta_band()
     return page('sectores/index.html', 'Software por sector | Favent Solutions',
-                'Náutica, restaurantes, alojamientos y transporte de vehículos con su catálogo de productos, y %d sectores más, cada uno con su página y su PDF.' % len(mas),
+                'Software para %d sectores: náutica, restaurantes, alojamientos, transporte de vehículos, rent a car, excursiones, peluquerías y más. Cada uno con su página y su PDF.' % total,
                 'sectores', body)
 
 
@@ -886,7 +896,7 @@ def build_pdfs():
   <section class="band first" aria-label="Catálogos en PDF">
     <div class="wrap">
       <ul class="dls">%s</ul>
-      <a class="more" href="/sectores/#mas">Ver el PDF de cada uno de los %d sectores restantes</a>
+      <a class="more" href="/sectores/">Ver el PDF de cada uno de los otros %d sectores</a>
     </div>
   </section>
 ''' % (''.join(pdf_row(f, n) for f, n in PDFS), len(CAT['mas_sectores']))

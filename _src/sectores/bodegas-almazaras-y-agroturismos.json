@@ -1,0 +1,200 @@
+{
+ "sector": "Bodegas, almazaras y agroturismos",
+ "titular": "Visitas, catas y tienda, en el móvil",
+ "subtitulo": "Para bodegas, almazaras y agroturismos que reciben visitas, hacen catas y venden su producto.",
+ "para": "bodegas, almazaras y agroturismos",
+ "problemas": [
+  {
+   "titulo": "Visitas",
+   "texto": "Se apuntan a mano y nadie sabe cuántos vienen hoy"
+  },
+  {
+   "titulo": "Catas",
+   "texto": "Grupos que reservan y luego no se presentan"
+  },
+  {
+   "titulo": "Venta",
+   "texto": "El visitante se va y no tiene dónde volver a comprar"
+  },
+  {
+   "titulo": "Hoteles",
+   "texto": "Te recomiendan, pero nadie lleva la cuenta"
+  }
+ ],
+ "por_donde_empezar": "Las reservas de visitas y catas con pago: cada grupo llega confirmado y cobrado. Con la landing delante, te encuentra quien busca qué hacer en la zona.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Quien busca una cata en la zona no te encuentra",
+   "mejora": "Que te encuentren y vengan a verte",
+   "que_cambia": "La finca, su historia, los vinos o aceites y las visitas, en una web propia.",
+   "tiempo": "Horarios y cómo llegar ya están contestados.",
+   "control": "Tu historia y tus fotos, contadas a tu manera.",
+   "ventas": "Visitantes que llegan desde Google, no por casualidad.",
+   "detalle": [
+    "La finca, el producto y las visitas, con fotos",
+    "En español e inglés, pensada para Google",
+    "Botón de WhatsApp y mapa para llegar"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Reservas de visitas y catas con pago",
+   "estado": "Ya funciona",
+   "antes": "Visitas apuntadas en un cuaderno",
+   "mejora": "Cada grupo llega confirmado y pagado",
+   "que_cambia": "El visitante elige visita o cata, día, hora y personas, y paga al reservar.",
+   "tiempo": "Sin mensajes para cuadrar día y número de personas.",
+   "control": "Plazas por turno: ninguna cata con más gente que copas.",
+   "ventas": "Quien paga al reservar, viene.",
+   "detalle": [
+    "Visita, cata o maridaje, con plazas por turno",
+    "Pago con tarjeta al reservar",
+    "Confirmación al visitante con su QR"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Agenda de visitas y guías",
+   "estado": "A medida",
+   "antes": "Nadie sabe quién enseña la bodega el sábado",
+   "mejora": "Cada visita, con su guía y su sala",
+   "que_cambia": "Todas las visitas y catas en un calendario, con quién las atiende.",
+   "tiempo": "El equipo mira la agenda y deja de preguntar.",
+   "control": "Las visitas no se pisan con el trabajo de bodega.",
+   "ventas": "Ves los turnos flojos y los llenas.",
+   "detalle": [
+    "Vista de día, semana y mes por tipo de visita",
+    "Reservas de web, teléfono y hoteles en un sitio",
+    "Bloqueo de los días de vendimia o de cosecha"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Avisos y cómo llegar",
+   "estado": "A medida",
+   "antes": "Visitantes perdidos por caminos de finca",
+   "mejora": "Llegan a su hora y por el camino bueno",
+   "que_cambia": "Confirmación, ubicación exacta y recordatorio el día anterior, sin escribir nada.",
+   "tiempo": "Sin llamadas desde el coche preguntando la entrada.",
+   "control": "Cada grupo tiene la hora y el sitio por escrito.",
+   "ventas": "La visita empieza bien desde antes de llegar.",
+   "detalle": [
+    "Confirmación con ubicación y dónde aparcar",
+    "Recordatorio el día anterior",
+    "Aviso al equipo de cada reserva nueva"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Tienda online",
+   "estado": "A medida",
+   "antes": "El visitante vuelve a casa y no puede repetir",
+   "mejora": "Tu vino o tu aceite, a un clic",
+   "que_cambia": "Botellas, lotes y cajas regalo con pago online, y envío o recogida en la finca.",
+   "tiempo": "Los pedidos entran pagados y con su dirección.",
+   "control": "Vendes directo, con tus precios.",
+   "ventas": "Quien te visitó vuelve a comprar desde casa.",
+   "detalle": [
+    "Catálogo con fotos, añadas y formatos",
+    "Pago online, envío o recogida en la finca",
+    "Aviso de cada pedido para prepararlo"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Carta de cata con QR",
+   "estado": "A medida",
+   "antes": "Fichas de cata impresas que se quedan viejas",
+   "mejora": "Cada vino o aceite, contado en el móvil",
+   "que_cambia": "Un QR en la mesa o en la botella abre la ficha del producto y su compra.",
+   "tiempo": "Cambias una añada y se ve al momento.",
+   "control": "La misma información en la sala y en la tienda.",
+   "ventas": "Lo que gusta en la cata se compra allí mismo.",
+   "detalle": [
+    "Ficha de cada producto, en dos idiomas",
+    "Soporte de mesa en madera, metal, aluminio o PVC",
+    "Enlace directo a la tienda online"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Venta en hoteles con comisión",
+   "estado": "Ya funciona",
+   "antes": "Folletos en recepción que nadie controla",
+   "mejora": "Los hoteles llenan tus visitas",
+   "que_cambia": "El hotel enseña tus visitas en su QR, el huésped reserva y la comisión se reparte sola.",
+   "tiempo": "Sin liquidar a mano con cada hotel.",
+   "control": "Sabes qué reserva viene de qué hotel.",
+   "ventas": "Turistas que no te conocían acaban en tu sala de catas.",
+   "detalle": [
+    "Comisión pactada con cada hotel",
+    "Tus visitas, en el catálogo QR del hotel",
+    "Se reparte sola cuando el grupo hace la visita"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Club de clientes",
+   "estado": "A medida",
+   "antes": "Clientes fieles a los que nadie escribe",
+   "mejora": "Que repitan cosecha tras cosecha",
+   "que_cambia": "Socios con envíos periódicos, ventajas y aviso de cada novedad.",
+   "tiempo": "Los envíos del club se preparan con una lista.",
+   "control": "Sabes quién es socio y qué recibe.",
+   "ventas": "Ventas repetidas, también fuera de temporada.",
+   "detalle": [
+    "Alta de socio desde la web o con un QR",
+    "Envíos periódicos y ventajas que eliges tú",
+    "Aviso de nuevas añadas y de eventos"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes de visitas y ventas",
+   "estado": "A medida",
+   "antes": "Sin saber qué visita deja más",
+   "mejora": "Sabes qué se llena y qué se vende",
+   "que_cambia": "Visitantes, ventas de la tienda y reservas por canal, mes a mes.",
+   "tiempo": "El resumen del mes, sin sumar cuadernos.",
+   "control": "Ves qué hotel y qué visita funcionan.",
+   "ventas": "Pones más turnos donde más se llenan.",
+   "detalle": [
+    "Visitantes y ocupación por tipo de visita",
+    "Ventas de la tienda por producto",
+    "Reservas por canal: web, hoteles y teléfono"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Abrir la puerta",
+   "texto": "Que te encuentren y reserven su visita.",
+   "incluye": [
+    "Landing",
+    "Reservas de visitas y catas con pago"
+   ]
+  },
+  {
+   "nombre": "Visitas en orden",
+   "texto": "Cada grupo, a su hora y con su guía.",
+   "incluye": [
+    "Agenda de visitas y guías",
+    "Avisos y cómo llegar",
+    "Carta de cata con QR"
+   ]
+  },
+  {
+   "nombre": "Vender todo el año",
+   "texto": "Tienda, hoteles, club y números.",
+   "incluye": [
+    "Tienda online",
+    "Venta en hoteles con comisión",
+    "Club de clientes",
+    "Informes de visitas y ventas"
+   ]
+  }
+ ]
+}

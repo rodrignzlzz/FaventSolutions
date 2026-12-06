@@ -94,6 +94,11 @@ html,body{margin:0;padding:0;background:#090A0C;-webkit-print-color-adjust:exact
 .bx .tcv dt{font-size:15px}.bx .tcv dd{font-size:18.5px;line-height:1.4}
 .pr .cap{gap:12px}
 /* packs */
+.bx.em{padding:26px 30px;max-width:520px}
+.bx.em h3{margin:0 0 6px;font-size:24px;letter-spacing:-.025em;line-height:1.2}
+.bx.em p{margin:0 0 18px;font-size:17px;line-height:1.45;color:var(--ink-muted)}
+.bx.em .list{gap:10px;margin:0;padding-top:16px;border-top:1px solid var(--line-2)}
+.bx.em .list li{font-size:17.5px;padding-left:22px;color:var(--ink-2)}
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
 .pk .bx{padding:28px 30px}
 .pk h3{margin:0 0 8px;font-size:30px;letter-spacing:-.03em;line-height:1.15}
@@ -210,19 +215,27 @@ def legend(key, has_ok):
         '<li>%s%s</li>' % (B.tag('Ya funciona', True), ok_txt) if has_ok else '', B.tag('A medida'), 'Lo construimos para tu negocio')
 
 
-def sector(key, short, para, fname):
-    s = B.CAT['sectores'][key]
+def sector(key, short, para, fname, s=None, photo=None):
+    """El PDF de un sector: portada, lo que pasa hoy y por dónde empezar, índice, un producto por página, packs y contacto.
+    Los cuatro primeros salen de catalogo.json; los demás, de _src/sectores/<sector>.json (s) y llevan su foto en la portada."""
+    s = s or B.CAT['sectores'][key]
     d = Doc(fname, short)
     prods = s['productos']
     has_ok = any(p['estado'] == 'Ya funciona' for p in prods)
-    d.cover(short, s['titular'], s['subtitulo'], B.counts(s).capitalize())
+    d.cover(short, s['titular'], s['subtitulo'], B.counts(s).capitalize(), photo=photo)
+    if photo:  # sin pantalla de ejemplo: al lado va el primer pack, que es por donde se empieza
+        pk = s['packs'][0]
+        ejemplo = '<div class="bx em"><h3>%s</h3><p>%s</p><ul class="list">%s</ul></div>' % (
+            e(pk['nombre']), e(pk['texto']), ''.join('<li>%s</li>' % e(x) for x in pk['incluye']))
+    else:
+        ejemplo = B.EXAMPLE[key]
     # lo que pasa hoy + por dónde empezar
     d.add(head('Lo que pasa hoy y por dónde empezar') + '<div class="two"><div class="hoy">%s</div><div><p class="k">Por dónde empezar</p><p class="st">%s</p>%s</div></div>' % (
         ''.join('<article><h3>%s</h3><p>%s</p></article>' % (e(x['titulo']), e(x['texto'])) for x in s['problemas']),
-        e(s['por_donde_empezar']), B.EXAMPLE[key]))
+        e(s['por_donde_empezar']), ejemplo))
     # índice
-    d.add(head('%d productos para %s' % (len(prods), para), legend(key, has_ok)) + '<div class="ix">%s</div>' % ''.join(
-        '<div%s><i>%02d</i><b>%s</b><span>%s</span></div>' % (' class="ok"' if p['estado'] == 'Ya funciona' else '', p['n'], e(p['nombre']), e(p['mejora'])) for p in prods))
+    d.add(head('%d productos para %s' % (len(prods), para), legend(key, has_ok)) + '<div class="ix%s">%s</div>' % (' c3' if len(prods) <= 9 else '', ''.join(
+        '<div%s><i>%02d</i><b>%s</b><span>%s</span></div>' % (' class="ok"' if p['estado'] == 'Ya funciona' else '', p['n'], e(p['nombre']), e(p['mejora'])) for p in prods)))
     # un producto por página
     for p in prods:
         d.add('<div class="pr"><div><p class="pnm"><i>%02d</i>%s%s</p>'
@@ -404,6 +417,8 @@ def piezas(fname):
 def uno(m):
     """El PDF de uno de los sectores de «más sectores»: portada con su foto, el camino en cinco pasos y contacto."""
     sl = B.slug(m['sector'])
+    if sl in B.FULL:  # con catálogo completo: el mismo PDF que los cuatro primeros
+        return sector(sl, m['sector'], B.FULL[sl]['para'], 'sectores/Favent-Solutions-%s.pdf' % sl, s=B.FULL[sl], photo=sl)
     d = Doc('sectores/Favent-Solutions-%s.pdf' % sl, m['sector'])
     d.cover('Sectores', m['sector'], '%s Así se digitaliza, en cinco pasos: de la landing a todo el negocio en el móvil.' % m['problema'],
             'Empieza por el primero y añade el resto cuando lo necesites.', photo=sl)

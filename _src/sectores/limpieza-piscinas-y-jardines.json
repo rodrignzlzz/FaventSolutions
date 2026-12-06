@@ -1,0 +1,200 @@
+{
+ "sector": "Limpieza, piscinas y jardines",
+ "titular": "Tus rutas y tus partes, en el móvil",
+ "subtitulo": "Para empresas de limpieza, mantenimiento de piscinas y jardinería con equipos que van de casa en casa.",
+ "para": "limpieza, piscinas y jardines",
+ "problemas": [
+  {
+   "titulo": "Rutas",
+   "texto": "Se reparten por WhatsApp cada mañana y cambian sobre la marcha"
+  },
+  {
+   "titulo": "Partes",
+   "texto": "En papel, y llegan a la oficina tarde o no llegan"
+  },
+  {
+   "titulo": "Clientes",
+   "texto": "Llaman para saber si hoy habéis pasado por su casa"
+  },
+  {
+   "titulo": "Facturas",
+   "texto": "A fin de mes, repasando partes y mensajes uno a uno"
+  }
+ ],
+ "por_donde_empezar": "La agenda de rutas con los partes con fotos: cada operario sabe adónde va y la oficina ve cada visita hecha sin esperar al papel.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Buscan quien les lleve la piscina y salen otros",
+   "mejora": "Que te encuentren y te pidan presupuesto",
+   "que_cambia": "Servicios, zonas en las que trabajas y fotos de tus trabajos, en una web propia.",
+   "tiempo": "Menos llamadas para preguntar si llegas a su zona.",
+   "control": "Tu imagen y tus trabajos, enseñados como tú quieres.",
+   "ventas": "Quien busca mantenimiento en tu zona te escribe a ti.",
+   "detalle": [
+    "Servicios, zonas y fotos de tus trabajos",
+    "Formulario para pedir presupuesto",
+    "Botón de WhatsApp, preparada para Google"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Presupuesto firmado en el móvil",
+   "estado": "A medida",
+   "antes": "Presupuestos por mensaje que nadie confirma",
+   "mejora": "El cliente acepta y firma desde su móvil",
+   "que_cambia": "Mandas el presupuesto con un enlace: el cliente lo ve, lo acepta y firma el servicio.",
+   "tiempo": "Sin ir a la finca solo para recoger una firma.",
+   "control": "Lo que entra en la cuota queda por escrito.",
+   "ventas": "Cierras el servicio cuando el cliente aún está decidido.",
+   "detalle": [
+    "Tareas, frecuencia de las visitas y cuota",
+    "Aceptación y firma en el móvil",
+    "Copia para el cliente y para la oficina"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Agenda de rutas del equipo",
+   "estado": "A medida",
+   "antes": "La ruta del día, repartida por WhatsApp",
+   "mejora": "Cada operario sabe adónde va y en qué orden",
+   "que_cambia": "Las visitas de la semana por operario y por zona, con la dirección y lo que toca en cada casa.",
+   "tiempo": "Nadie llama a la oficina para preguntar la siguiente casa.",
+   "control": "Ves qué visitas están hechas y cuáles quedan.",
+   "ventas": "Con las rutas ordenadas, caben más clientes en la semana.",
+   "detalle": [
+    "Visitas fijas por semana o por quincena",
+    "Ruta del día en el móvil de cada operario",
+    "Cambias una visita y el operario lo ve"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Llegada con QR en cada casa",
+   "estado": "A medida",
+   "antes": "No sabes a qué hora se llegó ni cuánto se estuvo",
+   "mejora": "Cada visita, con su hora de llegada",
+   "que_cambia": "Una placa con QR y NFC en la casa: el operario acerca el móvil al llegar y se abre su parte.",
+   "tiempo": "El parte se abre solo, con el cliente ya puesto.",
+   "control": "Hora de llegada y de salida de cada visita.",
+   "ventas": "Puedes demostrar cada visita ante cualquier duda.",
+   "detalle": [
+    "Placa de PVC o aluminio con QR y NFC",
+    "Al acercar el móvil se abre el parte de esa casa",
+    "Queda la hora de llegada y la de salida"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Partes con fotos",
+   "estado": "A medida",
+   "antes": "Partes en papel que se mojan o se pierden",
+   "mejora": "El trabajo hecho, con fotos y al momento",
+   "que_cambia": "El operario marca lo hecho, apunta cloro y pH o lo que falte, y sube fotos desde el móvil.",
+   "tiempo": "Nadie pasa partes a limpio en la oficina.",
+   "control": "Fotos de cómo quedó la piscina, el jardín o la casa.",
+   "ventas": "Una reclamación se responde con el parte y sus fotos.",
+   "detalle": [
+    "Lista de tareas por tipo de servicio",
+    "Cloro, pH y producto gastado en piscinas",
+    "Fotos de antes y de después"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Aviso al cliente al terminar",
+   "estado": "A medida",
+   "antes": "«¿Habéis venido hoy?», por teléfono",
+   "mejora": "El cliente sabe que has pasado, sin llamar",
+   "que_cambia": "Al cerrar el parte, el cliente recibe un mensaje con lo hecho y las fotos.",
+   "tiempo": "Se acaban las llamadas para saber si se ha pasado.",
+   "control": "El propietario lo ve aunque viva fuera.",
+   "ventas": "Un cliente que ve el trabajo cada semana confía y sigue.",
+   "detalle": [
+    "Mensaje al cerrar el parte, con las fotos",
+    "Aviso si falta producto o hay una avería",
+    "En el idioma del propietario"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Factura mensual automática",
+   "estado": "A medida",
+   "antes": "Fin de mes sumando visitas y extras a mano",
+   "mejora": "La factura sale sola de los partes del mes",
+   "que_cambia": "Cuota fija, visitas extra y producto gastado se suman solos en la factura de cada cliente.",
+   "tiempo": "Facturar deja de ocupar los primeros días del mes.",
+   "control": "Ningún extra ni producto se queda sin cobrar.",
+   "ventas": "Cobras antes y con el detalle de cada visita.",
+   "detalle": [
+    "Cuota del mes más visitas y trabajos extra",
+    "Producto gastado, sacado de los partes",
+    "Envío por email y extracto para la gestoría"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Usuarios del equipo",
+   "estado": "A medida",
+   "antes": "Todo pasa por el móvil del encargado",
+   "mejora": "Cada operario con su acceso y su ruta",
+   "que_cambia": "Operarios, encargados y oficina entran con su usuario y ven solo lo que les toca.",
+   "tiempo": "El equipo resuelve el día sin llamarte.",
+   "control": "Cuotas y facturas, solo para la oficina.",
+   "ventas": "Sumas operarios en temporada sin perder el control.",
+   "detalle": [
+    "Operario, encargado y oficina",
+    "Cada operario ve solo sus casas",
+    "Alta y baja de temporales en un momento"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por cliente y ruta",
+   "estado": "A medida",
+   "antes": "Sin saber qué cliente te sale a cuenta",
+   "mejora": "Sabes qué clientes y qué rutas rinden",
+   "que_cambia": "Visitas, tiempo en cada casa y facturado por cliente, por operario y por zona, mes a mes.",
+   "tiempo": "Las cuentas del mes, sin repasar partes.",
+   "control": "Ves qué casas llevan más tiempo del previsto.",
+   "ventas": "Ajustas la cuota donde el trabajo ha crecido.",
+   "detalle": [
+    "Visitas y tiempo por cliente",
+    "Facturado por operario y por zona",
+    "Resumen del mes para la gestoría"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Rutas en orden",
+   "texto": "Que te encuentren y ordenar el día.",
+   "incluye": [
+    "Landing",
+    "Agenda de rutas del equipo",
+    "Partes con fotos"
+   ]
+  },
+  {
+   "nombre": "Visitas sin papel",
+   "texto": "Cada visita, firmada, registrada y avisada.",
+   "incluye": [
+    "Presupuesto firmado en el móvil",
+    "Llegada con QR en cada casa",
+    "Aviso al cliente al terminar"
+   ]
+  },
+  {
+   "nombre": "Del parte a la factura",
+   "texto": "Facturas solas, equipo y números claros.",
+   "incluye": [
+    "Factura mensual automática",
+    "Usuarios del equipo",
+    "Informes por cliente y ruta"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+  "sector": "Rent a car y alquiler de motos",
+  "titular": "De la reserva a la devolución, sin papeles",
+  "subtitulo": "Para rent a car y alquiler de motos, scooters, quads y furgonetas, con oficina o con entrega en el hotel.",
+  "para": "rent a car y alquiler de motos",
+  "problemas": [
+    {"titulo": "Reservas", "texto": "Por teléfono y WhatsApp, sin saber qué coche queda libre"},
+    {"titulo": "Contratos", "texto": "A mano, con fotocopias del carné y cola en el mostrador"},
+    {"titulo": "Fianzas", "texto": "En efectivo, guardadas en un cajón y devueltas una a una"},
+    {"titulo": "Daños", "texto": "Un rasguño a la vuelta y nadie puede probar cómo salió"}
+  ],
+  "por_donde_empezar": "La reserva online por fechas unida a la agenda de la flota: la web enseña solo los coches y las motos libres y cada alquiler entra solo con su matrícula.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing con precios",
+      "estado": "A medida",
+      "antes": "Te piden precio por mensaje, uno a uno",
+      "mejora": "Tus tarifas a la vista antes de escribirte",
+      "que_cambia": "Coches, motos y tarifas por día y por temporada en una web propia, en español e inglés.",
+      "tiempo": "Menos mensajes para preguntar cuánto cuesta.",
+      "control": "Tus precios y tus condiciones, explicados una sola vez.",
+      "ventas": "Quien te busca en Google ve tu flota y te reserva a ti.",
+      "detalle": [
+        "Modelos con fotos, plazas y tipo de cambio",
+        "Tarifas por día, por semana y por temporada",
+        "Qué cubre el seguro y qué carné hace falta"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Reserva online por fechas",
+      "estado": "A medida",
+      "antes": "«¿Tenéis algo del 3 al 10?», a todas horas",
+      "mejora": "El cliente elige fechas y reserva solo",
+      "que_cambia": "Pone recogida y devolución y ve solo los vehículos libres, con el precio total.",
+      "tiempo": "Nadie cruza mensajes para cerrar unas fechas.",
+      "control": "Ningún vehículo alquilado dos veces los mismos días.",
+      "ventas": "Te reservan de noche y antes de coger el avión.",
+      "detalle": [
+        "Fecha y hora de recogida y de devolución",
+        "Extras: silla infantil, casco o segundo conductor",
+        "Precio total antes de confirmar"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Agenda de la flota",
+      "estado": "Ya funciona",
+      "antes": "Un cuadrante en papel que solo entiende uno",
+      "mejora": "Cada matrícula, con sus días ocupados",
+      "que_cambia": "Un calendario por vehículo con los alquileres, las entregas y las devoluciones del día.",
+      "tiempo": "De un vistazo sabes qué sale y qué vuelve hoy.",
+      "control": "Web, teléfono y mostrador apuntan en el mismo sitio.",
+      "ventas": "Ves los días sueltos entre alquileres y los llenas.",
+      "detalle": [
+        "Una fila por matrícula, por día y por semana",
+        "Entregas y devoluciones del día, en orden",
+        "Reservas de web, teléfono y mostrador juntas"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Pago y fianza con tarjeta",
+      "estado": "A medida",
+      "antes": "Fianzas en efectivo guardadas en un cajón",
+      "mejora": "Cobras el alquiler y retienes la fianza",
+      "que_cambia": "El cliente paga con tarjeta al reservar y la fianza queda retenida hasta la devolución.",
+      "tiempo": "Sin contar billetes ni hacer devoluciones a mano.",
+      "control": "Cada fianza, ligada a su contrato y a su matrícula.",
+      "ventas": "Quien reserva y paga viene a por el vehículo.",
+      "detalle": [
+        "Pago con tarjeta, Apple Pay o Google Pay",
+        "Fianza retenida en la tarjeta, sin cobrarla",
+        "Se libera al cerrar la devolución sin daños"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Contrato digital y firma",
+      "estado": "A medida",
+      "antes": "Contratos a mano y fotocopias del carné",
+      "mejora": "Contrato firmado en el móvil antes de llegar",
+      "que_cambia": "El cliente sube carné y documento y firma el contrato en su móvil o en una tableta.",
+      "tiempo": "El mostrador entrega llaves, no rellena papeles.",
+      "control": "Cada contrato, guardado con su conductor y su vehículo.",
+      "ventas": "Menos cola en la oficina en plena temporada.",
+      "detalle": [
+        "Carné de conducir y documento, con foto",
+        "Condiciones y seguro aceptados con firma",
+        "Copia del contrato al email del cliente"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Entrega con fotos",
+      "estado": "A medida",
+      "antes": "«Ese golpe ya estaba», y nadie lo puede probar",
+      "mejora": "El estado del vehículo, fotografiado",
+      "que_cambia": "Fotos guiadas, combustible y kilómetros al entregar y al devolver, con la firma del cliente.",
+      "tiempo": "La revisión se hace con el móvil, sin hoja de daños.",
+      "control": "Cada rasguño queda con su foto, su fecha y su hora.",
+      "ventas": "Menos discusiones a la vuelta y mejores reseñas.",
+      "detalle": [
+        "Fotos guiadas de cada lado del vehículo",
+        "Combustible y kilómetros a la salida y a la vuelta",
+        "Firma del cliente en la pantalla"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Entrega en el hotel",
+      "estado": "A medida",
+      "antes": "Entregas apuntadas en un papel en la furgoneta",
+      "mejora": "Llevas el vehículo donde está el cliente",
+      "que_cambia": "El cliente pide la entrega en su hotel o en el aeropuerto y el equipo ve la ruta del día.",
+      "tiempo": "Las entregas del día, ordenadas por hora y por zona.",
+      "control": "Sabes quién entrega cada vehículo y a qué hora.",
+      "ventas": "Alquilas también a quien no pasa por tu oficina.",
+      "detalle": [
+        "Dirección y hora elegidas al reservar",
+        "Lista de entregas y recogidas para el equipo",
+        "Aviso al cliente cuando sale el vehículo"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Localizador GPS",
+      "estado": "A medida",
+      "antes": "No sabes dónde está el coche hasta que vuelve",
+      "mejora": "Cada vehículo, en el mapa",
+      "que_cambia": "Mapa en vivo de la flota y aviso si un vehículo sale de la zona pactada.",
+      "tiempo": "Sin llamar al cliente para saber por dónde anda.",
+      "control": "Aviso si sale de la zona o no vuelve a su hora.",
+      "ventas": "Recuperas antes los vehículos y los vuelves a alquilar.",
+      "detalle": [
+        "Mapa en vivo de coches y motos",
+        "Aviso si sale de la zona pactada",
+        "Historial de recorridos de cada alquiler"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Mantenimiento e ITV",
+      "estado": "A medida",
+      "antes": "La revisión se recuerda cuando el coche falla",
+      "mejora": "Ninguna revisión ni ITV se pasa de fecha",
+      "que_cambia": "ITV, seguro y revisiones por fecha y kilómetros, con aviso antes de cada vencimiento.",
+      "tiempo": "Llevas los vehículos al taller en los días flojos.",
+      "control": "Ningún vehículo en la calle con un papel caducado.",
+      "ventas": "La flota disponible cuando más se alquila.",
+      "detalle": [
+        "ITV, seguro y revisiones de cada matrícula",
+        "Aviso por fecha y por kilómetros",
+        "El vehículo en taller se bloquea en la agenda"
+      ]
+    },
+    {
+      "n": 10,
+      "nombre": "Venta en hoteles",
+      "estado": "Ya funciona",
+      "antes": "La recepción recomienda a otro rent a car",
+      "mejora": "Hoteles y negocios alquilan por ti",
+      "que_cambia": "Un QR en recepción con tus vehículos; la comisión de quien recomienda se reparte sola.",
+      "tiempo": "Sin cuentas a mano con cada hotel.",
+      "control": "Cada comisión, ligada a su alquiler.",
+      "ventas": "Más puntos de venta sin abrir otra oficina.",
+      "detalle": [
+        "QR o tarjeta NFC para la recepción",
+        "Comisión pactada con cada negocio que recomienda",
+        "El huésped reserva y paga desde su móvil"
+      ]
+    },
+    {
+      "n": 11,
+      "nombre": "Informes de ocupación",
+      "estado": "Ya funciona",
+      "antes": "Sin saber qué vehículo pasa más días parado",
+      "mejora": "Sabes qué vehículo trabaja y cuál no",
+      "que_cambia": "Días alquilados, ingresos y canal de venta de cada vehículo, mes a mes.",
+      "tiempo": "Los números de la temporada, sin hojas de cálculo.",
+      "control": "Decides qué comprar y qué vender con datos.",
+      "ventas": "Ajustas tarifas en las semanas que más se llenan.",
+      "detalle": [
+        "Ocupación por vehículo y por categoría",
+        "Ingresos por mes y por canal de venta",
+        "Resumen para la gestoría"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Alquilar por la web",
+      "texto": "Precios a la vista y reservas solas.",
+      "incluye": ["Landing con precios", "Reserva online por fechas", "Agenda de la flota"]
+    },
+    {
+      "nombre": "Entregar sin papeles",
+      "texto": "Pago, contrato y fotos en el móvil.",
+      "incluye": ["Pago y fianza con tarjeta", "Contrato digital y firma", "Entrega con fotos", "Entrega en el hotel"]
+    },
+    {
+      "nombre": "Flota conectada",
+      "texto": "Cada vehículo localizado y rentable.",
+      "incluye": ["Localizador GPS", "Mantenimiento e ITV", "Venta en hoteles", "Informes de ocupación"]
+    }
+  ]
+}

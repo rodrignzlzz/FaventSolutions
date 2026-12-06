@@ -1,0 +1,208 @@
+{
+  "sector": "Excursiones y actividades",
+  "titular": "Cada salida llena, cobrada y con su guía",
+  "subtitulo": "Para kayak, senderismo, coasteering, rutas en jeep o a caballo y cualquier actividad con guía.",
+  "para": "excursiones y actividades",
+  "problemas": [
+    {"titulo": "Plazas", "texto": "Contadas a mano entre WhatsApp, teléfono y hoteles"},
+    {"titulo": "Ausencias", "texto": "Grupos que reservan y no aparecen en el punto de encuentro"},
+    {"titulo": "Guías", "texto": "Cambian cada semana y el cuadrante va por mensajes"},
+    {"titulo": "Mal tiempo", "texto": "Se anula por viento y hay que avisar uno por uno"}
+  ],
+  "por_donde_empezar": "Las plazas por salida con el pago de la señal: cada actividad tiene su cupo, la web deja de vender cuando se llena y quien reserva ya ha pagado.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing en varios idiomas",
+      "estado": "A medida",
+      "antes": "Tu web está en un idioma y tus clientes en otro",
+      "mejora": "Te entienden y te reservan en su idioma",
+      "que_cambia": "Cada actividad con fotos, nivel, duración y precio, en los idiomas de tus clientes.",
+      "tiempo": "Menos preguntas sobre qué llevar y cuánto dura.",
+      "control": "Cada actividad la explicas tú, no un portal.",
+      "ventas": "Quien busca qué hacer en la zona te encuentra en Google.",
+      "detalle": [
+        "Ficha de cada actividad con fotos y nivel",
+        "Qué incluye, qué traer y edad mínima",
+        "Español, inglés y los idiomas que elijas"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Plazas por salida",
+      "estado": "Ya funciona",
+      "antes": "Contar plazas a mano antes de decir que sí",
+      "mejora": "Cada salida sabe cuántas plazas le quedan",
+      "que_cambia": "Fijas el cupo de cada salida; web, teléfono y hoteles restan del mismo contador.",
+      "tiempo": "Nadie repasa listas para saber si cabe uno más.",
+      "control": "Ni grupos con gente de más ni kayaks de menos.",
+      "ventas": "Ves las salidas a medias y las llenas.",
+      "detalle": [
+        "Cupo por actividad, día y hora",
+        "La web deja de vender cuando se llena",
+        "Mínimo de personas para confirmar la salida"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Pago de la señal",
+      "estado": "Ya funciona",
+      "antes": "Reservan seis y aparecen dos",
+      "mejora": "Quien reserva, paga y viene",
+      "que_cambia": "El cliente paga la señal o el total con tarjeta en el momento de reservar.",
+      "tiempo": "Sin cobrar en efectivo antes de empezar.",
+      "control": "Se acabó guardar plazas a quien no viene.",
+      "ventas": "Cada plaza reservada es una plaza cobrada.",
+      "detalle": [
+        "Pago con tarjeta, Apple Pay o Google Pay",
+        "Señal o pago completo, lo decides tú",
+        "Enlace de pago para mandar por WhatsApp"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Punto de encuentro y avisos",
+      "estado": "Ya funciona",
+      "antes": "Clientes perdidos buscando el aparcamiento",
+      "mejora": "Todos en el sitio y a su hora",
+      "que_cambia": "Confirmación con mapa del punto de encuentro, qué traer y recordatorio la víspera.",
+      "tiempo": "Ninguna llamada para explicar cómo se llega.",
+      "control": "El grupo sale a su hora, sin esperar a nadie.",
+      "ventas": "La excursión empieza bien antes de empezar.",
+      "detalle": [
+        "Mapa del punto de encuentro y dónde aparcar",
+        "Qué ropa, calzado y agua hay que traer",
+        "Recordatorio la víspera, en su idioma"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Entrada con QR",
+      "estado": "Ya funciona",
+      "antes": "Pasar lista con un papel mojado",
+      "mejora": "Escaneas y sabes quién ha venido",
+      "que_cambia": "Cada cliente recibe su entrada con QR y el guía la escanea al llegar.",
+      "tiempo": "Pasar lista deja de retrasar la salida.",
+      "control": "Sabes quién vino y quién falta.",
+      "ventas": "Ninguna plaza se queda sin cobrar.",
+      "detalle": [
+        "Entrada con QR en el email del cliente",
+        "El guía escanea con la cámara del móvil",
+        "Marca quién no se ha presentado"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Descargo firmado",
+      "estado": "A medida",
+      "antes": "Hojas de descargo firmadas sobre un capó",
+      "mejora": "El descargo, firmado antes de llegar",
+      "que_cambia": "Cada participante acepta las condiciones y firma el descargo en su móvil.",
+      "tiempo": "El guía empieza la charla, no reparte bolígrafos.",
+      "control": "Cada descargo, guardado con su reserva.",
+      "ventas": "Imagen seria desde el primer mensaje.",
+      "detalle": [
+        "Un descargo por cada participante",
+        "Alergias y si sabe nadar, en la misma hoja",
+        "Firma en la pantalla, guardada con la reserva"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Guías en la agenda",
+      "estado": "A medida",
+      "antes": "El cuadrante de guías, en un grupo de WhatsApp",
+      "mejora": "Cada guía sabe qué salida le toca",
+      "que_cambia": "Asignas guía a cada salida y cada uno ve en su móvil su grupo, su hora y su lista.",
+      "tiempo": "Sin reenviar el cuadrante cada vez que cambia.",
+      "control": "Ningún guía en dos salidas a la vez.",
+      "ventas": "Abres más salidas cuando sabes quién está libre.",
+      "detalle": [
+        "Disponibilidad de cada guía por día",
+        "Cada guía ve su grupo y su lista",
+        "Aviso al guía si cambia la salida"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Aviso por mal tiempo",
+      "estado": "A medida",
+      "antes": "Sopla viento y toca llamar uno por uno",
+      "mejora": "Cambias la salida con un solo aviso",
+      "que_cambia": "Anulas o mueves una salida y todo el grupo recibe el aviso con sus opciones.",
+      "tiempo": "Un aviso para todo el grupo en vez de una llamada a cada uno.",
+      "control": "Sabes quién cambia de fecha y a quién se devuelve.",
+      "ventas": "El cliente puede cambiar de día en vez de cancelar.",
+      "detalle": [
+        "Aviso a todo el grupo, en su idioma",
+        "Cambiar de fecha o pedir la devolución",
+        "El guía también recibe el cambio"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Fotos para el cliente",
+      "estado": "A medida",
+      "antes": "Las fotos del día se quedan en el móvil del guía",
+      "mejora": "Cada grupo se lleva sus fotos",
+      "que_cambia": "El guía sube las fotos de la salida y cada cliente las recibe en un enlace.",
+      "tiempo": "Sin mandar fotos una a una por WhatsApp.",
+      "control": "Solo las ve el grupo de esa salida.",
+      "ventas": "Con las fotos va el enlace para dejar una reseña.",
+      "detalle": [
+        "Álbum por salida, subido desde el móvil",
+        "Enlace privado para el grupo",
+        "Botón para dejar una reseña en Google"
+      ]
+    },
+    {
+      "n": 10,
+      "nombre": "Venta en hoteles",
+      "estado": "Ya funciona",
+      "antes": "Folletos en recepción que nadie repone",
+      "mejora": "Recepciones y bares venden tus salidas",
+      "que_cambia": "Un QR con tus actividades en cada hotel; la comisión de quien recomienda se reparte sola.",
+      "tiempo": "Sin liquidar comisiones a mano a fin de mes.",
+      "control": "Cada comisión, ligada a su reserva y a su entrada.",
+      "ventas": "Cada recepción es un punto de venta más.",
+      "detalle": [
+        "QR o tarjeta NFC para cada recepción",
+        "Comisión pactada con quien recomienda",
+        "Las plazas se restan del mismo cupo"
+      ]
+    },
+    {
+      "n": 11,
+      "nombre": "Informes por actividad",
+      "estado": "Ya funciona",
+      "antes": "No sabes qué excursión te deja dinero",
+      "mejora": "Sabes qué actividad llena y cuál no",
+      "que_cambia": "Ventas, plazas ocupadas y canal de venta de cada actividad, mes a mes.",
+      "tiempo": "Los números de la temporada, en una pantalla.",
+      "control": "Ves qué horario se queda siempre a medias.",
+      "ventas": "Pones más salidas donde más se llenan.",
+      "detalle": [
+        "Ventas y plazas por actividad y por guía",
+        "Ocupación por día de la semana y por hora",
+        "Qué vende la web y qué vende cada hotel"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Llenar las salidas",
+      "texto": "Te reservan y pagan desde la web.",
+      "incluye": ["Landing en varios idiomas", "Plazas por salida", "Pago de la señal"]
+    },
+    {
+      "nombre": "El día de la salida",
+      "texto": "Avisos, entradas y guías en el móvil.",
+      "incluye": ["Punto de encuentro y avisos", "Entrada con QR", "Descargo firmado", "Guías en la agenda"]
+    },
+    {
+      "nombre": "Temporada completa",
+      "texto": "Mal tiempo, fotos, hoteles y cuentas.",
+      "incluye": ["Aviso por mal tiempo", "Fotos para el cliente", "Venta en hoteles", "Informes por actividad"]
+    }
+  ]
+}

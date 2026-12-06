@@ -1,0 +1,176 @@
+{
+ "sector": "Coworkings y salas",
+ "titular": "Tus salas, reservadas desde el móvil",
+ "subtitulo": "Para coworkings, centros de negocios, salas de reuniones y espacios de formación o eventos por horas.",
+ "para": "coworkings y alquiler de salas",
+ "problemas": [
+  {"titulo": "Salas", "texto": "Se reservan en una hoja compartida y a veces se pisan"},
+  {"titulo": "Accesos", "texto": "Llaves y códigos que pasan de mano en mano"},
+  {"titulo": "Cobros", "texto": "Horas sueltas que se olvidan y no llegan a la factura"},
+  {"titulo": "Ocupación", "texto": "Nadie sabe qué salas y qué horas se quedan vacías"}
+ ],
+ "por_donde_empezar": "La reserva de salas por horas con el pago online: cada sala enseña sus huecos, nadie se pisa y la hora reservada llega cobrada.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Quien busca sala no ve precios ni fotos",
+   "mejora": "Que te encuentren y vengan a verlo",
+   "que_cambia": "Espacios, salas, tarifas y servicios en una web propia, con fotos de cada sala.",
+   "tiempo": "Menos correos para preguntar precio y aforo.",
+   "control": "Tus tarifas y tus planes, siempre al día.",
+   "ventas": "Quien busca sala o puesto en tu zona te escribe.",
+   "detalle": [
+    "Salas, puestos, tarifas y servicios",
+    "En español e inglés, lista para Google",
+    "Botón de WhatsApp y de pedir visita"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Reserva de salas por horas",
+   "estado": "Ya funciona",
+   "antes": "Una hoja compartida que todos pisan",
+   "mejora": "Cada sala, con sus huecos a la vista",
+   "que_cambia": "Miembros y gente de fuera ven las horas libres de cada sala y reservan solos.",
+   "tiempo": "Recepción deja de cuadrar salas por mensajes.",
+   "control": "Imposible reservar dos veces la misma hora.",
+   "ventas": "Las salas se alquilan también a quien no es miembro.",
+   "detalle": [
+    "Sala, día, hora y duración",
+    "Aforo y equipamiento de cada sala",
+    "Día, semana y mes, un color por sala"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Puestos y pases de día",
+   "estado": "A medida",
+   "antes": "«¿Hay sitio hoy?» por mensaje",
+   "mejora": "Vienen un día y ya tienen puesto",
+   "que_cambia": "Pase de día, bono de días o puesto fijo: se elige, se reserva y queda apuntado.",
+   "tiempo": "Sin contestar cada mañana si queda sitio.",
+   "control": "Sabes cuántos puestos hay ocupados cada día.",
+   "ventas": "Quien prueba un día puede quedarse el mes.",
+   "detalle": [
+    "Pase de día, bono de días y puesto fijo",
+    "Plazas por día según tus puestos",
+    "El bono descuenta cada visita"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Pago online",
+   "estado": "Ya funciona",
+   "antes": "Horas sueltas que se cobran tarde o nunca",
+   "mejora": "La sala, pagada al reservar",
+   "que_cambia": "Salas, pases y bonos se pagan con tarjeta en el momento de reservar.",
+   "tiempo": "Sin perseguir transferencias ni cobrar en recepción.",
+   "control": "Cada pago, ligado a su reserva.",
+   "ventas": "Menos salas reservadas que luego nadie usa.",
+   "detalle": [
+    "Tarjeta de empresa, Apple Pay o Google Pay",
+    "Enlace de pago para reservas por teléfono",
+    "Cancelación con las reglas que tú pones"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Acceso con QR o NFC",
+   "estado": "A medida",
+   "antes": "Llaves y códigos que se pasan entre todos",
+   "mejora": "Entra quien ha reservado, a su hora",
+   "que_cambia": "La reserva o el plan dan un QR o una tarjeta NFC que abre solo en su horario.",
+   "tiempo": "Nadie baja a abrir ni espera en la puerta.",
+   "control": "Sabes quién ha entrado y cuándo.",
+   "ventas": "Alquilas salas fuera del horario de recepción.",
+   "detalle": [
+    "QR de la reserva o tarjeta NFC del miembro",
+    "Válido solo en el horario reservado",
+    "Registro de entradas"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Extras al reservar la sala",
+   "estado": "A medida",
+   "antes": "El café y el proyector, pedidos a última hora",
+   "mejora": "La sala, lista cuando llegan",
+   "que_cambia": "Café, pantalla, pizarra o montaje se eligen y se pagan con la reserva.",
+   "tiempo": "El equipo sabe qué preparar en cada sala.",
+   "control": "Nada se queda sin montar ni sin cobrar.",
+   "ventas": "Cada reunión puede sumar algo más que la sala.",
+   "detalle": [
+    "Cada extra, con su precio, al reservar",
+    "Se cobran junto con la sala",
+    "Lista de montaje para el equipo"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Guía del espacio en un QR",
+   "estado": "A medida",
+   "antes": "«¿Cuál es el wifi?», cada mañana",
+   "mejora": "Lo que preguntan, en la mesa",
+   "que_cambia": "Wifi, normas, impresora y cómo reservar, en un QR en cada sala y cada mesa.",
+   "tiempo": "Menos interrupciones en recepción.",
+   "control": "Normas claras para miembros y visitas.",
+   "ventas": "Desde el QR se reserva la siguiente sala.",
+   "detalle": [
+    "Wifi, impresora, normas y horarios",
+    "Placa con QR en madera, metal, aluminio o PVC",
+    "Enlace para reservar sala desde la placa"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Facturas mensuales",
+   "estado": "A medida",
+   "antes": "Fin de mes sumando cuotas y horas sueltas",
+   "mejora": "Cada miembro, su factura completa",
+   "que_cambia": "La cuota, las horas de sala y los extras del mes se juntan en una factura.",
+   "tiempo": "Facturar deja de llevarte una tarde entera.",
+   "control": "Ninguna hora de sala se queda sin facturar.",
+   "ventas": "Cobras todo lo que se usa.",
+   "detalle": [
+    "Cuota, salas y extras en una factura",
+    "Datos fiscales de cada miembro o empresa",
+    "Listado de facturas para la gestoría"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes de ocupación",
+   "estado": "A medida",
+   "antes": "Sin saber qué salas se quedan vacías",
+   "mejora": "Sabes qué sala y qué hora rinden",
+   "que_cambia": "Ocupación e ingresos por sala, por puesto y por franja, mes a mes.",
+   "tiempo": "Los números del mes, en una pantalla.",
+   "control": "Decides tarifas y horarios con datos.",
+   "ventas": "Llevas las ofertas a las horas flojas.",
+   "detalle": [
+    "Ocupación por sala, día y franja",
+    "Ingresos por cuotas, salas y pases",
+    "Miembros y empresas que más reservan"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Salas en orden",
+   "texto": "Que te encuentren, reserven y paguen.",
+   "incluye": ["Landing", "Reserva de salas por horas", "Pago online"]
+  },
+  {
+   "nombre": "Puertas abiertas",
+   "texto": "Puestos, accesos y dudas, sin recepción.",
+   "incluye": ["Puestos y pases de día", "Acceso con QR o NFC", "Guía del espacio en un QR"]
+  },
+  {
+   "nombre": "Espacio completo",
+   "texto": "Extras, facturas y ocupación a la vista.",
+   "incluye": ["Extras al reservar la sala", "Facturas mensuales", "Informes de ocupación"]
+  }
+ ]
+}

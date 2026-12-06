@@ -1,0 +1,200 @@
+{
+ "sector": "Gestoras de alquiler vacacional",
+ "titular": "Todas tus casas, en una sola pantalla",
+ "subtitulo": "Para gestoras de alquiler vacacional que llevan casas, villas y apartamentos de varios propietarios.",
+ "para": "gestoras de alquiler vacacional",
+ "problemas": [
+  {
+   "titulo": "Calendarios",
+   "texto": "Uno por portal y por casa, y el susto de la doble reserva"
+  },
+  {
+   "titulo": "Llegadas",
+   "texto": "Llaves en mano y registro de viajeros, casa por casa"
+  },
+  {
+   "titulo": "Limpiezas",
+   "texto": "Salidas y entradas del sábado, cuadradas por mensajes"
+  },
+  {
+   "titulo": "Propietarios",
+   "texto": "Llaman para saber cuánto ha dejado su casa este mes"
+  }
+ ],
+ "por_donde_empezar": "El calendario de todas las casas: reservas, salidas y llegadas en un sitio. De ahí salen los partes de limpieza y el informe de cada propietario.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing para propietarios",
+   "estado": "A medida",
+   "antes": "Los propietarios te conocen solo de oídas",
+   "mejora": "Propietarios que te confían su casa",
+   "que_cambia": "Qué gestionas, cómo trabajas y qué recibe el propietario, en una web propia.",
+   "tiempo": "La primera reunión empieza con lo básico ya explicado.",
+   "control": "Tu forma de trabajar, contada una vez y bien.",
+   "ventas": "Más casas en cartera, de quien busca gestora.",
+   "detalle": [
+    "Servicios, zonas y forma de trabajar",
+    "Formulario para valorar una casa",
+    "En español e inglés, pensada para Google"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Calendario de todas las casas",
+   "estado": "A medida",
+   "antes": "Un calendario distinto en cada portal",
+   "mejora": "Toda la cartera, de un vistazo",
+   "que_cambia": "Reservas de Booking, Airbnb y directas de todas las casas, en un solo calendario.",
+   "tiempo": "Sin abrir portal por portal cada mañana.",
+   "control": "Ninguna casa reservada dos veces.",
+   "ventas": "Ves las semanas sueltas y las mueves a tiempo.",
+   "detalle": [
+    "Una fila por casa, con llegadas y salidas",
+    "Unido a los calendarios de Booking y Airbnb",
+    "Bloqueos del propietario y de mantenimiento"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Check-in online",
+   "estado": "A medida",
+   "antes": "Pasaportes por foto y partes a mano",
+   "mejora": "Los datos de los viajeros, antes de la llegada",
+   "que_cambia": "Cada huésped rellena sus datos y documentos en el móvil antes de llegar.",
+   "tiempo": "Nadie teclea pasaportes casa por casa.",
+   "control": "Datos preparados para el parte obligatorio.",
+   "ventas": "Una llegada rápida, sin papeles en la puerta.",
+   "detalle": [
+    "Enlace que se envía solo tras la reserva",
+    "Datos y documento de cada viajero",
+    "Aviso si falta alguien por registrarse"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Llave digital",
+   "estado": "A medida",
+   "antes": "Alguien esperando en la casa al vuelo retrasado",
+   "mejora": "Entran solos, a la hora que lleguen",
+   "que_cambia": "Un código para cada estancia, que se envía al completar el check-in.",
+   "tiempo": "Sin desplazarse a cada casa a dar llaves.",
+   "control": "Sabes cuándo entran; el código caduca al salir.",
+   "ventas": "Aceptas llegadas de madrugada sin mover a nadie.",
+   "detalle": [
+    "Código que solo vale durante la estancia",
+    "Se envía al completar el check-in",
+    "Códigos aparte para limpieza y mantenimiento"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Guía de la casa",
+   "estado": "A medida",
+   "antes": "«¿Cómo se enciende el aire?», a cualquier hora",
+   "mejora": "Cada casa explica cómo funciona",
+   "que_cambia": "Wifi, electrodomésticos, basuras, normas y aparcamiento de cada casa, en un QR.",
+   "tiempo": "Menos mensajes y llamadas de guardia.",
+   "control": "Normas de la casa y de la comunidad, por escrito.",
+   "ventas": "Huéspedes atendidos desde el primer día.",
+   "detalle": [
+    "Una guía por casa, en el idioma del huésped",
+    "QR en la entrada, en madera, metal, aluminio o PVC",
+    "Teléfono de urgencias y cómo dejar la casa"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Partes de limpieza con fotos",
+   "estado": "A medida",
+   "antes": "«¿Está lista la casa?», en un grupo de mensajes",
+   "mejora": "Cada casa, lista antes de la llegada",
+   "que_cambia": "La lista del día sale del calendario; el equipo marca hecho y sube fotos.",
+   "tiempo": "El reparto del sábado sale del calendario.",
+   "control": "Foto de cada casa terminada, con su hora.",
+   "ventas": "Ninguna llegada a una casa sin preparar.",
+   "detalle": [
+    "Lista de cada día, sacada del calendario",
+    "Fotos de cada estancia al terminar",
+    "Aviso de ropa o menaje que falta reponer"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Incidencias y mantenimiento",
+   "estado": "A medida",
+   "antes": "La avería del termo, perdida en un chat",
+   "mejora": "Cada avería, con responsable y fecha",
+   "que_cambia": "Huéspedes y limpieza abren la incidencia con foto; se asigna y se sigue hasta cerrarla.",
+   "tiempo": "Sin reenviar fotos de un grupo a otro.",
+   "control": "Historial de arreglos y gastos de cada casa.",
+   "ventas": "Menos estancias estropeadas por una avería.",
+   "detalle": [
+    "Incidencia con foto desde el móvil",
+    "Asignada a quien la arregla, con su estado",
+    "Coste de cada arreglo, anotado en la casa"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Excursiones con comisión",
+   "estado": "Ya funciona",
+   "antes": "Recomiendas barcos y traslados sin ganar nada",
+   "mejora": "Cada casa vende excursiones por ti",
+   "que_cambia": "Un QR en cada casa con barcos, actividades y traslados; cada reserva te deja comisión.",
+   "tiempo": "Sin reservar nada a mano para el huésped.",
+   "control": "Ves qué casa genera cada reserva.",
+   "ventas": "Un ingreso más por estancia.",
+   "detalle": [
+    "Catálogo con fotos y precios, en dos idiomas",
+    "Un QR por casa",
+    "La comisión se paga sola al prestarse el servicio"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informe al propietario",
+   "estado": "A medida",
+   "antes": "Liquidaciones montadas a mano cada mes",
+   "mejora": "Cada propietario ve lo que deja su casa",
+   "que_cambia": "Noches ocupadas, ingresos, gastos y liquidación de cada casa, cada mes.",
+   "tiempo": "Las liquidaciones dejan de llevarte días.",
+   "control": "Cada gasto, con su justificante.",
+   "ventas": "Propietarios que confían te traen otras casas.",
+   "detalle": [
+    "Ocupación, ingresos y gastos por casa",
+    "Liquidación mensual en PDF",
+    "Acceso del propietario a su calendario"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "La cartera en orden",
+   "texto": "Calendario, limpiezas e informes.",
+   "incluye": [
+    "Calendario de todas las casas",
+    "Partes de limpieza con fotos",
+    "Informe al propietario"
+   ]
+  },
+  {
+   "nombre": "Llegadas sin llaves",
+   "texto": "El huésped entra y se orienta solo.",
+   "incluye": [
+    "Check-in online",
+    "Llave digital",
+    "Guía de la casa"
+   ]
+  },
+  {
+   "nombre": "Más casas, más ingreso",
+   "texto": "Propietarios nuevos y extras por estancia.",
+   "incluye": [
+    "Landing para propietarios",
+    "Incidencias y mantenimiento",
+    "Excursiones con comisión"
+   ]
+  }
+ ]
+}

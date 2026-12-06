@@ -1,0 +1,200 @@
+{
+ "sector": "Autoescuelas",
+ "titular": "De la matrícula al carné, en el móvil",
+ "subtitulo": "Para autoescuelas de una o varias secciones, con coche, moto y permisos profesionales.",
+ "para": "autoescuelas",
+ "problemas": [
+  {
+   "titulo": "Prácticas",
+   "texto": "Profesores y coches cuadrados en una pizarra"
+  },
+  {
+   "titulo": "Alumnos",
+   "texto": "Escriben al profesor a cualquier hora para cambiar la clase"
+  },
+  {
+   "titulo": "Pagos",
+   "texto": "Clases sueltas apuntadas en una libreta y cobradas en mano"
+  },
+  {
+   "titulo": "Avance",
+   "texto": "Nadie sabe cuántas clases lleva cada alumno ni qué le falta"
+  }
+ ],
+ "por_donde_empezar": "Las prácticas reservadas por profesor con pago online: el alumno elige hora en el móvil y la clase llega pagada.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Te comparan solo por el precio del carné",
+   "mejora": "Que vean cómo enseñas antes de llamar",
+   "que_cambia": "Permisos, tarifas, horarios y secciones en una web propia y clara.",
+   "tiempo": "Menos llamadas para preguntar tarifas y horarios.",
+   "control": "Tus tarifas explicadas a tu manera, sin malentendidos.",
+   "ventas": "Quien busca autoescuela en Google te escribe a ti.",
+   "detalle": [
+    "Permisos, tarifas, horarios y cómo llegar",
+    "Preparada para Google y para el móvil",
+    "Botón de WhatsApp y formulario de contacto"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Matrícula en el móvil",
+   "estado": "A medida",
+   "antes": "Fotocopias y formularios en el mostrador",
+   "mejora": "El alumno se matricula desde casa",
+   "que_cambia": "El alumno rellena sus datos, sube sus documentos y firma el contrato en el móvil.",
+   "tiempo": "La oficina no pica datos ni hace fotocopias.",
+   "control": "Cada expediente completo, con sus documentos.",
+   "ventas": "Se apuntan en el momento, también con la oficina cerrada.",
+   "detalle": [
+    "Datos y documentos subidos desde el móvil",
+    "Contrato firmado con el dedo",
+    "Aviso a la oficina con cada alta nueva"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Prácticas reservadas por profesor",
+   "estado": "Ya funciona",
+   "antes": "Profesores y coches en una pizarra",
+   "mejora": "Cada alumno elige su hora con su profesor",
+   "que_cambia": "El alumno ve las horas libres de su profesor y reserva la práctica en el móvil.",
+   "tiempo": "Sin mensajes para cuadrar cada clase.",
+   "control": "Ningún profesor con dos clases a la misma hora.",
+   "ventas": "Los huecos libres se ven y se llenan.",
+   "detalle": [
+    "Agenda de cada profesor, por día y semana",
+    "El alumno reserva y cambia desde el móvil",
+    "Sincronizada con Google Calendar"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Bonos de clases",
+   "estado": "A medida",
+   "antes": "Clases sueltas apuntadas en una libreta",
+   "mejora": "Bonos que se descuentan solos",
+   "que_cambia": "El alumno compra un bono de prácticas y cada clase reservada se descuenta.",
+   "tiempo": "Nadie cuenta a mano las clases que quedan.",
+   "control": "Alumno y oficina ven el mismo saldo de clases.",
+   "ventas": "Cobras varias clases de una vez, por adelantado.",
+   "detalle": [
+    "Bonos con las clases que tú decides",
+    "Saldo de clases a la vista del alumno",
+    "Aviso cuando al bono le queda una clase"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Pago online",
+   "estado": "Ya funciona",
+   "antes": "Cobrar en mano dentro del coche",
+   "mejora": "La clase llega pagada",
+   "que_cambia": "Matrícula y clases se pagan con tarjeta desde el móvil, al reservar.",
+   "tiempo": "Sin perseguir pagos ni dar cambio.",
+   "control": "Cada pago, ligado a su alumno y a su clase.",
+   "ventas": "Menos clases reservadas que luego no se dan.",
+   "detalle": [
+    "Con tarjeta, Apple Pay o Google Pay",
+    "Enlace de pago para enviar al alumno",
+    "Justificante al alumno por email"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Recordatorios de cada clase",
+   "estado": "A medida",
+   "antes": "El profesor espera y el alumno no aparece",
+   "mejora": "Menos clases perdidas por un olvido",
+   "que_cambia": "Confirmación, punto de recogida y recordatorio salen solos antes de cada práctica.",
+   "tiempo": "El profesor no escribe a cada alumno la víspera.",
+   "control": "Los cambios llegan con margen, no en la puerta.",
+   "ventas": "La hora que se libera vuelve a estar disponible.",
+   "detalle": [
+    "Confirmación con hora y punto de recogida",
+    "Recordatorio la víspera de la práctica",
+    "Aviso de la fecha de examen"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Avance de cada alumno",
+   "estado": "A medida",
+   "antes": "«¿Cuántas clases me faltan?», cada semana",
+   "mejora": "Cada alumno sabe por dónde va",
+   "que_cambia": "El profesor marca lo trabajado en cada clase y el alumno ve su avance.",
+   "tiempo": "Cambiar de profesor no obliga a empezar de cero.",
+   "control": "Sabes quién está listo para examen y quién no.",
+   "ventas": "Un alumno que ve su avance recomienda la autoescuela.",
+   "detalle": [
+    "Maniobras y recorridos trabajados",
+    "Notas del profesor tras cada práctica",
+    "Clases dadas y fecha prevista de examen"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Un acceso por profesor",
+   "estado": "A medida",
+   "antes": "Todo pasa por el móvil del director",
+   "mejora": "Cada profesor ve su día en su móvil",
+   "que_cambia": "Profesores y oficina entran con su usuario y ven lo que les toca.",
+   "tiempo": "El equipo resuelve cambios sin llamarte.",
+   "control": "Cobros y datos de alumnos, solo para quien deba verlos.",
+   "ventas": "Varias secciones trabajando con las mismas reglas.",
+   "detalle": [
+    "Director, oficina y profesor",
+    "Cada profesor ve sus clases y sus alumnos",
+    "Acceso con verificación en dos pasos"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes por profesor y coche",
+   "estado": "A medida",
+   "antes": "Cuentas a ojo al cerrar el mes",
+   "mejora": "Sabes cómo va cada profesor y cada coche",
+   "que_cambia": "Clases dadas, horas libres y cobros por profesor, coche y permiso.",
+   "tiempo": "El cierre del mes sale solo.",
+   "control": "Ves qué coche está parado y en qué franjas.",
+   "ventas": "Abres horas donde más se reserva.",
+   "detalle": [
+    "Clases y cobros por profesor y permiso",
+    "Horas ocupadas de cada coche",
+    "Extracto mensual para la gestoría"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Primera marcha",
+   "texto": "Que te encuentren y reserven clase.",
+   "incluye": [
+    "Landing",
+    "Matrícula en el móvil",
+    "Prácticas reservadas por profesor"
+   ]
+  },
+  {
+   "nombre": "Clases al día",
+   "texto": "Bonos, cobros y avisos sin papeles.",
+   "incluye": [
+    "Bonos de clases",
+    "Pago online",
+    "Recordatorios de cada clase"
+   ]
+  },
+  {
+   "nombre": "Autoescuela conectada",
+   "texto": "Alumnos, equipo y números a la vista.",
+   "incluye": [
+    "Avance de cada alumno",
+    "Un acceso por profesor",
+    "Informes por profesor y coche"
+   ]
+  }
+ ]
+}

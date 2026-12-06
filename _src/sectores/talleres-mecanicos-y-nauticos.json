@@ -1,0 +1,200 @@
+{
+ "sector": "Talleres mecánicos y náuticos",
+ "titular": "Tu taller, sin llamadas de «¿está listo?»",
+ "subtitulo": "Para talleres de coches y motos, chapa y pintura, y talleres náuticos y de motores marinos.",
+ "para": "talleres mecánicos y náuticos",
+ "problemas": [
+  {
+   "titulo": "Teléfono",
+   "texto": "Llamadas todo el día para saber si el coche está listo"
+  },
+  {
+   "titulo": "Presupuestos",
+   "texto": "Se aprueban de palabra y luego se discuten en el mostrador"
+  },
+  {
+   "titulo": "Recepción",
+   "texto": "Un golpe que ya traía y nadie puede demostrarlo"
+  },
+  {
+   "titulo": "Historial",
+   "texto": "Lo que se le hizo a cada coche o barco, en la cabeza de uno"
+  }
+ ],
+ "por_donde_empezar": "El presupuesto aprobado en el móvil y el aviso de «listo»: el cliente decide y se entera sin llamar, y el taller trabaja sin el teléfono en la mano.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing con cita previa",
+   "estado": "A medida",
+   "antes": "Buscan taller en Google y llaman a otro",
+   "mejora": "Te encuentran y piden cita en la misma web",
+   "que_cambia": "Servicios, marcas que trabajas, horario y un botón para pedir cita, en una web propia.",
+   "tiempo": "Menos llamadas para preguntar el horario o si lo hacéis.",
+   "control": "Tus servicios y tus especialidades, bien explicados.",
+   "ventas": "Quien busca taller cerca te encuentra y te pide cita.",
+   "detalle": [
+    "Servicios, marcas y motores que trabajas",
+    "Horario, cómo llegar y botón de WhatsApp",
+    "Botón de cita previa, preparada para Google"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Cita previa online",
+   "estado": "A medida",
+   "antes": "Coches que llegan todos el lunes a primera hora",
+   "mejora": "Cada entrada, con su día y su hueco",
+   "que_cambia": "El cliente elige día y tipo de trabajo, y la cita entra sola en la agenda del taller.",
+   "tiempo": "Sin coger el teléfono con las manos llenas de grasa.",
+   "control": "Sabes qué entra cada día y con qué avería.",
+   "ventas": "Te piden cita también con el taller cerrado.",
+   "detalle": [
+    "Día, hora y tipo de trabajo",
+    "Matrícula o nombre del barco al pedir cita",
+    "Confirmación y recordatorio la víspera"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Recepción con fotos",
+   "estado": "A medida",
+   "antes": "«Ese arañazo no estaba», y no hay prueba",
+   "mejora": "El estado de entrada, fotografiado y firmado",
+   "que_cambia": "Al entrar se hacen fotos, se apuntan kilómetros u horas de motor y el cliente firma.",
+   "tiempo": "La orden de trabajo se abre en el mostrador, sin papel.",
+   "control": "Golpes y arañazos de entrada, con foto y firma.",
+   "ventas": "Un taller que documenta da confianza desde la entrada.",
+   "detalle": [
+    "Fotos guiadas de carrocería, casco o motor",
+    "Kilómetros u horas de motor y combustible",
+    "Firma del cliente en el móvil"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Presupuesto aprobado en el móvil",
+   "estado": "A medida",
+   "antes": "Trabajos parados esperando un «sí» por teléfono",
+   "mejora": "El cliente lo ve y lo aprueba con un toque",
+   "que_cambia": "Le llega el presupuesto con las piezas, la mano de obra y fotos de la avería, y lo acepta.",
+   "tiempo": "El coche no ocupa el elevador esperando respuesta.",
+   "control": "Cada aprobación queda guardada con su fecha.",
+   "ventas": "Con la foto de la pieza, el cliente entiende el trabajo.",
+   "detalle": [
+    "Piezas y mano de obra, línea a línea",
+    "Fotos de la avería junto al presupuesto",
+    "Aprobar todo o solo una parte"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Aviso de «listo»",
+   "estado": "A medida",
+   "antes": "«¿Está ya mi coche?», varias veces al día",
+   "mejora": "El cliente se entera en cuanto está listo",
+   "que_cambia": "Al cerrar la orden sale un mensaje: está listo, cuánto es y hasta qué hora puede recoger.",
+   "tiempo": "El teléfono deja de sonar para preguntar lo mismo.",
+   "control": "Sabes qué vehículos están listos y sin recoger.",
+   "ventas": "Los coches salen antes y dejan sitio a los siguientes.",
+   "detalle": [
+    "Mensaje al cerrar la orden de trabajo",
+    "Importe y horario de recogida",
+    "Aviso también si el trabajo se retrasa"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Cuadrante del taller",
+   "estado": "A medida",
+   "antes": "El reparto del día, en una pizarra",
+   "mejora": "Cada mecánico sabe qué le toca hoy",
+   "que_cambia": "Órdenes de trabajo repartidas por mecánico y por elevador o varadero, día a día.",
+   "tiempo": "Nadie pregunta qué coche va después.",
+   "control": "Ves qué está en espera de pieza y qué está parado.",
+   "ventas": "Sabes cuándo puedes dar la próxima cita de verdad.",
+   "detalle": [
+    "Órdenes por mecánico y por elevador",
+    "Estados: en espera, en curso, falta pieza, listo",
+    "Tiempo dedicado a cada orden"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Historial por matrícula o barco",
+   "estado": "A medida",
+   "antes": "«¿Cuándo cambiamos la correa?» y nadie lo sabe",
+   "mejora": "Todo lo hecho a cada vehículo, a un toque",
+   "que_cambia": "Pones la matrícula o el nombre del barco y salen sus trabajos, piezas y fotos.",
+   "tiempo": "Sin buscar facturas viejas en el archivador.",
+   "control": "Sabes qué se montó, cuándo y con cuántos kilómetros.",
+   "ventas": "Recomiendas lo que toca con el historial delante.",
+   "detalle": [
+    "Trabajos, piezas y fotos por fecha",
+    "Kilómetros u horas de motor en cada visita",
+    "Varios vehículos o barcos por cliente"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Pago y factura",
+   "estado": "A medida",
+   "antes": "Cola en el mostrador para pagar y recoger",
+   "mejora": "Pagan desde el móvil y recogen sin esperar",
+   "que_cambia": "Con el aviso llega un enlace de pago; la factura sale de la orden y va por email.",
+   "tiempo": "La recogida se queda en entregar las llaves.",
+   "control": "Cada orden cerrada tiene su factura y su cobro.",
+   "ventas": "Cobras antes de que el vehículo salga del taller.",
+   "detalle": [
+    "Tarjeta, Apple Pay y Google Pay",
+    "Factura sacada de la orden de trabajo",
+    "Extracto del mes para la gestoría"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Aviso de revisión",
+   "estado": "A medida",
+   "antes": "Solo se acuerdan del taller cuando algo falla",
+   "mejora": "Vuelven cuando toca, sin que los llames",
+   "que_cambia": "Un mensaje cuando se acerca la ITV, el cambio de aceite o la invernada del barco.",
+   "tiempo": "Sin repasar fichas para ver a quién le toca.",
+   "control": "Ves las revisiones que vienen en los próximos meses.",
+   "ventas": "Llenas los meses flojos con revisiones que ya tocaban.",
+   "detalle": [
+    "Por fecha, por kilómetros o por horas de motor",
+    "ITV, aceite, correa, invernada y antifouling",
+    "El mensaje lleva el botón de pedir cita"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Entrada ordenada",
+   "texto": "Citas por la web y entradas documentadas.",
+   "incluye": [
+    "Landing con cita previa",
+    "Cita previa online",
+    "Recepción con fotos"
+   ]
+  },
+  {
+   "nombre": "Taller sin llamadas",
+   "texto": "Aprueban, se enteran y pagan sin llamar.",
+   "incluye": [
+    "Presupuesto aprobado en el móvil",
+    "Aviso de «listo»",
+    "Pago y factura"
+   ]
+  },
+  {
+   "nombre": "Taller conectado",
+   "texto": "Trabajo repartido y clientes que vuelven.",
+   "incluye": [
+    "Cuadrante del taller",
+    "Historial por matrícula o barco",
+    "Aviso de revisión"
+   ]
+  }
+ ]
+}

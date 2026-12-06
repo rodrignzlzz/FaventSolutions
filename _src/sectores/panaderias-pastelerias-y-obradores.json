@@ -1,0 +1,200 @@
+{
+ "sector": "Panaderías, pastelerías y obradores",
+ "titular": "Tus encargos, del móvil al obrador",
+ "subtitulo": "Para panaderías, pastelerías, obradores artesanos y tiendas de repostería por encargo.",
+ "para": "panaderías, pastelerías y obradores",
+ "problemas": [
+  {
+   "titulo": "Encargos",
+   "texto": "Tartas apuntadas por teléfono en un papel junto a la caja"
+  },
+  {
+   "titulo": "Recogidas",
+   "texto": "Tartas hechas que nadie viene a buscar"
+  },
+  {
+   "titulo": "Obrador",
+   "texto": "Cada mañana se repasa a mano qué hay que hornear"
+  },
+  {
+   "titulo": "Alérgenos",
+   "texto": "Se preguntan en el mostrador, con cola detrás"
+  }
+ ],
+ "por_donde_empezar": "Los encargos con fecha y hora de recogida, con pago por adelantado: la tarta entra pagada y el obrador sabe qué hacer cada día.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Buscan una tarta de encargo y salen otros",
+   "mejora": "Que vean tus tartas antes de venir",
+   "que_cambia": "Tus especialidades con foto, horario y cómo encargar, en una web propia.",
+   "tiempo": "Menos llamadas para preguntar qué haces y a qué hora.",
+   "control": "Tus fotos y tus productos, sin depender de las redes.",
+   "ventas": "Quien busca tarta o pan artesano en Google te encuentra.",
+   "detalle": [
+    "Tartas, pan y especialidades con foto",
+    "Horario, festivos y cómo llegar",
+    "Botones de WhatsApp y de llamada"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Catálogo con alérgenos en un QR",
+   "estado": "A medida",
+   "antes": "«¿Lleva frutos secos?», con cola detrás",
+   "mejora": "Ingredientes y alérgenos, en el móvil",
+   "que_cambia": "Un QR en el mostrador abre tu catálogo con fotos, tamaños y alérgenos.",
+   "tiempo": "El mostrador despacha en vez de recitar ingredientes.",
+   "control": "La misma información para todo el equipo.",
+   "ventas": "Quien espera su turno ve también lo de encargo.",
+   "detalle": [
+    "Fotos, tamaños, raciones y precios",
+    "Alérgenos claros en cada producto",
+    "Cambias un producto y se ve al momento"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Encargos con fecha y hora de recogida",
+   "estado": "A medida",
+   "antes": "Tartas apuntadas en un papel junto a la caja",
+   "mejora": "Cada encargo, con su día y su hora",
+   "que_cambia": "El cliente elige tarta, tamaño, dedicatoria y cuándo recoge, desde el móvil.",
+   "tiempo": "El teléfono deja de sonar en plena hornada.",
+   "control": "Tú decides cuántos encargos caben cada día.",
+   "ventas": "Te encargan también de noche y en festivo.",
+   "detalle": [
+    "Tamaño, relleno, dedicatoria y alérgenos",
+    "Días y horas de recogida que tú abres",
+    "Antelación mínima para cada producto"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Pago por adelantado",
+   "estado": "Ya funciona",
+   "antes": "Tartas hechas que nadie recoge",
+   "mejora": "Lo que horneas ya está pagado",
+   "que_cambia": "El cliente paga con tarjeta al encargar, entero o una señal.",
+   "tiempo": "En la recogida solo se entrega, sin cobrar.",
+   "control": "Ningún encargo se hace sin pago detrás.",
+   "ventas": "No tiras género por encargos que no se recogen.",
+   "detalle": [
+    "Con tarjeta, Apple Pay o Google Pay",
+    "Pago entero o señal, lo eliges tú",
+    "Enlace de pago para encargos por teléfono"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Avisos de recogida",
+   "estado": "A medida",
+   "antes": "Clientes que llegan antes de tiempo o no llegan",
+   "mejora": "Vienen a su hora y a por lo suyo",
+   "que_cambia": "Confirmación del encargo, recordatorio y aviso de «listo para recoger» salen solos.",
+   "tiempo": "Sin llamar a nadie para recordarle la tarta.",
+   "control": "Sabes qué encargos se han recogido y cuáles no.",
+   "ventas": "Una recogida sin esperas invita a repetir.",
+   "detalle": [
+    "Confirmación con día, hora y resumen",
+    "Recordatorio la víspera de la recogida",
+    "Aviso cuando el encargo está listo"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Lista de producción del día",
+   "estado": "A medida",
+   "antes": "Papeles de madrugada para saber qué hornear",
+   "mejora": "El obrador sabe qué hacer al llegar",
+   "que_cambia": "Todos los encargos del día sumados por producto, tamaño y hora de recogida.",
+   "tiempo": "Nadie pasa encargos a limpio antes de empezar.",
+   "control": "Ningún encargo se queda sin hacer.",
+   "ventas": "Compras lo justo y aprovechas mejor cada hornada.",
+   "detalle": [
+    "Suma por producto, tamaño y relleno",
+    "Ordenada por hora de recogida",
+    "Para imprimir o ver en una tableta"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Pedidos de empresas y hoteles",
+   "estado": "A medida",
+   "antes": "Pedidos fijos por mensaje y albaranes a mano",
+   "mejora": "Hoteles y cafeterías piden solos",
+   "que_cambia": "Cada empresa entra con su acceso, repite su pedido habitual y lo cambia a tiempo.",
+   "tiempo": "Sin mensajes de madrugada para cambiar cantidades.",
+   "control": "Cada pedido, con su cliente, su día y su entrega.",
+   "ventas": "Ser fácil de pedir te abre más cuentas de empresa.",
+   "detalle": [
+    "Pedido habitual que se repite solo",
+    "Cambios hasta la hora de corte que tú marcas",
+    "Resumen mensual por cliente para facturar"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Tarjeta de cliente",
+   "estado": "A medida",
+   "antes": "Tarjetas de sellos de cartón que se pierden",
+   "mejora": "El cliente de cada mañana tiene premio",
+   "que_cambia": "Sellos en el móvil con cada compra y premios que eliges tú.",
+   "tiempo": "Sin sellar cartones en hora punta.",
+   "control": "Sabes quién viene cada día y quién dejó de venir.",
+   "ventas": "Un motivo más para no cambiar de panadería.",
+   "detalle": [
+    "Sellos en el móvil, sin aplicación",
+    "Premios que decides tú",
+    "Se sella con un QR en el mostrador"
+   ]
+  },
+  {
+   "n": 9,
+   "nombre": "Informes del obrador",
+   "estado": "A medida",
+   "antes": "Sin saber qué tarta se pide más ni cuándo",
+   "mejora": "Sabes qué se encarga y en qué fechas",
+   "que_cambia": "Productos más encargados, días fuertes y pedidos de cada empresa.",
+   "tiempo": "El resumen del mes, sin sumar papeles.",
+   "control": "Preparas las fechas fuertes con los datos del año anterior.",
+   "ventas": "Destacas lo que más se pide.",
+   "detalle": [
+    "Encargos por producto y por día",
+    "Fechas fuertes del año, a la vista",
+    "Pedidos y cobros por empresa"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Encargos en orden",
+   "texto": "Te encargan y pagan desde el móvil.",
+   "incluye": [
+    "Landing",
+    "Encargos con fecha y hora de recogida",
+    "Pago por adelantado"
+   ]
+  },
+  {
+   "nombre": "Obrador al día",
+   "texto": "Mostrador y obrador sin papeles.",
+   "incluye": [
+    "Catálogo con alérgenos en un QR",
+    "Avisos de recogida",
+    "Lista de producción del día"
+   ]
+  },
+  {
+   "nombre": "Más allá del mostrador",
+   "texto": "Empresas, clientes fieles y números.",
+   "incluye": [
+    "Pedidos de empresas y hoteles",
+    "Tarjeta de cliente",
+    "Informes del obrador"
+   ]
+  }
+ ]
+}

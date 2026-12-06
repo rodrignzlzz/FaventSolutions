@@ -1,0 +1,208 @@
+{
+  "sector": "Escuelas de buceo, vela y surf",
+  "titular": "Tu escuela organizada antes de ir al agua",
+  "subtitulo": "Para centros de buceo y escuelas de vela, surf, windsurf, kitesurf y paddle surf.",
+  "para": "escuelas de buceo, vela y surf",
+  "problemas": [
+    {"titulo": "Reservas", "texto": "Por WhatsApp, sin saber cuántas plazas quedan en el barco"},
+    {"titulo": "Papeles", "texto": "Fichas y cuestionarios a mano cada mañana"},
+    {"titulo": "Material", "texto": "Tallas de traje y de aletas preguntadas en el mostrador"},
+    {"titulo": "Mal tiempo", "texto": "Cambia el parte y hay que avisar alumno por alumno"}
+  ],
+  "por_donde_empezar": "La reserva de inmersiones y clases con el pago de la señal: las plazas del barco y de cada clase se llenan desde la web y quien reserva ya ha pagado.",
+  "productos": [
+    {
+      "n": 1,
+      "nombre": "Landing",
+      "estado": "A medida",
+      "antes": "Tu centro no sale cuando buscan dónde bucear",
+      "mejora": "Que te encuentren y elijan tu escuela",
+      "que_cambia": "Inmersiones, cursos, clases y precios en una web propia, en español e inglés.",
+      "tiempo": "Menos mensajes para preguntar niveles y horarios.",
+      "control": "Tu centro, tu barco y tu equipo, como tú los cuentas.",
+      "ventas": "Quien busca un bautizo o un curso te escribe a ti.",
+      "detalle": [
+        "Inmersiones, cursos y clases con su precio",
+        "Niveles, edad mínima y qué hace falta",
+        "En español e inglés, preparada para buscadores"
+      ]
+    },
+    {
+      "n": 2,
+      "nombre": "Reserva de inmersiones",
+      "estado": "Ya funciona",
+      "antes": "Buceadores apuntados en la pizarra del centro",
+      "mejora": "Cada salida, con sus plazas contadas",
+      "que_cambia": "El cliente elige inmersión, bautizo o clase y la web solo enseña las salidas con plaza.",
+      "tiempo": "La plaza se confirma sola, sin cruzar mensajes.",
+      "control": "Nunca más buceadores que plazas en el barco.",
+      "ventas": "Te reservan también cuando estás en el agua.",
+      "detalle": [
+        "Inmersiones, bautizos y clases por día y hora",
+        "Plazas del barco o de la clase, en vivo",
+        "Web, teléfono y mostrador en la misma lista"
+      ]
+    },
+    {
+      "n": 3,
+      "nombre": "Ficha del buceador online",
+      "estado": "A medida",
+      "antes": "Cuestionarios rellenados de pie en el mostrador",
+      "mejora": "Los papeles llegan hechos de casa",
+      "que_cambia": "Titulación, número de inmersiones, cuestionario previo y descargo, desde el móvil.",
+      "tiempo": "La mañana empieza montando equipos, no con papeles.",
+      "control": "Sabes el nivel de cada buceador antes de que llegue.",
+      "ventas": "Quien repite no vuelve a rellenar nada.",
+      "detalle": [
+        "Titulación y fecha de la última inmersión",
+        "Cuestionario previo y descargo con firma",
+        "Sirve igual para alumnos de vela y de surf"
+      ]
+    },
+    {
+      "n": 4,
+      "nombre": "Pago de la señal",
+      "estado": "Ya funciona",
+      "antes": "Plazas guardadas a quien luego no viene",
+      "mejora": "Quien reserva plaza, la paga",
+      "que_cambia": "El alumno paga la señal o el total con tarjeta al reservar su inmersión o su clase.",
+      "tiempo": "Sin cobrar en el mostrador antes de salir.",
+      "control": "El barco no sale con huecos de última hora.",
+      "ventas": "Las plazas del barco, pagadas antes de embarcar.",
+      "detalle": [
+        "Pago con tarjeta, Apple Pay o Google Pay",
+        "Señal o total, lo decides tú",
+        "Enlace de pago para quien reserva por teléfono"
+      ]
+    },
+    {
+      "n": 5,
+      "nombre": "Equipo por tallas",
+      "estado": "A medida",
+      "antes": "«¿Qué talla de traje usas?», cada mañana",
+      "mejora": "El equipo preparado antes de que lleguen",
+      "que_cambia": "Cada cliente indica peso, altura y tallas al reservar y sale la lista de material del día.",
+      "tiempo": "Montas los equipos la tarde anterior.",
+      "control": "Sabes qué trajes, chalecos y tablas quedan libres.",
+      "ventas": "Cobras el alquiler del equipo con la reserva.",
+      "detalle": [
+        "Traje, chaleco, aletas y plomos por persona",
+        "Tablas, velas y neoprenos para surf y vela",
+        "Lista de material de cada salida"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Grupos e instructores",
+      "estado": "A medida",
+      "antes": "Repartir grupos en una hoja junto al compresor",
+      "mejora": "Cada instructor, con su grupo y su nivel",
+      "que_cambia": "Repartes alumnos por nivel, asignas instructor y cada uno ve su grupo en el móvil.",
+      "tiempo": "El reparto del día, hecho antes de abrir.",
+      "control": "Ningún grupo pasa del máximo que marcas por instructor.",
+      "ventas": "Abres otra salida cuando ves un instructor libre.",
+      "detalle": [
+        "Grupos por nivel y por titulación",
+        "Máximo de alumnos por instructor",
+        "Cada instructor ve su lista y sus fichas"
+      ]
+    },
+    {
+      "n": 7,
+      "nombre": "Check-in con QR en el muelle",
+      "estado": "Ya funciona",
+      "antes": "Pasar lista en el muelle con un papel",
+      "mejora": "Escaneas y sabes quién embarca",
+      "que_cambia": "Cada cliente trae su QR y el instructor lo escanea antes de subir al barco.",
+      "tiempo": "El barco suelta amarras a su hora.",
+      "control": "La lista de a bordo es la de quien ha embarcado.",
+      "ventas": "Ves al momento qué plazas han quedado sin usar.",
+      "detalle": [
+        "QR en el email de la reserva",
+        "Se escanea con la cámara del móvil",
+        "Marca quién no se ha presentado"
+      ]
+    },
+    {
+      "n": 8,
+      "nombre": "Aviso por mal tiempo",
+      "estado": "A medida",
+      "antes": "Cambia el viento y toca llamar a todos",
+      "mejora": "Un aviso y cada alumno elige otra fecha",
+      "que_cambia": "Anulas o mueves una salida por mar o viento y cada cliente recibe aviso y opciones.",
+      "tiempo": "Un aviso para todos los apuntados, sin llamadas.",
+      "control": "Sabes quién se pasa a otro día y quién no.",
+      "ventas": "La plaza se mueve de fecha en vez de perderse.",
+      "detalle": [
+        "Aviso a todos los apuntados a la salida",
+        "Elegir otra fecha desde el mismo mensaje",
+        "El instructor ve el cambio en su agenda"
+      ]
+    },
+    {
+      "n": 9,
+      "nombre": "Cursos y bonos",
+      "estado": "A medida",
+      "antes": "Las sesiones de cada curso, apuntadas a boli",
+      "mejora": "Cada alumno sabe qué sesiones le quedan",
+      "que_cambia": "Cursos por sesiones y bonos de clases o inmersiones que se descuentan solos.",
+      "tiempo": "Sin contar a mano las clases que le quedan a cada uno.",
+      "control": "Teoría, piscina y mar de cada alumno, marcadas.",
+      "ventas": "El bono se paga entero y el alumno vuelve.",
+      "detalle": [
+        "Cursos con sus sesiones de teoría y de agua",
+        "Bonos de clases o de inmersiones",
+        "El alumno ve lo que lleva y lo que le queda"
+      ]
+    },
+    {
+      "n": 10,
+      "nombre": "Venta en hoteles",
+      "estado": "Ya funciona",
+      "antes": "Folletos en recepción y ninguna reserva",
+      "mejora": "Las recepciones venden tus bautizos y clases",
+      "que_cambia": "Un QR con tus actividades en cada recepción; quien recomienda cobra su comisión sola.",
+      "tiempo": "Sin liquidar comisiones a mano.",
+      "control": "Sabes qué hotel te manda alumnos y cuántos.",
+      "ventas": "Bautizos y clases de prueba que llegan del hotel.",
+      "detalle": [
+        "QR o tarjeta NFC para cada recepción",
+        "Comisión pactada con quien recomienda",
+        "Las plazas salen del mismo cupo del barco"
+      ]
+    },
+    {
+      "n": 11,
+      "nombre": "Informes",
+      "estado": "Ya funciona",
+      "antes": "La temporada se cierra sin saber qué funcionó",
+      "mejora": "Sabes qué salida y qué curso rinden",
+      "que_cambia": "Ventas, plazas ocupadas y alumnos por actividad, por instructor y por mes.",
+      "tiempo": "El resumen del mes sale solo.",
+      "control": "Ves qué salidas van llenas y cuáles a medias.",
+      "ventas": "Refuerzas los cursos y horarios que más se piden.",
+      "detalle": [
+        "Ventas por actividad y por instructor",
+        "Ocupación del barco y de las clases",
+        "Resumen para la gestoría"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "nombre": "Abrir reservas",
+      "texto": "Te encuentran, reservan y pagan.",
+      "incluye": ["Landing", "Reserva de inmersiones", "Pago de la señal"]
+    },
+    {
+      "nombre": "La mañana en el centro",
+      "texto": "Fichas, equipo y grupos listos al llegar.",
+      "incluye": ["Ficha del buceador online", "Equipo por tallas", "Grupos e instructores", "Check-in con QR en el muelle"]
+    },
+    {
+      "nombre": "Escuela completa",
+      "texto": "Cursos, hoteles, mal tiempo y cuentas.",
+      "incluye": ["Aviso por mal tiempo", "Cursos y bonos", "Venta en hoteles", "Informes"]
+    }
+  ]
+}

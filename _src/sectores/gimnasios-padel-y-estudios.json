@@ -1,0 +1,183 @@
+{
+ "sector": "Gimnasios, pádel y estudios",
+ "titular": "Pistas y clases, reservadas desde el móvil",
+ "subtitulo": "Para gimnasios, clubes de pádel y tenis, y estudios de pilates, baile o entrenamiento personal.",
+ "para": "gimnasios, pádel y estudios",
+ "problemas": [
+  {
+   "titulo": "Reservas",
+   "texto": "Pistas y plazas pedidas en un grupo de WhatsApp"
+  },
+  {
+   "titulo": "Cobros",
+   "texto": "Bonos en una hoja y pagos en mano en recepción"
+  },
+  {
+   "titulo": "Plazas",
+   "texto": "Clases llenas con gente que al final no viene"
+  },
+  {
+   "titulo": "Horas",
+   "texto": "Nadie sabe qué franjas se quedan vacías"
+  }
+ ],
+ "por_donde_empezar": "La reserva de pistas y clases, con pago y bonos: cada socio reserva y paga desde el móvil, y recepción deja de apuntar y de cobrar a mano.",
+ "productos": [
+  {
+   "n": 1,
+   "nombre": "Landing",
+   "estado": "A medida",
+   "antes": "Horarios en una foto colgada en redes",
+   "mejora": "Que te encuentren y vengan a probar",
+   "que_cambia": "Instalaciones, actividades, horarios y tarifas, en una web propia.",
+   "tiempo": "Menos mensajes preguntando horarios y precios.",
+   "control": "El horario bueno es el de la web, no una foto vieja.",
+   "ventas": "Quien busca dónde entrenar o jugar da contigo.",
+   "detalle": [
+    "Instalaciones, actividades y tarifas",
+    "Horario de clases siempre al día",
+    "Botón de reservar y de WhatsApp"
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Reserva de pistas y clases",
+   "estado": "A medida",
+   "antes": "«¿Hay pista a las siete?», en el grupo",
+   "mejora": "Cada uno reserva su pista o su plaza",
+   "que_cambia": "El socio ve las pistas libres y las plazas de cada clase, y reserva desde el móvil.",
+   "tiempo": "Recepción deja de apuntar reservas.",
+   "control": "Ninguna pista reservada dos veces ni clases con gente de más.",
+   "ventas": "Se reserva también con el club cerrado.",
+   "detalle": [
+    "Pistas por franjas y clases con plazas",
+    "Reglas de antelación y de cancelación",
+    "Reservas del móvil y de recepción, juntas"
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Pago y bonos",
+   "estado": "A medida",
+   "antes": "Cobrar en recepción y apuntar bonos a mano",
+   "mejora": "La pista se paga al reservar",
+   "que_cambia": "Pago con tarjeta al reservar y bonos de clases o de pistas que se descuentan solos.",
+   "tiempo": "Sin caja ni cambio en cada reserva.",
+   "control": "Cada bono, con lo usado y lo que queda.",
+   "ventas": "Los bonos se cobran por adelantado.",
+   "detalle": [
+    "Pago con tarjeta, Apple Pay o Google Pay",
+    "Bonos de clases o de horas de pista",
+    "Pista repartida entre los jugadores"
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Entrada con QR",
+   "estado": "A medida",
+   "antes": "Lista en papel en la puerta de cada clase",
+   "mejora": "Se entra con el móvil",
+   "que_cambia": "Cada reserva lleva su QR; se escanea en recepción o en la puerta de la sala.",
+   "tiempo": "Sin pasar lista antes de empezar.",
+   "control": "Sabes quién vino y quién dejó la plaza vacía.",
+   "ventas": "Recepción atiende a quien viene a informarse.",
+   "detalle": [
+    "QR de la reserva en el móvil del socio",
+    "Lectura con la cámara, en recepción o en sala",
+    "Queda marcado quién no se presentó"
+   ]
+  },
+  {
+   "n": 5,
+   "nombre": "Avisos y recordatorios",
+   "estado": "A medida",
+   "antes": "Cambios de horario avisados por el grupo",
+   "mejora": "Cada socio recibe solo lo suyo",
+   "que_cambia": "Confirmación, recordatorio y aviso si cambia la clase, la pista o el monitor.",
+   "tiempo": "Sin escribir uno a uno cuando se cae una clase.",
+   "control": "El aviso llega solo a quien está apuntado.",
+   "ventas": "Menos plazas perdidas por un olvido.",
+   "detalle": [
+    "Confirmación y recordatorio de cada reserva",
+    "Aviso de cambio o anulación de una clase",
+    "Avisos al móvil del equipo"
+   ]
+  },
+  {
+   "n": 6,
+   "nombre": "Lista de espera de clases",
+   "estado": "A medida",
+   "antes": "Clase llena y gente que se queda fuera",
+   "mejora": "La plaza libre encuentra dueño sola",
+   "que_cambia": "Quien no tiene plaza se apunta a la lista y recibe aviso si alguien anula.",
+   "tiempo": "Nadie gestiona bajas y altas a mano.",
+   "control": "El orden de la lista, claro para todos.",
+   "ventas": "Las clases salen llenas de verdad.",
+   "detalle": [
+    "Lista de espera por clase",
+    "Aviso al primero cuando queda una plaza",
+    "Tiempo para confirmar antes de pasar al siguiente"
+   ]
+  },
+  {
+   "n": 7,
+   "nombre": "Agenda de monitores y salas",
+   "estado": "A medida",
+   "antes": "El cuadrante, en una hoja en el tablón",
+   "mejora": "Cada monitor ve sus clases de la semana",
+   "que_cambia": "Clases, salas, pistas y monitores en un calendario, con las sustituciones.",
+   "tiempo": "Cuadrar la semana deja de ser un rompecabezas.",
+   "control": "Ninguna sala ni monitor en dos sitios a la vez.",
+   "ventas": "Abres clases nuevas donde hay sala y monitor.",
+   "detalle": [
+    "Calendario por sala, pista y monitor",
+    "Sustituciones y cambios con aviso",
+    "Cada monitor ve su lista de apuntados"
+   ]
+  },
+  {
+   "n": 8,
+   "nombre": "Ocupación por hora",
+   "estado": "A medida",
+   "antes": "Horas punta llenas y mañanas vacías, a ojo",
+   "mejora": "Sabes qué franjas se llenan y cuáles no",
+   "que_cambia": "Ocupación de cada pista y de cada clase por hora y día, con sus ingresos.",
+   "tiempo": "Los números de la semana, sin contar reservas.",
+   "control": "Decides horarios y tarifas con datos.",
+   "ventas": "Llevas tarifas y clases nuevas a las horas flojas.",
+   "detalle": [
+    "Ocupación por pista, clase, hora y día",
+    "Ingresos por actividad y por bono",
+    "Reservas anuladas y no presentados"
+   ]
+  }
+ ],
+ "packs": [
+  {
+   "nombre": "Reservar y pagar",
+   "texto": "Pistas y clases desde el móvil.",
+   "incluye": [
+    "Landing",
+    "Reserva de pistas y clases",
+    "Pago y bonos"
+   ]
+  },
+  {
+   "nombre": "El club en marcha",
+   "texto": "Entrada, avisos y lista de espera.",
+   "incluye": [
+    "Entrada con QR",
+    "Avisos y recordatorios",
+    "Lista de espera de clases"
+   ]
+  },
+  {
+   "nombre": "Equipo y ocupación",
+   "texto": "Monitores, salas y horas, bajo control.",
+   "incluye": [
+    "Agenda de monitores y salas",
+    "Ocupación por hora"
+   ]
+  }
+ ]
+}
