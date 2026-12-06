@@ -236,6 +236,11 @@ ALT = {
     'zres-horarios-m': 'Web de reservas de Zafiro Boat en el móvil: horarios libres, con el precio y la señal de cada uno',
     'zres-pago-d': 'Web de reservas de Zafiro Boat: datos del cliente, condiciones de cancelación y el botón «Pagar 450 € y reservar»',
     'zres-pago-m': 'Web de reservas de Zafiro Boat en el móvil: resumen con el precio total, lo que se paga a bordo y la señal del 50 %',
+    'usad-d': 'Software de USA Auto Drivers: lista de servicios de transporte con cliente, estado, ruta, conductor y precio',
+    'usad-m': 'App del conductor de USA Auto Drivers: coche en tránsito con la hora de llegada y los botones de la entrega',
+    'usad-detalle': 'Software de USA Auto Drivers: un traslado de Madrid a Valencia en el mapa, con sus tramos, contactos y precio',
+    'usad-factura': 'Software de USA Auto Drivers: factura generada con los traslados del periodo, extras e IVA',
+    'usad-conductor': 'App del conductor de USA Auto Drivers: coche en tránsito, fotos de recogida y firma de entrega',
 }
 
 
@@ -393,14 +398,7 @@ EXAMPLE = {
               [('Paseo en barco al atardecer', '65,00 €', '2 h 30 min, desde el puerto'), ('Ruta en bici por la sierra', '45,00 €', 'Con guía, medio día'),
                ('Cata en una bodega', '30,00 €', 'Cinco vinos de la isla'), ('Mercado y cocina', '55,00 €', 'Por la mañana')], 'Reservar'),
         'un alojamiento ficticio'),
-    'vehiculos': drawn(
-        panel('panel.tumarca.com', 'Viajes de hoy', 'Mar 15', [('En ruta', '6'), ('Entregados', '9'), ('Retrasos', '1')],
-              [('08:10', 'Palma a Alcúdia', '1234 KLM', 'Entregado', False), ('09:30', 'Manacor a Palma', '5678 BCD', 'En camino', False),
-               ('11:00', 'Inca a Sóller', '9012 FGH', 'Recogido', False), ('12:15', 'Palma a Calvià', 'Solicitud', 'Nueva', True)]),
-        phone('Entrega', ['Recogida', 'En ruta', 'Entrega'],
-              [('Fotos de recogida', '12', 'Exterior, interior y cuadro'), ('Kilómetros', '48.210', 'Al recoger'),
-               ('Nivel de combustible', '3/4', 'Al recoger'), ('Firma del cliente', 'Lista', 'Con nombre y hora')], 'Enviar acta'),
-        'una empresa ficticia'),
+    'vehiculos': duo('usad-d', 'usad-m', label('Proyecto real · usaautodrivers.com, con datos de prueba')),
 }
 
 
@@ -638,7 +636,7 @@ def build_sector(key, path, short, para, pdf):
       </div>''' % (e(pk['nombre']), e(pk['texto']), ''.join(product(by[n]) for n in pk['incluye']))
     assert used == set(by), (key, set(by) - used)
     has_ok = any(p['estado'] == 'Ya funciona' for p in s['productos'])
-    ok_txt = 'Ya está hecho en un proyecto real de transporte de vehículos.' if key == 'vehiculos' else 'Ya está hecho en la app de Favent.'
+    ok_txt = 'Ya está hecho en el software de USA Auto Drivers, un proyecto real.' if key == 'vehiculos' else 'Ya está hecho en la app de Favent.'
     legend = '<ul class="legend">' + ('<li>%s%s</li>' % (tag('Ya funciona', True), ok_txt) if has_ok else '') + '<li>%s%s</li></ul>' % (
         tag('A medida'), 'Lo construimos para tu negocio.' if has_ok else 'Todos los productos de este sector se construyen para tu negocio.')
     extra = '\n      <div class="row-cta"><a class="btn btn-sig" href="%s" target="_blank" rel="noopener">%sEscribir por WhatsApp%s</a>%s</div>' % (
@@ -736,6 +734,10 @@ PROJ = [
     {'id': 'favent', 'nombre': 'favent.app', 'url': 'https://www.favent.app', 'dominio': 'favent.app', 'tipo': 'Landing de producto',
      'texto': 'La web de Favent, nuestro producto propio. Fondo en movimiento, pantallas del producto que se pueden tocar, planes claros y un formulario de solicitud conectado a la app.',
      'piezas': [4], 'shots': ['favent-d', 'favent-m', 'favent-producto', 'favent-funciona', 'favent-planes']},
+    {'id': 'usa-auto-drivers', 'nombre': 'USA Auto Drivers', 'url': 'https://usaautodrivers.com', 'dominio': 'usaautodrivers.com', 'tipo': 'Software de transporte de vehículos',
+     'texto': 'Software a medida para una empresa de transporte de vehículos. El cliente pide el traslado, la oficina lo asigna y lo sigue en el mapa, el conductor recoge y entrega el coche con fotos y firma desde su app, y la factura sale sola con los viajes del periodo. Las capturas llevan datos de prueba.',
+     'piezas': [], 'sector': ('transporte-de-vehiculos', 'transporte de vehículos'),
+     'shots': ['usad-d', 'usad-m', 'usad-detalle', 'usad-conductor', 'usad-factura']},
 ]
 
 
@@ -745,19 +747,22 @@ def build_proyectos():
     for i, p in enumerate(PROJ):
         link = '<a href="%s" target="_blank" rel="noopener">%s%s</a>' % (p['url'], p['dominio'], NEW_TAB) if p['url'] else ''
         u = ['<a href="/webs/#pieza-%d">%s</a>' % (n, e(w[n]['nombre'][0].lower() + w[n]['nombre'][1:])) for n in p['piezas']]
-        uses = u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1]
+        if u:
+            uses = 'Piezas de web que usa: ' + (u[0] if len(u) == 1 else ', '.join(u[:-1]) + ' y ' + u[-1])
+        else:
+            uses = 'Lo que hace, producto a producto: <a href="/%s/">software para %s</a>' % p['sector']
         s = p['shots']
         arts += '''
       <article class="proj" id="%s">
         <div class="proj-h">
           <div class="proj-id"><h2 translate="no">%s</h2>%s%s</div>
-          <div class="proj-d"><p>%s</p><p class="uses">Piezas de web que usa: %s.</p></div>
+          <div class="proj-d"><p>%s</p><p class="uses">%s.</p></div>
         </div>
         <div class="proj-g">%s%s</div>
         <div class="proj-x">%s</div>
       </article>''' % (p['id'], e(p['nombre']), tag('Proyecto real', True), link, e(p['texto']), uses,
                        win(s[0], lazy=i > 0), mob(s[1], lazy=i > 0), ''.join(win(x) for x in s[2:]))
-    body = phero([('Proyectos', None)], 'Proyectos reales', 'Cuatro webs publicadas. Las capturas son de las webs reales, no de maquetas.')
+    body = phero([('Proyectos', None)], 'Proyectos reales', 'Cuatro webs publicadas y un software a medida. Las capturas son de los proyectos reales, no de maquetas.')
     body += '''
   <section class="band first" aria-label="Proyectos reales">
     <div class="wrap">%s
@@ -768,7 +773,7 @@ def build_proyectos():
     body += downloads([PDF_PROJ])
     body += cta_band('¿El siguiente es el tuyo?', 'Cuéntanos tu negocio y te decimos por dónde empezaríamos.')
     return page('proyectos/index.html', 'Proyectos reales | Favent Solutions',
-                'Webs publicadas por Favent Solutions: Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, con capturas de escritorio y de móvil.',
+                'Proyectos de Favent Solutions: las webs de Sextante Capital, North Luxury Transfers, Zafiro Boat y favent.app, y el software de USA Auto Drivers, con capturas reales.',
                 'proyectos', body)
 
 

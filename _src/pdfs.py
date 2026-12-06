@@ -191,7 +191,7 @@ def head(title, right=''):
 
 
 def legend(key, has_ok):
-    ok_txt = 'Hecho en un proyecto real de transporte de vehículos' if key == 'vehiculos' else 'Hecho en la app de Favent'
+    ok_txt = 'Hecho en el software de USA Auto Drivers' if key == 'vehiculos' else 'Hecho en la app de Favent'
     return '<ul class="lg">%s<li>%s%s</li></ul>' % (
         '<li>%s%s</li>' % (B.tag('Ya funciona', True), ok_txt) if has_ok else '', B.tag('A medida'), 'Lo construimos para tu negocio')
 

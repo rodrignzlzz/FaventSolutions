@@ -65,12 +65,9 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 - Las capturas `zres-*` se hicieron con Chrome sin ventana, eligiendo día y horario en la página y **sin enviar el formulario**. Es la web de un cliente: no hacer reservas de prueba en ella.
 
 ## Reglas del encargo del 6 dic 2026
-- **Etiqueta en cada imagen**: «Proyecto real» solo en Sextante Capital (sextantecapital.com), North Luxury Transfers, Zafiro Boat (zafiroboat.com) y favent.app. «Vista de ejemplo» en las pantallas dibujadas. (El encargo preveía también «Concepto de diseño · negocio ficticio» y «Demo · negocio ficticio»; esas imágenes ya no están en la web.)
-- **«Ya funciona»** quiere decir que la pieza está hecha en la app de Favent (o en el proyecto de transporte de vehículos). Lo demás es **«A medida»** y no se presenta como hecho. Hoy: náutica 9 y 6, alojamientos 4 y 8, vehículos 8 y 5, restaurantes 0 y 12.
-- **El cliente del proyecto de transporte de vehículos**: el software es un proyecto real, pero **el dueño no ha confirmado que se pueda nombrar ni enseñar**. Su nombre está en el `ENCARGO.md` del 6 dic 2026 (carpeta del encargo, fuera del repositorio). Hasta que lo confirme:
-  - No nombrarlo en la web ni en ningún archivo del repositorio, tampoco aquí ni en los mensajes de commit: el repositorio es público. En `_src/catalogo.json` la nota que lo citaba dice «un proyecto real de transporte de vehículos».
-  - La página de transporte va con pantallas dibujadas («Vista de ejemplo»).
-  - No publicar los PDF del encargo `Favent-Vehiculos-cliente.pdf` (lo nombra y trae sus capturas) ni `Favent-Mas-sectores.pdf` (lo nombra una vez). Los PDF nuevos de transporte y de más sectores no lo nombran y sí se publican.
+- **Etiqueta en cada imagen**: «Proyecto real» solo en Sextante Capital (sextantecapital.com), North Luxury Transfers, Zafiro Boat (zafiroboat.com), favent.app y USA Auto Drivers (usaautodrivers.com). «Vista de ejemplo» en las pantallas dibujadas. (El encargo preveía también «Concepto de diseño · negocio ficticio» y «Demo · negocio ficticio»; esas imágenes ya no están en la web.)
+- **«Ya funciona»** quiere decir que la pieza está hecha en la app de Favent (o en el proyecto de transporte de vehículos). Lo demás es **«A medida»** y no se presenta como hecho. Hoy: náutica 9 y 6, alojamientos 4 y 8, vehículos 8 y 5 (hechos en el software de USA Auto Drivers), restaurantes 0 y 12.
+- **USA Auto Drivers (usaautodrivers.com)**: el software de transporte de vehículos es un proyecto real y **el dueño confirmó el 6 dic 2026 que se puede nombrar y enseñar**. Está en Proyectos (`PROJ`) y la página de transporte enseña sus capturas (`img/cap/usad-*.webp`, de los PDF del encargo). Las capturas llevan datos de prueba (DNI 12345678Z, nombres inventados) y lo dicen en la etiqueta y en el texto del proyecto.
 - North Luxury Transfers va sin enlace: el encargo no trae su dirección web.
 - **Fotos**: solo propias o con licencia. No usar fotos de North Luxury Transfers ni de Zafiro Boat fuera de sus capturas: son de esos clientes.
 - **Vocabulario**: «quien recomienda» y «quien presta el servicio». No usar «comisionista», «prescriptor» ni «proveedor».
@@ -100,6 +97,5 @@ Parte de la base nocturna de favent.app, pero con identidad propia. Sistema defi
 ## Pendientes
 1. Email de contacto: `info@favent.es` (confirmado el 4 dic 2026). Valorar uno del dominio propio (p. ej. `info@faventsolutions.com`, ya hay Private Email).
 2. Páginas legales (aviso legal, privacidad, cookies) y enlazarlas desde el pie.
-4. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC.
-5. Confirmar con el dueño si se puede nombrar y enseñar al cliente del proyecto de transporte de vehículos. Si dice que sí: poner sus capturas en la página y en el PDF de transporte y añadirlo a Proyectos.
-6. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.
+3. Fotos reales de las piezas propias (madera, metal, aluminio y PVC) para sustituir las de referencia de `img/`; ninguna de las actuales muestra aluminio ni PVC. El dueño las generará con Higgsfield.
+4. Dirección web de North Luxury Transfers, para enlazarla en Proyectos.
