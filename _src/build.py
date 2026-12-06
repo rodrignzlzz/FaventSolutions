@@ -28,6 +28,8 @@ GOATCOUNTER = ''
 # IndexNow (Bing, Yandex, Seznam, Naver): la clave es pública y está en /<clave>.txt. Tras publicar páginas nuevas:
 # python _src/indexnow.py
 INDEXNOW = 'ae03d6ab97dfce58d71c0a6ef14f42f3'
+# Google Search Console: el código de la etiqueta «google-site-verification» (solo el content). Vacío = sin etiqueta.
+GSC = ''
 
 
 def read(*p):
@@ -142,6 +144,8 @@ def breadcrumb(body, url):
 
 def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa_from=None):
     css, js = ver('assets/site.css'), ver('assets/site.js')
+    if title.endswith(' | Favent Solutions') and len(title) > 62:  # Google corta hacia los 60: sin la marca, se lee entero
+        title = title[:-19]
     url = SITE + '/' + (rel[:-10] if rel.endswith('index.html') else rel)
     lds = [ld] if isinstance(ld, dict) else list(ld or [])
     if not noindex and breadcrumb(body, url):
@@ -236,7 +240,8 @@ def page(rel, title, desc, current, body, home=False, ld=None, noindex=False, wa
            wa=WA, wa_txt=WA_TXT, new_tab=NEW_TAB, mail=MAIL, mtoff=' off' if home else '', site=SITE,
            gc=('\n<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' % GOATCOUNTER) if GOATCOUNTER else '',
            legal='<span class="ft-legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad y cookies</a></span>' if LEGAL_OK else '',
-           robots='<meta name="robots" content="noindex">\n' if noindex else '<link rel="canonical" href="%s">\n' % url,
+           robots=('<meta name="robots" content="noindex">\n' if noindex else '<link rel="canonical" href="%s">\n' % url)
+           + ('<meta name="google-site-verification" content="%s">\n' % GSC if GSC and home else ''),
            ld=''.join('\n<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in lds))
     # WhatsApp con el mensaje ya escrito, que dice desde qué página escribe el cliente
     out = out.replace('href="%s"' % WA, 'href="%s"' % wa_link(wa_from if wa_from is not None else title.split(' | ')[0]))
@@ -612,8 +617,8 @@ def build_home():
   </section>
 
 ''' + PART['favent'] + '\n' + PART['proceso'] + '\n' + PART['faq'] + '\n' + contacto
-    return page('index.html', 'Favent Solutions: digitalizamos tu empresa',
-                'Digitalizamos tu empresa: webs con reservas, software por sector y piezas con QR y NFC en madera, metal, aluminio y PVC, con tu marca.',
+    return page('index.html', 'Favent Solutions | Webs, software y tarjetas NFC en Mallorca',
+                'Digitalizamos tu empresa en Mallorca: webs con reservas, software por sector y tarjetas y placas con QR y NFC en madera, metal, aluminio y PVC.',
                 'inicio', body, home=True, ld=[ORG, WEBSITE], wa_from='')
 
 
