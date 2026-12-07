@@ -7,7 +7,7 @@ Los textos del catálogo no se reescriben aquí: salen de catalogo.json.
 Estilos y script: assets/site.css y assets/site.js (se enlazan con un sello de versión).
 """
 import urllib.parse
-import hashlib, html, io, json, os, re, sys
+import datetime, hashlib, html, io, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
@@ -16,7 +16,6 @@ WA = 'https://wa.me/34633952154'
 WA_TXT = '+34 633 952 154'
 MAIL = 'info@favent.es'
 ZRES = 'https://zafiro-reservas.vercel.app/?lang=es'  # la web de reservas de Zafiro Boat (proyecto real)
-HOY = '2026-12-06'
 
 # Datos de la empresa para el aviso legal y la privacidad. Mientras falte alguno, las páginas legales no se
 # generan ni se enlazan (no se publica un aviso legal con huecos). Los da el dueño.
@@ -36,9 +35,18 @@ def read(*p):
     return io.open(os.path.join(*p), encoding='utf-8').read()
 
 
+CAMBIADAS = set()  # los archivos que esta pasada ha dejado distintos de como estaban (para la fecha del sitemap)
+
+
 def write(rel, text):
     path = os.path.join(ROOT, *rel.split('/'))
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    try:
+        antes = io.open(path, encoding='utf-8', newline='').read().replace('\r\n', '\n')
+    except (IOError, OSError):
+        antes = None
+    if antes != text:
+        CAMBIADAS.add(rel)
     io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
 
 
@@ -1012,6 +1020,32 @@ MANIFEST = {'name': 'Favent Solutions', 'short_name': 'Favent Solutions', 'start
             'icons': [{'src': '/img/icon-192.png?v=2', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/img/icon-512.png?v=2', 'sizes': '512x512', 'type': 'image/png'}]}
 
 
+def fechas_sitemap():
+    """Las fechas que ya tiene sitemap.xml, por dirección."""
+    try:
+        sm = io.open(os.path.join(ROOT, 'sitemap.xml'), encoding='utf-8').read()
+    except (IOError, OSError):
+        return {}
+    return dict(re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', sm))
+
+
+def fecha_de(url, fechas):
+    """La fecha de una página en el sitemap: hoy si esta pasada la ha cambiado; si no, la que ya tenía. Sin
+    sitemap se toma la de su último cambio en git. Así, generar dos veces deja el mismo sitemap."""
+    rel = url[len(SITE) + 1:]
+    rel = rel + 'index.html' if not rel or rel.endswith('/') else rel
+    if rel not in CAMBIADAS:
+        if url in fechas:
+            return fechas[url]
+        try:
+            f = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', rel], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            if re.match(r'^\d{4}-\d\d-\d\d$', f):
+                return f
+        except OSError:
+            pass
+    return datetime.date.today().isoformat()
+
+
 def main():
     build_404()
     write('site.webmanifest', json.dumps(MANIFEST, ensure_ascii=False, indent=1) + '\n')
@@ -1021,8 +1055,9 @@ def main():
     urls += [build_proyectos(), build_piezas(), build_pdfs()]
     if LEGAL_OK:
         urls += build_legal()
+    fechas = fechas_sitemap()
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, HOY) for u in urls) + '</urlset>\n'
+        '  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n' % (u, fecha_de(u, fechas)) for u in urls) + '</urlset>\n'
     write('sitemap.xml', sm)
     write(INDEXNOW + '.txt', INDEXNOW + '\n')
     print('ok:', len(urls), 'páginas')
