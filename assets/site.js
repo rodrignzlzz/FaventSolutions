@@ -26,18 +26,33 @@
     track.querySelectorAll('.vq').forEach(function(q,i){ drawQR(q,41+i*57); });
     var vps=[].slice.call(track.querySelectorAll('.vp')), N=vps.length;
     var vns=[].slice.call(track.querySelectorAll('.vn')), dots=[].slice.call(track.querySelectorAll('.vit-dots button'));
-    var vi=track.querySelector('.vit-i b'), cur=0, timer=null, held=false, seen=true, DUR=4200;
+    var vi=track.querySelector('.vit-i b'), cur=0, timer=null, held=false, seen=true, hov=false, DUR=4200;
+    var stg=track.querySelector('.vit-stage'), fine=window.matchMedia('(hover: hover) and (pointer: fine)');
+    var obj=function(k){ return vps[k]?vps[k].querySelector('.vp-o > *'):null; };
     var go=function(k){
       k=(k+N)%N; if(k===cur) return; var prev=cur; cur=k;
+      var po=obj(prev); if(po) po.style.transform='';
       [vps,vns].forEach(function(list){ list.forEach(function(v,i){ v.classList.toggle('on',i===k); v.classList.toggle('out',i===prev); }); });
       dots.forEach(function(b,i){ if(i===k) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
       if(vi) vi.textContent=(k<9?'0':'')+(k+1);
     };
     var run=function(){
       clearInterval(timer); timer=null;
-      if(!reduce&&!held&&seen&&!d.hidden) timer=setInterval(function(){ go(cur+1); },DUR);
+      if(!reduce&&!held&&!hov&&seen&&!d.hidden) timer=setInterval(function(){ go(cur+1); },DUR);
     };
     dots.forEach(function(b,k){ b.addEventListener('click',function(){ go(k); run(); }); });
+    /* Vista 3D: con ratón, la pieza se inclina hacia donde está el puntero y la rotación se para mientras tanto */
+    if(stg&&!reduce){
+      var raf=0, px=0, py=0;
+      stg.addEventListener('pointermove',function(e){
+        if(!fine.matches) return;
+        var r=stg.getBoundingClientRect(); px=(e.clientX-r.left)/r.width-.5; py=(e.clientY-r.top)/r.height-.5;
+        if(!raf) raf=requestAnimationFrame(function(){ raf=0; var o=obj(cur); if(!o) return; stg.classList.add('tilt');
+          o.style.transform='rotateX('+(-py*30).toFixed(2)+'deg) rotateY('+(px*36).toFixed(2)+'deg) scale(1.05)'; });
+      });
+      stg.addEventListener('pointerenter',function(){ if(fine.matches){ hov=true; run(); } });
+      stg.addEventListener('pointerleave',function(){ hov=false; stg.classList.remove('tilt'); var o=obj(cur); if(o) o.style.transform=''; run(); });
+    }
     vitPause=function(p){ held=p; run(); };
     d.addEventListener('visibilitychange',run);
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ seen=es[0].isIntersecting; piece.classList.toggle('off',!seen); run(); }).observe(piece);
