@@ -2,6 +2,8 @@
 
 Empresa de desarrollo de software, webs, apps y productos NFC y QR. **Favent** (favent.app, el canal de ventas B2B) es uno de sus productos propios.
 
+Las notas de la empresa (líneas de negocio, proyectos, infraestructura y paso a AWS, hoja de ruta, pendientes y decisiones) están fuera de este repositorio, que es público: en `C:\Users\admin\Desktop\Favent Solutions`. Este archivo trata solo de la web.
+
 ## Este repositorio
 - GitHub: `rodrignzlzz/FaventSolutions` (público), rama `main`. Publicado con **GitHub Pages** (rama `main`, carpeta raíz): cada push a `main` se publica en **https://www.faventsolutions.com** (`faventsolutions.com` redirige a `www`).
 - **No borrar ni modificar el archivo `CNAME`** (contiene `www.faventsolutions.com`).
